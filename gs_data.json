@@ -1,13 +1,13 @@
 {
   "author_id": "qN8hC60AAAAJ",
-  "updated": "2026-11-30T20:37:07.762579+00:00",
-  "citedby": 218,
+  "updated": "2026-12-04T16:30:25.214884+00:00",
+  "citedby": 219,
   "cites_per_year": {
     "2022": 11,
     "2023": 20,
     "2024": 39,
     "2025": 59,
-    "2026": 85
+    "2026": 86
   },
   "publications": [
     {
@@ -59,16 +59,16 @@
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16132869886897511834"
     },
     {
+      "title": "Envisage: Towards expressive visual graph querying",
+      "num_citations": 7,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:UebtZRa9Y70C",
+      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11410351085627816029"
+    },
+    {
       "title": "WarehouseLens: visualizing and exploring turnover events of digital warehouse: F. Chen et al.",
       "num_citations": 7,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:d1gkVwhDpl0C",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2859823508559879493"
-    },
-    {
-      "title": "Envisage: Towards expressive visual graph querying",
-      "num_citations": 6,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:UebtZRa9Y70C",
-      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11410351085627816029"
     },
     {
       "title": "IntelliCircos: A Data‐driven and AI‐powered Authoring Tool for Circos Plots",
