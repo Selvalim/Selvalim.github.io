@@ -40,7 +40,7 @@ title: Xiaolin Wen — Academic CV
       <img class="cv-portrait" src="{{ '/images/cv-portrait.jpg' | relative_url }}" alt="Xiaolin Wen" width="100" height="140">
       <p class="cv-eyebrow">CURRICULUM VITAE</p>
       <h1>{{ site.data.cv.name }}</h1>
-      <p class="cv-position">{{ status }} · {{ site.author.bio }} · {{ site.author.location }}</p>
+      <p class="cv-position">{{ status }} · {% if site.author.bio_url %}<a href="{{ site.author.bio_url }}">{{ site.author.bio }}</a>{% else %}{{ site.author.bio }}{% endif %} · {{ site.author.location }}</p>
       <div class="cv-contact">
         <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><span> · </span>
         <a href="{{ site.data.cv.website }}">wenxiaolin.com</a><span> · </span>
@@ -55,10 +55,6 @@ title: Xiaolin Wen — Academic CV
       <h2>Education</h2>
       {{ education | replace: 'now', 'present' | markdownify }}
     </section>
-    <section class="cv-section">
-      <h2>Research Experience</h2>
-      {{ experience | markdownify }}
-    </section>
     {% assign groups = 'Published & Accepted|Preprints & Under Review|Books' | split: '|' %}
     {% for group in groups %}
     <section class="cv-section cv-publications">
@@ -67,15 +63,15 @@ title: Xiaolin Wen — Academic CV
       {% for record in papers offset:1 %}
         {% assign is_book = false %}
         {% if record contains 'badge">Book ' %}{% assign is_book = true %}{% endif %}
-        {% assign under_review = false %}
-        {% if record contains 'badge">Under review' or record contains 'badge">Preprint' %}{% assign under_review = true %}{% endif %}
+        {% assign is_preprint = false %}
+        {% if record contains 'badge">Preprint' or record contains 'badge">Under review' %}{% assign is_preprint = true %}{% endif %}
         {% assign show_paper = false %}
-        {% if group == 'Published & Accepted' and under_review == false and is_book == false %}{% assign show_paper = true %}{% endif %}
-        {% if group == 'Preprints & Under Review' and under_review %}{% assign show_paper = true %}{% endif %}
+        {% if group == 'Published & Accepted' and is_preprint == false and is_book == false %}{% assign show_paper = true %}{% endif %}
+        {% if group == 'Preprints & Under Review' and is_preprint %}{% assign show_paper = true %}{% endif %}
         {% if group == 'Books' and is_book %}{% assign show_paper = true %}{% endif %}
         {% if show_paper %}
           {% assign paper = record | split: paper_text_marker | last | split: '</div>' | first | strip %}
-          <li class="cv-publication">{{ paper | replace: '🏆 ', '' | replace: '🏅 ', '' | replace: '[[PDF]', '[PDF]' | markdownify | replace: 'href="./', cv_link_prefix }}</li>
+          <li class="cv-publication">{{ paper | replace: '[[PDF]', '[PDF]' | markdownify | replace: 'href="./', cv_link_prefix }}</li>
         {% endif %}
       {% endfor %}
       </ol>
@@ -84,6 +80,13 @@ title: Xiaolin Wen — Academic CV
     <section class="cv-section">
       <h2>Honors & Awards</h2>
       {{ awards | replace: 'Compueter', 'Computer' | replace: 'First Price', 'First Prize' | markdownify }}
+    </section>
+    <section class="cv-section">
+      <h2>Research Experience</h2>
+      {% assign experience_lines = experience | newline_to_br | split: '<br />' %}
+      {% capture experience_summary %}{% for line in experience_lines %}{% assign trimmed_line = line | strip %}{% assign prefix = trimmed_line | slice: 0, 2 %}{% unless line contains '  - ' %}{% if prefix == '- ' %}{{ trimmed_line }}
+{% endif %}{% endunless %}{% endfor %}{% endcapture %}
+      {{ experience_summary | markdownify }}
     </section>
     <section class="cv-section">
       <h2>Teaching Experience</h2>

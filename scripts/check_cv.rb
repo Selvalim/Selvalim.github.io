@@ -7,6 +7,19 @@ normalize = ->(text) { text.gsub(/\s+/, ' ').strip }
 home_titles = home.css('.paper-box-text > p:first-child a').map { |a| normalize.call(a.text) }
 cv_titles = cv.css('.cv-publication > p:first-child a').map { |a| normalize.call(a.text) }
 raise 'CV publications differ from the homepage' unless home_titles.sort == cv_titles.sort && home_titles.any?
+# The CV inherits the curated homepage order within each publication section.
+cv.css('.cv-publications').each do |section|
+  keys = section.css('.cv-publication').map do |paper|
+    authors = paper.css('> p')[1]
+    first_author = authors.text.strip.start_with?('Xiaolin Wen') || authors.at_css('.me')&.next_sibling&.text.to_s.start_with?('*')
+    awarded = paper.text.match?(/Best Paper/)
+    title = normalize.call(paper.at_css('p:first-child a').text)
+    home_paper = home.css('.paper-box').find { |card| normalize.call(card.at_css('.paper-box-text > p:first-child a').text) == title }
+    year = home_paper.at_css('.paper-year').text.to_i
+    [awarded ? 0 : first_author ? 1 : 2, -year]
+  end
+  raise "Invalid publication order in #{section.at_css('h2').text}" unless keys == keys.sort
+end
 raise 'Homepage content leaked into CV' unless cv.css('h1').length == 1 && cv.css('.paper-box, .news-card, script#mapmyvisitors').empty?
 raise 'Phone number must remain private' if cv.text.match?(/9892\s*7790/)
 raise 'Paper links must resolve outside /cv/' if cv.css('.cv-publication a').any? { |a| a['href'].start_with?('./') }

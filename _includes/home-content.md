@@ -21,42 +21,43 @@ Email: [xiaolin004@e.ntu.edu.sg](mailto:xiaolin004@e.ntu.edu.sg)
 
 # 🔥 News
 <div class="news-card" markdown="1">
+- *2026.12*: 📜 **DataRecycle** has been accepted by **IEEE Transactions on Visualization and Computer Graphics (TVCG)**!
 - *2026.10*: 📜 **DFCollection** and **Visualization for Quantum Computing: Current State and Future Directions** have been accepted by **Visual Informatics (VI)** and **IEEE TVCG**, respectively!
 - *2026.08*: 🎓 Passed the Ph.D. Qualifying Examination and became a **Ph.D. candidate**!
 - *2026.08*: 📜 **EvoMaestro** is accepted by **UIST 2026**!
 - *2026.08*: 🎓 Invited to attend the **Tencent Rhino-Bird Elite Study Camp**!
 - *2026.07*: 📜 **ActSoon** is accepted by **ChinaVis 2026**!
-- *2026.06*: 🎤 Gave a talk titled "**From On-chain Signals to Trustworthy Insights: Visual Analytics for Cryptocurrency Fraud Sensemaking**" at **Sichuan University**!
+- *2026.06*: 🎤 Gave a talk titled "**From On-chain Signals to Trustworthy Insights: Visual Analytics for Cryptocurrency Fraud Sensemaking**" at [**Sichuan University**](https://www.scu.edu.cn/)!
 - *2026.06*: 📜 **AirCascades** is accepted by **Visual Informatics (VI)**!
 - *2026.04*: 🏆 Our PacificVis2026 paper, **"From Static to Interactive: Authoring Interactive Visualizations via Natural Language"** won the <span style="color:#c12c1f; font-weight:bold">Best Paper Award</span> Conference Track in PacificVis 2026!
 - *2026.03*: 📜 Our paper, **"When the Chain Breaks: Interactive Diagnosis of LLM Chain-of-Thought Reasoning Errors"**, is accepted by **EuroVis 2026**!
 - *2026.01*: 📜 **From Static to Interactive: Authoring Interactive Visualizations via Natural Language** is accepted by **PacificVis 2026**!
-- *2025.11*: 🎖️ I was selected for the <span style="color:#c12c1f; font-weight:bold">CSIG 2025 Master’s Thesis Incentive Program</span>! 
+- *2025.11*: 🎖️ I was selected for the <span style="color:#c12c1f; font-weight:bold">CSIG 2025 Master’s Thesis Incentive Program</span>!
 - *2025.08*: 🎉🎉 Our VIS2025 paper, **"Qualitative Study for LLM-assisted Design Study Process: Strategies, Challenges, and Roles"** won the <span style="color:#c12c1f; font-weight:bold">Best Paper Honorable Mention</span> in IEEE VIS 2025!
 - *2025.07*: 🎉🎉 Two papers (**Envisage** and **Qualitative Study for LLM-assisted Design Study Process**) are accepted by **IEEE VIS 2025**!
 - *2025.04*: 🎉🎉 **PrettiSmart** won the <span style="color:#c12c1f; font-weight:bold">Best Paper Honorable Mention</span> in PacificVis25 (TVCG Track)!
 - *2025.04*: 🎤 Gave an oral presentation for the published paper **PrettiSmart** at **PacificVis 2025**!
 - *2025.04*: 📜 **IntelliCircos** is accepted by **EuroVis 2025**!
-- *2025.01*: 🎓 Become a PhD student at **Nanyang Technological University**, Singapore!
+- *2025.01*: 🎓 Become a PhD student at [**Nanyang Technological University**](https://www.ntu.edu.sg/), Singapore!
 - *2024.12*: 📜 **PrettiSmart** is accepted by **PacificVis 2025 (TVCG Track)**!
 - *2024.12*: 📜 **PonziLens+** is accepted by **IEEE Transactions on Visualization and Computer Graphics (TVCG)**!
 - *2024.10*: 🎤 Gave an oral presentation for the published paper **DiffSeer** at **IEEE VIS 2024**!
-- *2024.07*: 🧑‍💻 Became a Research Engineer at **Nanyang Technological University**, Singapore!
-- *2024.01*: 🎤 Gave a talk titled "**Visualization for Web3 Fraud Detection**" at **Sichuan University**!
+- *2024.07*: 🧑‍💻 Became a Research Engineer at [**Nanyang Technological University**](https://www.ntu.edu.sg/), Singapore!
+- *2024.01*: 🎤 Gave a talk titled "**Visualization for Web3 Fraud Detection**" at [**Sichuan University**](https://www.scu.edu.cn/)!
 - *2023.12*: 📜 **VIOLET** is accepted by **2024 IEEE PacificVis (TVCG Track)**!
 - *2023.09*: 🎤 Attended a panel discussion as a Guest Speaker at the **Web3 Security Forum**, **SMU Singapore**!
-- *2023.09*: 🧑‍💻 Became a Research Engineer at **Singapore Management University**!
-- *2023.06*: 🎓 Graduated from **Sichuan University** with a Master's degree in **Computer Science and Technology**!
-- *2023.06*: 🎖️ Received the **Research Star Award** and **Excellent Graduation Thesis Award** at **Sichuan University**!
+- *2023.09*: 🧑‍💻 Became a Research Engineer at [**Singapore Management University**](https://www.smu.edu.sg/)!
+- *2023.06*: 🎓 Graduated from [**Sichuan University**](https://www.scu.edu.cn/) with a Master's degree in **Computer Science and Technology**!
+- *2023.06*: 🎖️ Received the **Research Star Award** and **Excellent Graduation Thesis Award** at [**Sichuan University**](https://www.scu.edu.cn/)!
 - *2023.04*: 🎤 Gave an oral presentation for the published paper **NFTDisk** at **CHI 2023, Germany**!
 - *2023.02*: 📜 **PonziLens** is accepted by **CHI 2023 Late-Breaking Work**!
 - *2023.02*: 📜 **DiffSeer** is accepted by **IEEE Computer Graphics & Applications (CG&A)**!
 - *2023.01*: 📜 **NFTDisk** is accepted by **CHI 2023**!
-- *2022.02*: 🧑‍💻 Became a Research Assistant at **Singapore Management University**!
-- *2021.12*: 🎖️ Won the **First Prize of Tencent Scholarship** at **Sichuan University**!
-- *2021.10*: 🏫 Became a Visiting Student at **Southern University of Science and Technology**!
-- *2020.09*: 🎓 Joined [**Visual Computing Lab**](https://scuvis.org/) at **Sichuan University** to pursue a Master's degree!
-- *2020.06*: 🎓 Graduated from **Sichuan University** with dual Bachelor's degrees in **Computer Science** and **Financial Engineering**!
+- *2022.02*: 🧑‍💻 Became a Research Assistant at [**Singapore Management University**](https://www.smu.edu.sg/)!
+- *2021.12*: 🎖️ Won the **First Prize of Tencent Scholarship** at [**Sichuan University**](https://www.scu.edu.cn/)!
+- *2021.10*: 🏫 Became a Visiting Student at [**Southern University of Science and Technology**](https://www.sustech.edu.cn/en/)!
+- *2020.09*: 🎓 Joined [**Visual Computing Lab**](https://scuvis.org/) at [**Sichuan University**](https://www.scu.edu.cn/) to pursue a Master's degree!
+- *2020.06*: 🎓 Graduated from [**Sichuan University**](https://www.scu.edu.cn/) with dual Bachelor's degrees in **Computer Science** and **Financial Engineering**!
 </div>
 
 
@@ -166,7 +167,7 @@ Proceedings of 2026 IEEE Pacific Visualization Symposium (PacificVis 2026), 2026
 <span style="color:#c12c1f; font-weight:bold">(🏆 Best Paper Award)</span>
 </div>
 <div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
+</div>
 
 <div class='paper-box' data-categories='selected vis4fintech awarded'><div class='paper-box-image'><div style="position: relative;"><div class="badge">🏅 TVCG 2025</div><img src='paperInfo/PrettiSmart.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -175,14 +176,14 @@ Proceedings of 2026 IEEE Pacific Visualization Symposium (PacificVis 2026), 2026
 
 <span class="me">Xiaolin Wen</span>, Tai D. Nguyen, Lun Zhang, Jun Sun, and Yong Wang.
 
-IEEE Transactions on Visualization and Computer Graphics (Proceedings of PacificVis 25 TVCG track). 2025. 
+IEEE Transactions on Visualization and Computer Graphics (Proceedings of PacificVis 25 TVCG track). 2025.
 
 [Project Page](./_pages/prettismart.html) [PDF](./paperInfo/PrettiSmart.pdf) [Poster](./paperInfo/PrettiSmart-Poster.pdf)
 
 <span style="color:#c12c1f; font-weight:bold">(🏅 Best Paper Honorable Mention)</span>
 </div>
 <div class="paper-year" aria-label="Year 2025">2025</div>
-</div> 
+</div>
 
 <div class='paper-box' data-categories='selected llm-vis awarded'><div class='paper-box-image'><div style="position: relative;"><div class="badge">🏅 VIS 2025</div><img src='paperInfo/LLM-DesignStudy.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -191,123 +192,24 @@ IEEE Transactions on Visualization and Computer Graphics (Proceedings of Pacific
 
 Shaolun Ruan, Rui Sheng, <span class="me">Xiaolin Wen</span>, Jiachen Wang, Tianyi Zhang, Yong Wang, Tim Dwyer, and Jiannan Li.
 
-IEEE Transactions on Visualization and Computer Graphics (Proc. VIS). 2025. 
+IEEE Transactions on Visualization and Computer Graphics (Proc. VIS). 2025.
 
-[PDF](https://arxiv.org/abs/2507.10024) 
+[PDF](https://arxiv.org/abs/2507.10024)
 <span style="color:#c12c1f; font-weight:bold">(🏅 Best Paper Honorable Mention)</span>
 </div>
 <div class="paper-year" aria-label="Year 2025">2025</div>
-</div> 
-
-<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">VI 2026</div><img src='paperInfo/DFCollection.png' alt="DFCollection interface showing the Collection View, Collection-Fact View, Fact View, and Fact Gallery" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[DFCollection: Scalable and Hierarchical Visual Exploration of Data Facts](https://doi.org/10.1016/j.visinf.2026.100376)
-
-Yikai Li, <span class="me">Xiaolin Wen</span>, Qiaomu Shen, Yong Wang.
-
-Visual Informatics, 2026.
-
-[PDF](./paperInfo/DFCollection.pdf) [DOI](https://doi.org/10.1016/j.visinf.2026.100376) [Code](https://github.com/lyk6666/DFCollection)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
 </div>
 
-<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Under review</div><img src='paperInfo/SAVVY.png' alt="SAVVY system overview for student attention analysis" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[SAVVY: Student Attention Visualization for Video-based Learning Analysis](https://arxiv.org/abs/2607.29413)
-
-Shixian Zhou, Minghuan Shen, <span class="me">Xiaolin Wen</span>, Zijun Qiu, Yongliang Jiang, Xiangyang Wu, Fei Wu, Yong Wang, Zhiguang Zhou
-
-Under review.
-
-[PDF](https://arxiv.org/pdf/2607.29413) [arXiv](https://arxiv.org/abs/2607.29413)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div>
-
-<div class='paper-box' data-categories='selected vis4fintech llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Under review</div><img src='paperInfo/ManiScope.png' alt="ManiScope" width="100%"></div></div>
+<div class='paper-box' data-categories='selected vis4fintech llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint</div><img src='paperInfo/ManiScope.png' alt="ManiScope" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [ManiScope: LLM-Assisted Visual Analytics of Cryptocurrency Manipulation Risk](https://arxiv.org/abs/2607.11451)
 
 <span class="me">Xiaolin Wen</span>, Feng Liang, Yuanye Ma, Qishuang Fu, Zhengyu Sun, Feng Zhu, Can Liu, Yong Wang
 
-Under review.
+arXiv preprint arXiv:2607.11451, 2026.
 
 [PDF](./paperInfo/ManiScope.pdf) [arXiv](https://arxiv.org/abs/2607.11451)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">UIST 2026</div><img src='paperInfo/EvoMaestro.png' alt="EvoMaestro" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution](https://doi.org/10.1145/3830398.3830626)
-
-Feng Liang, Sizhe Cheng, Yikai Li, Ruijie He, <span class="me">Xiaolin Wen</span>, Yong Wang
-
-Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (UIST 2026), 2026.
-
-[PDF](./paperInfo/EvoMaestro.pdf) [DOI](https://doi.org/10.1145/3830398.3830626)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div>
-
-<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Under review</div><img src='paperInfo/vibecodingshort.png' alt="Vibe Coding Short" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[Vibe Coding for Visualization Implementation: An Empirical Study of Practices and Challenges](https://arxiv.org/abs/2606.19703)
-
-Zhengyu Sun, <span class="me">Xiaolin Wen</span>, Fengjie Wang, Can Liu, Yi Lai, Christophe Hurter, Yong Wang
-
-Under review.
-
-[PDF](./paperInfo/vibecodingshort.pdf) [arXiv](https://arxiv.org/abs/2606.19703)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">EuroVis 2026</div><img src='paperInfo/CotVis.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[When the Chain Breaks: Interactive Diagnosis of LLM
-Chain-of-Thought Reasoning Errors](https://arxiv.org/abs/2603.21286)
-
-Shiwei Chen, Niruthikka Sritharan, <span class="me">Xiaolin Wen</span>, Chenxi Zhang, Xingbo Wang, Yong Wang
-
-Proceedings of 2026 IEEE EuroVis (EuroVis 2026), 2026.
-
-[PDF](https://arxiv.org/abs/2603.21286) 
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">VI 2026</div><img src='paperInfo/AirCascades.png' alt="AirCascades" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[AirCascades: A Visual Analytics System for Cascading Taxiway Interaction Patterns](https://www.sciencedirect.com/science/article/pii/S2468502X26000318)
-
-Guoqiang Wang, <span class="me">Xiaolin Wen</span>, Fengjie Wang, Luge Yang, Qipeng Wang, Min Zhu.
-
-Visual Informatics, 2026.
-
-[PDF](./paperInfo/AirCascades.pdf) [DOI](https://doi.org/10.1016/j.visinf.2026.100335)
-</div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">ChinaVis 2026</div><img src='paperInfo/ActSoon.png' alt="ActSoon" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[ActSoon: Intelligent Aircraft Taxiing Scheduling through Integrated Spatio-Temporal Visual Analytics](./paperInfo/ActSoon.pdf)
-
-Luge Yang, Guoqiang Wang, Fengjie Wang, Yimeng Wang, Qipeng Wang, Yong Wang, <span class="me">Xiaolin Wen</span>, Min Zhu
-
-China Visualization and Visual Analytics Conference (ChinaVis 2026), 2026.
-
-[PDF](./paperInfo/ActSoon.pdf)
 </div>
 <div class="paper-year" aria-label="Year 2026">2026</div>
 </div>
@@ -317,58 +219,30 @@ China Visualization and Visual Analytics Conference (ChinaVis 2026), 2026.
 
 [Human in the Loop for Fuzz Testing: Literature Review and the Road Ahead](https://arxiv.org/abs/2603.13411)
 
-Jiongchi Yu\*, <span class="me">Xiaolin Wen</span>\*, Sizhe Cheng, Xiaofei Xie, Qiang Hu, Yong Wang  
+Jiongchi Yu\*, <span class="me">Xiaolin Wen</span>\*, Sizhe Cheng, Xiaofei Xie, Qiang Hu, Yong Wang
 
 \* These authors contributed equally.
 
 ACM Transactions on Software Engineering and Methodology (TOSEM), 2026.
 
-[[PDF](https://arxiv.org/abs/2603.13411) 
+[PDF](https://arxiv.org/abs/2603.13411)
 </div>
 <div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">TVCG 2026</div><img src='paperInfo/vis4qc-survey.png' alt="vis4qc-survey" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[Visualization for Quantum Computing: Current State and Future Directions](https://www.researchgate.net/publication/404040113_Visualization_for_Quantum_Computing_Current_State_and_Future_Directions)
-
-Feng Liang, <span class="me">Xiaolin Wen</span>, Shixian Zhou, Shaolun Ruan, Yuxuan Du, Qiang Guan, Jun Ye, and Yong Wang
-
-IEEE Transactions on Visualization and Computer Graphics (TVCG), accepted, 2026.
-
-[PDF](./paperInfo/vis4qc-survey.pdf) [ResearchGate](https://www.researchgate.net/publication/404040113_Visualization_for_Quantum_Computing_Current_State_and_Future_Directions)
 </div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
 
-<div class='paper-box' data-categories='selected llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Under review</div><img src='paperInfo/revis.png' alt="ReVis" width="100%"></div></div>
+<div class='paper-box' data-categories='selected llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint</div><img src='paperInfo/revis.png' alt="ReVis" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [ReVis: Towards Reusable Image-Based Visualizations with MLLMs](https://arxiv.org/abs/2604.15781)
 
 <span class="me">Xiaolin Wen</span>, Changlin Li, Manusha Karunathilaka, Can Liu, Fangzhuo Jin, Yong Wang
 
-Under review.
+arXiv preprint arXiv:2604.15781, 2026.
 
 [PDF](./paperInfo/revis.pdf) [arXiv](https://arxiv.org/abs/2604.15781)
 </div>
 <div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
-
-<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Under review</div><img src='paperInfo/InconLens.png' alt="InconLens" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[InconLens: Interactive Visual Diagnosis of Behavioral Inconsistencies in LLM-based Agentic Systems](https://arxiv.org/abs/2603.28106)
-
-Shuo Yan, <span class="me">Xiaolin Wen</span>, Shaolun Ruan, Yanjie Zhang, Jiaming Mi, Yushi Sun, Huamin Qu, Rui Sheng
-
-Under review.
-
-[PDF](./paperInfo/InconLens.pdf) [arXiv](https://arxiv.org/abs/2603.28106)
 </div>
-<div class="paper-year" aria-label="Year 2026">2026</div>
-</div> 
 
 <div class='paper-box' data-categories='selected vis4fintech'><div class='paper-box-image'><div style="position: relative;"><div class="badge">VIS 2025</div><img src='paperInfo/envisage.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -377,29 +251,12 @@ Under review.
 
 <span class="me">Xiaolin Wen</span>, Qishuang Fu, Shuangyue Han, Yichen Guo, Joseph K. Liu, and Yong Wang.
 
-IEEE Transactions on Visualization and Computer Graphics (Proc. VIS). 2025. 
+IEEE Transactions on Visualization and Computer Graphics (Proc. VIS). 2025.
 
-[Project Page](./_pages/envisage.html) [PDF](./paperInfo/envisage.pdf) [Source Code](https://github.com/Selvalim/VGQ-front)  
+[Project Page](./_pages/envisage.html) [PDF](./paperInfo/envisage.pdf) [Source Code](https://github.com/Selvalim/VGQ-front)
 </div>
 <div class="paper-year" aria-label="Year 2025">2025</div>
-</div> 
-
-
-
-
-<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">EuroVis 2025</div><img src='paperInfo/IntelliCircos.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[IntelliCircos: A Data-driven and AI-powered Authoring Tool for Circos Plots](./paperInfo/IntelliCircos.pdf)
-
-Mingyang Gu, Jiamin Zhu, Qipeng Wang, Fengjie Wang, <span class="me">Xiaolin Wen</span>, Yong Wang, and Min Zhu.
-
-Computer Graphics Forum (Proceedings of EuroVis 25). 2025. 
-
-[PDF](https://arxiv.org/pdf/2503.24021) [Source Code](https://github.com/KXXH/intelliCircos)  
 </div>
-<div class="paper-year" aria-label="Year 2025">2025</div>
-</div> 
 
 <div class='paper-box' data-categories='selected vis4fintech'>
   <div class='paper-box-image'>
@@ -414,31 +271,11 @@ Computer Graphics Forum (Proceedings of EuroVis 25). 2025.
 
   <span class="me">Xiaolin Wen</span>, Tai D. Nguyen, Shaolun Ruan, Qiaomu Shen, Jun Sun, Feida Zhu, and Yong Wang.
 
-  IEEE Transactions on Visualization and Computer Graphics. 2025. 
+  IEEE Transactions on Visualization and Computer Graphics. 2025.
 
   [PDF](./paperInfo/PonziLens+.pdf) [Demo Video](https://youtu.be/wqjmFaLUrns)
   </div>
 <div class="paper-year" aria-label="Year 2025">2025</div>
-</div>
-
-<div class='paper-box' data-categories='vis4domain'>
-  <div class='paper-box-image'>
-    <div style="position: relative;">
-      <div class="badge">TVCG 2024</div>
-      <img src='paperInfo/VIOLET.png' alt="VIOLET" width="100%">
-    </div>
-  </div>
-  <div class='paper-box-text' markdown="1">
-
-  [VIOLET: Visual Analytics for Explainable Quantum Neural Networks](./paperInfo/violet.pdf)
-
-  Shaolun Ruan, Zhiding Liang, Qiang Guan, Paul Griffin, <span class="me">Xiaolin Wen</span>, Yanna Lin and Yong Wang.
-
-  IEEE Transactions on Visualization and Computer Graphics (Proceedings of PacificVis 24 TVCG track). 2024.
-
-  [PDF](./paperInfo/violet.pdf)
-  </div>
-<div class="paper-year" aria-label="Year 2024">2024</div>
 </div>
 
 <div class='paper-box' data-categories='selected vis4fintech'>
@@ -503,27 +340,6 @@ Computer Graphics Forum (Proceedings of EuroVis 25). 2025.
 <div class="paper-year" aria-label="Year 2023">2023</div>
 </div>
 
-<div class='paper-box' data-categories='vis4domain'>
-  <div class='paper-box-image'>
-    <div style="position: relative;">
-      <div class="badge">JoV 2023</div>
-      <img src='paperInfo/warehouselens.png' alt="WarehouseLens" width="100%">
-    </div>
-  </div>
-  <div class='paper-box-text' markdown="1">
-
-  [WarehouseLens: Visualizing and Exploring Turnover Events of Digital Warehouse](./paperInfo/warehouselens.pdf)
-
-  Fuqiu Chen, Jizhou Li, Fengjie Wang, Shangsong Liu, <span class="me">Xiaolin Wen</span>, Pengyuan Li, Min Zhu.
-
-  Journal of Visualization, 2023.
-
-
-  [PDF](./paperInfo/warehouselens.pdf)
-  </div>
-<div class="paper-year" aria-label="Year 2023">2023</div>
-</div>
-
 <div class='paper-box' data-categories='vis4fintech'>
   <div class='paper-box-image'>
     <div style="position: relative;">
@@ -543,6 +359,216 @@ Computer Graphics Forum (Proceedings of EuroVis 25). 2025.
 
   </div>
 <div class="paper-year" aria-label="Year 2022">2022</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">TVCG 2026</div><img src='paperInfo/datarecycle.webp' alt="DataRecycle" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[DataRecycle: Trustworthy Distillation of Structured Data from Scattered Web Evidence](https://doi.org/10.1109/TVCG.2026.3757169)
+
+Can Liu, Tengteng Zhu, Xinyu Jiang, <span class="me">Xiaolin Wen</span>, Yong Wang.
+
+IEEE Transactions on Visualization and Computer Graphics (TVCG), Early Access, pp. 1–14, 2026.
+
+[PDF](./paperInfo/DataRecycle.pdf) [DOI](https://doi.org/10.1109/TVCG.2026.3757169) [Project Page](https://liucan.me/projects/datarecycle/) [arXiv](https://arxiv.org/abs/2611.29206)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint 2026</div><img src='paperInfo/figflux.webp' alt="FigFlux" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Presenting Your Figures: Data-informed Animated Transitions Across Scientific Figure Panels](https://arxiv.org/abs/2611.26036)
+
+Lu Ying, Can Liu, Yuxiao Yang, Jianing Yin, <span class="me">Xiaolin Wen</span>, Yong Wang.
+
+arXiv preprint arXiv:2611.26036, 2026.
+
+[PDF](./paperInfo/FigFlux.pdf) [Project Page](https://figflux.github.io/) [arXiv](https://arxiv.org/abs/2611.26036)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">VI 2026</div><img src='paperInfo/DFCollection.png' alt="DFCollection interface showing the Collection View, Collection-Fact View, Fact View, and Fact Gallery" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[DFCollection: Scalable and Hierarchical Visual Exploration of Data Facts](https://doi.org/10.1016/j.visinf.2026.100376)
+
+Yikai Li, <span class="me">Xiaolin Wen</span>, Qiaomu Shen, Yong Wang.
+
+Visual Informatics, 2026.
+
+[PDF](./paperInfo/DFCollection.pdf) [DOI](https://doi.org/10.1016/j.visinf.2026.100376) [Code](https://github.com/lyk6666/DFCollection)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint</div><img src='paperInfo/SAVVY.png' alt="SAVVY system overview for student attention analysis" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[SAVVY: Student Attention Visualization for Video-based Learning Analysis](https://arxiv.org/abs/2607.29413)
+
+Shixian Zhou, Minghuan Shen, <span class="me">Xiaolin Wen</span>, Zijun Qiu, Yongliang Jiang, Xiangyang Wu, Fei Wu, Yong Wang, Zhiguang Zhou
+
+arXiv preprint arXiv:2607.29413, 2026.
+
+[PDF](https://arxiv.org/pdf/2607.29413) [arXiv](https://arxiv.org/abs/2607.29413)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">UIST 2026</div><img src='paperInfo/EvoMaestro.png' alt="EvoMaestro" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution](https://doi.org/10.1145/3830398.3830626)
+
+Feng Liang, Sizhe Cheng, Yikai Li, Ruijie He, <span class="me">Xiaolin Wen</span>, Yong Wang
+
+Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (UIST 2026), 2026.
+
+[PDF](./paperInfo/EvoMaestro.pdf) [DOI](https://doi.org/10.1145/3830398.3830626)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint</div><img src='paperInfo/vibecodingshort.png' alt="Vibe Coding Short" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Vibe Coding for Visualization Implementation: An Empirical Study of Practices and Challenges](https://arxiv.org/abs/2606.19703)
+
+Zhengyu Sun, <span class="me">Xiaolin Wen</span>, Fengjie Wang, Can Liu, Yi Lai, Christophe Hurter, Yong Wang
+
+arXiv preprint arXiv:2606.19703, 2026.
+
+[PDF](./paperInfo/vibecodingshort.pdf) [arXiv](https://arxiv.org/abs/2606.19703)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">EuroVis 2026</div><img src='paperInfo/CotVis.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[When the Chain Breaks: Interactive Diagnosis of LLM
+Chain-of-Thought Reasoning Errors](https://arxiv.org/abs/2603.21286)
+
+Shiwei Chen, Niruthikka Sritharan, <span class="me">Xiaolin Wen</span>, Chenxi Zhang, Xingbo Wang, Yong Wang
+
+Computer Graphics Forum (EuroVis), 2026.
+
+[PDF](https://arxiv.org/pdf/2603.21286) [DOI](https://doi.org/10.1111/cgf.70439)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">VI 2026</div><img src='paperInfo/AirCascades.png' alt="AirCascades" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[AirCascades: A Visual Analytics System for Cascading Taxiway Interaction Patterns](https://www.sciencedirect.com/science/article/pii/S2468502X26000318)
+
+Guoqiang Wang, <span class="me">Xiaolin Wen</span>, Fengjie Wang, Luge Yang, Qipeng Wang, Min Zhu.
+
+Visual Informatics, 2026.
+
+[PDF](./paperInfo/AirCascades.pdf) [DOI](https://doi.org/10.1016/j.visinf.2026.100335)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">ChinaVis 2026</div><img src='paperInfo/ActSoon.png' alt="ActSoon" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[ActSoon: Intelligent Aircraft Taxiing Scheduling through Integrated Spatio-Temporal Visual Analytics](./paperInfo/ActSoon.pdf)
+
+Luge Yang, Guoqiang Wang, Fengjie Wang, Yimeng Wang, Qipeng Wang, Yong Wang, <span class="me">Xiaolin Wen</span>, Min Zhu
+
+China Visualization and Visual Analytics Conference (ChinaVis 2026), 2026.
+
+[PDF](./paperInfo/ActSoon.pdf)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'><div class='paper-box-image'><div style="position: relative;"><div class="badge">TVCG 2026</div><img src='paperInfo/vis4qc-survey.png' alt="vis4qc-survey" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Visualization for Quantum Computing: Current State and Future Directions](https://www.researchgate.net/publication/404040113_Visualization_for_Quantum_Computing_Current_State_and_Future_Directions)
+
+Feng Liang, <span class="me">Xiaolin Wen</span>, Shixian Zhou, Shaolun Ruan, Yuxuan Du, Qiang Guan, Jun Ye, and Yong Wang
+
+IEEE Transactions on Visualization and Computer Graphics (TVCG), accepted, 2026.
+
+[PDF](./paperInfo/vis4qc-survey.pdf) [ResearchGate](https://www.researchgate.net/publication/404040113_Visualization_for_Quantum_Computing_Current_State_and_Future_Directions)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">Preprint</div><img src='paperInfo/InconLens.png' alt="InconLens" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[InconLens: Interactive Visual Diagnosis of Behavioral Inconsistencies in LLM-based Agentic Systems](https://arxiv.org/abs/2603.28106)
+
+Shuo Yan, <span class="me">Xiaolin Wen</span>, Shaolun Ruan, Yanjie Zhang, Jiaming Mi, Yushi Sun, Huamin Qu, Rui Sheng
+
+arXiv preprint arXiv:2603.28106, 2026.
+
+[PDF](./paperInfo/InconLens.pdf) [arXiv](https://arxiv.org/abs/2603.28106)
+</div>
+<div class="paper-year" aria-label="Year 2026">2026</div>
+</div>
+
+<div class='paper-box' data-categories='llm-vis'><div class='paper-box-image'><div style="position: relative;"><div class="badge">EuroVis 2025</div><img src='paperInfo/IntelliCircos.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[IntelliCircos: A Data-driven and AI-powered Authoring Tool for Circos Plots](./paperInfo/IntelliCircos.pdf)
+
+Mingyang Gu, Jiamin Zhu, Qipeng Wang, Fengjie Wang, <span class="me">Xiaolin Wen</span>, Yong Wang, and Min Zhu.
+
+Computer Graphics Forum (Proceedings of EuroVis 25). 2025.
+
+[PDF](https://arxiv.org/pdf/2503.24021) [Source Code](https://github.com/KXXH/intelliCircos)
+</div>
+<div class="paper-year" aria-label="Year 2025">2025</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'>
+  <div class='paper-box-image'>
+    <div style="position: relative;">
+      <div class="badge">TVCG 2024</div>
+      <img src='paperInfo/VIOLET.png' alt="VIOLET" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  [VIOLET: Visual Analytics for Explainable Quantum Neural Networks](./paperInfo/violet.pdf)
+
+  Shaolun Ruan, Zhiding Liang, Qiang Guan, Paul Griffin, <span class="me">Xiaolin Wen</span>, Yanna Lin and Yong Wang.
+
+  IEEE Transactions on Visualization and Computer Graphics (Proceedings of PacificVis 24 TVCG track). 2024.
+
+  [PDF](./paperInfo/violet.pdf)
+  </div>
+<div class="paper-year" aria-label="Year 2024">2024</div>
+</div>
+
+<div class='paper-box' data-categories='vis4domain'>
+  <div class='paper-box-image'>
+    <div style="position: relative;">
+      <div class="badge">JoV 2023</div>
+      <img src='paperInfo/warehouselens.png' alt="WarehouseLens" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  [WarehouseLens: Visualizing and Exploring Turnover Events of Digital Warehouse](./paperInfo/warehouselens.pdf)
+
+  Fuqiu Chen, Jizhou Li, Fengjie Wang, Shangsong Liu, <span class="me">Xiaolin Wen</span>, Pengyuan Li, Min Zhu.
+
+  Journal of Visualization, 2023.
+
+
+  [PDF](./paperInfo/warehouselens.pdf)
+  </div>
+<div class="paper-year" aria-label="Year 2023">2023</div>
 </div>
 
 <div class='paper-box' data-categories='vis4domain'>
@@ -571,7 +597,7 @@ Computer Graphics Forum (Proceedings of EuroVis 25). 2025.
       <div class="badge">VI 2022</div>
       <img src='paperInfo/MDIVis.png' alt="MDIVis" width="100%">
     </div>
-  </div> 
+  </div>
   <div class='paper-box-text' markdown="1">
 
   [MDIVis: Visual Analytics of Multiple Destination Images on Tourism User Generated Content](./paperInfo/MDIVis.pdf)
@@ -627,7 +653,7 @@ China Machine Press, Beijing, 2023. (In Chinese.) ISBN: 978-7-111-72656-2.
 
 # 🎖 Honors and Awards
 - *2026.04* Best Paper Award, PacificVis 2026.
-- *2025.11* CSIG 2025 Master’s Thesis Incentive Program, China Society of Image and Graphics (CSIG).
+- *2025.11* CSIG 2025 Master’s Thesis Incentive Program, [China Society of Image and Graphics (CSIG)](https://www.csig.org.cn/).
 - *2025.11* Best Paper Honorable Mention, IEEE Vis 2025.
 - *2025.04* Best Paper Honorable Mention, PacificVis 2025 Journal Track.
 - *2023.06* Research Star, College of Compueter Science, [Sichuan University](https://www.scu.edu.cn/) (5/319).
@@ -637,38 +663,38 @@ China Machine Press, Beijing, 2023. (In Chinese.) ISBN: 978-7-111-72656-2.
 - *2020.05* The Award of Excellence, ChinaVis Challenge 2020. (32/96).
 
 # 📖 Educations
-- *2025.01 - now*, Doctor of Philosophy (PhD) student in College of Computing & Data Science, Nanyang Technological University, Singapore. 
-- *2020.09 - 2023.06*, Master's Degree in Computer Science and Technology, [Sichuan University](https://www.scu.edu.cn/), China.
+- *2025.01 - now*, Doctor of Philosophy (PhD) student in [College of Computing & Data Science](https://www.ntu.edu.sg/computing), [Nanyang Technological University](https://www.ntu.edu.sg/), Singapore. Advisor: [Prof. Yong Wang](https://yong-wang.org/index.html).
+- *2020.09 - 2023.06*, Master's Degree in Computer Science and Technology, [Sichuan University](https://www.scu.edu.cn/), China. Advisor: [Prof. Min Zhu](https://cs.scu.edu.cn/info/1279/19761.htm).
 - *2016.09 - 2020.06*, Dual Bachelor's Degree in Computer Science and Technology & Financial Engineering, [Sichuan University](https://www.scu.edu.cn/), China.
 
 # 🎓 Teaching Experience
-- *2026 Semester 2*, **Teaching Assistant**, SC3061 — Human Computer Interaction, NTU, Singapore.
-- *2026 Semester 1*, **Tutor**, SC1008 — C&C++ Programming, NTU, Singapore.
-- *2026 Semester 1*, **Teaching Assistant**, SC1008 — C&C++ Programming, NTU, Singapore.
-- *2025 Semester 2*, **Teaching Assistant**, SC1008 — C&C++ Programming, NTU, Singapore.
+- *2026 Semester 2*, **Teaching Assistant**, SC4024 — Data Visualization, [NTU](https://www.ntu.edu.sg/), Singapore.
+- *2026 Semester 2*, **Teaching Assistant**, SC3061 — Human Computer Interaction, [NTU](https://www.ntu.edu.sg/), Singapore.
+- *2026 Semester 1*, **Tutor & Teaching Assistant**, SC1008 — C&C++ Programming, [NTU](https://www.ntu.edu.sg/), Singapore.
+- *2025 Semester 2*, **Teaching Assistant**, SC1008 — C&C++ Programming, [NTU](https://www.ntu.edu.sg/), Singapore.
 
 # 💬 Invited Talks
 - *2026.06*, **From On-chain Signals to Trustworthy Insights: Visual Analytics for Cryptocurrency Fraud Sensemaking**, [Sichuan University](https://www.scu.edu.cn/), China.
-- *2025.12*, **Intelligent Visual Analytics for Cryptocurrency Fraud Detection**, Nanjing University, China.
+- *2025.12*, **Intelligent Visual Analytics for Cryptocurrency Fraud Detection**, [Nanjing University](https://www.nju.edu.cn/), China.
 - *2024.01*, **Visualization for Web3 Fraud Detection**, [Sichuan University](https://www.scu.edu.cn/), China.
-- *2023.09*, **Panel Discussion: On-chain Data and Web3 Security**, Singapore Management University, Singapore.
+- *2023.09*, **Panel Discussion: On-chain Data and Web3 Security**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
 
 
 # 💻 Internships
 
-- *2024.07 – 2024.12*, **Research Engineer**, [Nanyang Technological University](https://www.ntu.edu.sg/), Singapore.  
+- *2024.07 – 2024.12*, **Research Engineer**, [Nanyang Technological University](https://www.ntu.edu.sg/), Singapore.
   - Visualization + LLM.
   - Visualization for software engineering.
   - Visualization for FinTech and Web3.
 
-- *2023.09 – 2024.07*, **Research Engineer**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.  
+- *2023.09 – 2024.07*, **Research Engineer**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
   - Visual Identification of Ponzi Scheme on Ethereum.
   - Visualization for FinTech and Web3.
 
-- *2022.02 – 2022.09*, **Research Assistant**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.  
+- *2022.02 – 2022.09*, **Research Assistant**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
   - Dynamic Weighted Graph Visualization.
   - Visual detection of Wash Trading in NFT markets.
   - Visual Identification of Ponzi Scheme on Ethereum.
 
-- *2021.10 – 2021.12*, **Visiting Student**, [Southern University of Science and Technology](https://www.sustech.edu.cn/en/), China.  
+- *2021.10 – 2021.12*, **Visiting Student**, [Southern University of Science and Technology](https://www.sustech.edu.cn/en/), China.
   - Dynamic Weighted Graph Visualization.

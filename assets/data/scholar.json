@@ -1,36 +1,36 @@
 {
   "author_id": "qN8hC60AAAAJ",
-  "updated": "2026-10-12T08:49:37.786329+00:00",
-  "citedby": 210,
+  "updated": "2026-12-07T15:17:13.174555+00:00",
+  "citedby": 222,
   "cites_per_year": {
     "2022": 11,
     "2023": 20,
     "2024": 39,
-    "2025": 61,
-    "2026": 77
+    "2025": 59,
+    "2026": 89
   },
   "publications": [
     {
       "title": "Nftdisk: Visual detection of wash trading in nft markets",
-      "num_citations": 51,
+      "num_citations": 52,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:u-x6o8ySG0sC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6549485696637866535"
     },
     {
       "title": "MDIVis: Visual analytics of multiple destination images on tourism user generated content",
-      "num_citations": 27,
+      "num_citations": 31,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:2osOgNQ5qMEC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13078511955160362951"
     },
     {
       "title": "VIOLET: Visual Analytics for Explainable Quantum Neural Networks",
-      "num_citations": 25,
+      "num_citations": 26,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:IjCSPb-OGe4C",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17801168119473827468,13491473087669339104,857894190829775729"
     },
     {
       "title": "TriPlan: an interactive visual analytics approach for better tourism route planning: X. Zhang et al.",
-      "num_citations": 20,
+      "num_citations": 21,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:UeHWp8X0CEIC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3925227775812259054"
     },
@@ -48,27 +48,27 @@
     },
     {
       "title": "Ponzilens+: Visualizing bytecode actions for smart ponzi scheme identification",
-      "num_citations": 11,
+      "num_citations": 12,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:eQOLeE2rZwMC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5890802816689518350"
     },
     {
       "title": "Qualitative study for LLM-assisted design study process: Strategies, challenges, and roles",
-      "num_citations": 7,
+      "num_citations": 8,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:Se3iqnhoufwC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16132869886897511834"
+    },
+    {
+      "title": "Envisage: Towards expressive visual graph querying",
+      "num_citations": 7,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:UebtZRa9Y70C",
+      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11410351085627816029"
     },
     {
       "title": "WarehouseLens: visualizing and exploring turnover events of digital warehouse: F. Chen et al.",
       "num_citations": 7,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:d1gkVwhDpl0C",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2859823508559879493"
-    },
-    {
-      "title": "Envisage: Towards expressive visual graph querying",
-      "num_citations": 6,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:UebtZRa9Y70C",
-      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11410351085627816029"
     },
     {
       "title": "IntelliCircos: A Data‐driven and AI‐powered Authoring Tool for Circos Plots",
@@ -90,7 +90,7 @@
     },
     {
       "title": "When the Chain Breaks: Interactive Diagnosis of LLM Chain‐of‐Thought Reasoning Errors",
-      "num_citations": 2,
+      "num_citations": 3,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:8k81kl-MbHgC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5630158613670196108"
     },
@@ -107,6 +107,12 @@
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1883088717379002294"
     },
     {
+      "title": "InconLens: Interactive Visual Diagnosis of Behavioral Inconsistencies in LLM-based Agentic Systems",
+      "num_citations": 1,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:5nxA0vEk-isC",
+      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4614582425737611235"
+    },
+    {
       "title": "From Static to Interactive: Authoring Interactive Visualizations via Natural Language",
       "num_citations": 1,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:hqOjcs7Dif8C",
@@ -117,6 +123,24 @@
       "num_citations": 1,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:Y0pCki6q_DkC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413568744862795471"
+    },
+    {
+      "title": "DataRecycle: Trustworthy Distillation of Structured Data from Scattered Web Evidence",
+      "num_citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:qxL8FJ1GzNcC",
+      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:qxL8FJ1GzNcC"
+    },
+    {
+      "title": "Presenting Your Figures: Data-informed Animated Transitions Across Scientific Figure Panels",
+      "num_citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:M3ejUd6NZC8C",
+      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:M3ejUd6NZC8C"
+    },
+    {
+      "title": "DFCollection: Scalable and hierarchical visual exploration of data facts",
+      "num_citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:4TOpqqG69KYC",
+      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:4TOpqqG69KYC"
     },
     {
       "title": "EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution",
@@ -149,10 +173,10 @@
       "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:MXK_kJrjxJIC"
     },
     {
-      "title": "InconLens: Interactive Visual Diagnosis of Behavioral Inconsistencies in LLM-based Agentic Systems",
+      "title": "ActSoon: Intelligent Aircraft Taxiing Scheduling through Integrated Spatio-Temporal Visual Analytics",
       "num_citations": 0,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:5nxA0vEk-isC",
-      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:5nxA0vEk-isC"
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:ULOm3_A8WrAC",
+      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:ULOm3_A8WrAC"
     },
     {
       "title": "Visualization for Quantum Computing: Current State and Future Directions",
@@ -165,12 +189,6 @@
       "num_citations": 0,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:W7OEmFMy1HYC",
       "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:W7OEmFMy1HYC"
-    },
-    {
-      "title": "ActSoon: Intelligent Aircraft Taxiing Scheduling through Integrated Spatio-Temporal Visual Analytics",
-      "num_citations": 0,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:ULOm3_A8WrAC",
-      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:ULOm3_A8WrAC"
     }
   ]
 }
