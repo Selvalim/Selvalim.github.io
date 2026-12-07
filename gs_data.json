@@ -1,13 +1,13 @@
 {
   "author_id": "qN8hC60AAAAJ",
-  "updated": "2026-12-04T16:30:25.214884+00:00",
-  "citedby": 219,
+  "updated": "2026-12-07T21:08:05.100639+00:00",
+  "citedby": 222,
   "cites_per_year": {
     "2022": 11,
     "2023": 20,
     "2024": 39,
     "2025": 59,
-    "2026": 86
+    "2026": 89
   },
   "publications": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "title": "MDIVis: Visual analytics of multiple destination images on tourism user generated content",
-      "num_citations": 30,
+      "num_citations": 31,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:2osOgNQ5qMEC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13078511955160362951"
     },
     {
       "title": "VIOLET: Visual Analytics for Explainable Quantum Neural Networks",
-      "num_citations": 25,
+      "num_citations": 26,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:IjCSPb-OGe4C",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17801168119473827468,13491473087669339104,857894190829775729"
     },
@@ -90,7 +90,7 @@
     },
     {
       "title": "When the Chain Breaks: Interactive Diagnosis of LLM Chain‐of‐Thought Reasoning Errors",
-      "num_citations": 2,
+      "num_citations": 3,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:8k81kl-MbHgC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5630158613670196108"
     },
