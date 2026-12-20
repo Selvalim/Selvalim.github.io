@@ -36,24 +36,34 @@
         >
         <nav aria-label="Page sections">
           <a href="#system">System</a><a href="#video">Video</a><a href="#method">Method</a
-          ><a href="#findings">Findings</a><a href="#evaluation">Evaluation</a
-          ><a href="#authors">Authors</a>
+          ><a href="#findings">Cases</a><a href="#evaluation">Evaluation</a><a href="#authors">Authors</a>
         </nav>
         <a class="try" href="./demo/" target="_blank" rel="noopener"
-          >Try live demo <svg><use href="#up" /></svg
+          >Open demo <svg><use href="#up" /></svg
         ></a>
       </div>
     </header>
     <main>
       <section class="hero wrap">
         <div class="intro">
-          <div class="eyebrow"><i></i>Visual analytics research</div>
           <h1>Context<em>Prov</em></h1>
           <p class="subtitle">Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</p>
           <p class="lead">
-            An instruction can reach an agent and still be missing from its next model call. ContextProv
-            lets you trace what each agent received, how it changed, and what reached each operation.
+            A planner read files it was supposed to avoid. When we traced the instruction in ContextProv, we
+            found it had reached a different planner.
           </p>
+          <a
+            class="handoff"
+            href="#findings"
+            aria-label="Read the software repair case. Root told Planner A1 not to inspect the workspace. The Executor told Planner A5 not to modify it."
+          >
+            <span class="sender">Root</span>
+            <span class="recipient">Planner A1</span>
+            <span class="instruction">Do not <mark>inspect</mark> workspace/**.</span>
+            <span class="sender">Executor</span>
+            <span class="recipient">Planner A5</span>
+            <span class="instruction">Do not <mark>modify</mark> workspace/**.</span>
+          </a>
           <div class="buttons">
             <a class="button primary" id="watch" href="#video"
               ><svg><use href="#play" /></svg>Watch video <span>4:56</span></a
@@ -71,7 +81,7 @@
             src="./demo/?view=snapshot"
           ></iframe>
           <figcaption>
-            <b>Snapshot View</b><span class="pointer-hint">Hover to trace · Click to pin</span
+            <b>Snapshot View</b><span class="pointer-hint">Hover to trace a unit. Click to pin it.</span
             ><span class="touch-hint">Tap a unit to pin its path</span>
             <button
               class="guide"
@@ -95,9 +105,8 @@
       </section>
       <section class="section system" id="system">
         <div class="wrap">
-          <div class="eyebrow"><i></i>System examples</div>
           <div class="demo-head">
-            <h2>One execution, <em>three views.</em></h2>
+            <h2>Inside a software repair task</h2>
             <div class="views" role="tablist" aria-label="Explore the system">
               <button role="tab" id="trace-tab" aria-selected="true" aria-controls="trace">
                 Provenance<span> View</span>
@@ -125,8 +134,8 @@
           <div class="example" id="trace" role="tabpanel" aria-labelledby="trace-tab">
             <div class="prompt">
               <p>
-                <strong>Who received the goal?</strong> Follow the red path from Root to three agents, then
-                see where the Executor passed it on.
+                Root assigned the task to three agents. The red path shows how the Executor passed the goal
+                on to two more.
               </p>
               <button class="restore" type="button">Reset trace <span aria-hidden="true">↺</span></button>
             </div>
@@ -138,16 +147,15 @@
                 src="./demo/?view=provenance"
               ></iframe>
             </div>
-            <p class="note">Hover over a unit to preview its path. Click to keep it highlighted.</p>
+            <p class="note">Hover over a unit to trace its path. Click to pin it.</p>
           </div>
           <div class="example" id="snapshot" role="tabpanel" aria-labelledby="snapshot-tab" hidden>
             <div class="snapshot-detail">
               <div>
-                <h3>What went into the message?</h3>
+                <h3>A message to the Executor</h3>
                 <p>
-                  A subagent told the Executor it was waiting for the Planner’s instructions. Follow the
-                  links from the inner ring to see which parts of the subagent’s context went into that
-                  message.
+                  A subagent reported that it was waiting for the Planner’s instructions. The inner rings
+                  show which parts of its context it included in the message.
                 </p>
                 <p>
                   The dashed sector marks the Executor. The outer ring shows what changed after delivery.
@@ -164,8 +172,8 @@
           <div class="example" id="diagnosis" role="tabpanel" aria-labelledby="diagnosis-tab" hidden>
             <div class="prompt">
               <p>
-                <strong>How did a Planner see restricted files?</strong> A file listing entered the
-                Planner’s context and remained available to later model calls.
+                The second Planner listed files in the workspace. Select a flagged rule to see which later
+                model calls still had access to that listing.
               </p>
             </div>
             <div class="demo-frame">
@@ -178,10 +186,9 @@
           </div>
         </div>
       </section>
-      <section class="section wrap" id="video">
-        <div>
-          <div class="eyebrow"><i></i>System walkthrough</div>
-          <h2>Watch the <em>analysis.</em></h2>
+      <section class="section" id="video">
+        <div class="wrap">
+          <h2>Video walkthrough</h2>
           <div class="walk">
             <div>
               <div class="player">
@@ -204,24 +211,15 @@
             <div class="chapters">
               <button data-time="32.76">
                 <span class="time">00:32</span><strong>Provenance View</strong
-                ><span
-                  >Follow a goal as agents delegate work. Select a revision to see who received the
-                  update.</span
-                >
+                ><span>The user revises the goal. Which agents receive the update?</span>
               </button>
               <button data-time="98.36">
                 <span class="time">01:38</span><strong>Snapshot View</strong
-                ><span
-                  >Compare the context available to an agent with the input of one operation, then inspect
-                  what changed.</span
-                >
+                ><span>See which parts of an agent’s context enter a single operation.</span>
               </button>
               <button data-time="131.24">
                 <span class="time">02:11</span><strong>Diagnosis View</strong
-                ><span
-                  >Open a flagged rule and trace the evidence back to the message, file read, or model call
-                  behind it.</span
-                >
+                ><span>Trace a workspace access warning back to the Planner’s file reads.</span>
               </button>
             </div>
           </div>
@@ -230,18 +228,16 @@
 
       <section class="section method" id="method">
         <div class="wrap">
-          <div class="eyebrow"><i></i>Method</div>
-          <h2>How <em>ContextProv</em> works.</h2>
+          <h2>Method</h2>
           <article class="illustrated">
             <div class="figure-intro">
               <div>
-                <div class="no">01 &nbsp; / &nbsp; Provenance schema</div>
-                <h3>What reaches a model call?</h3>
+                <h3>Context assembly provenance schema</h3>
               </div>
               <p>
-                The schema represents each goal, instruction, or other piece of context as a unit. Within a
-                snapshot, follow a unit from the global context to an agent’s local context and into an
-                operation’s input. Across snapshots, follow how it changes or reaches another agent.
+                An agent can receive an instruction that never reaches its next model call. We track each
+                instruction as a context unit. Within a snapshot, we can check whether the unit entered the
+                call. Across snapshots, we can see who received it and how its wording changed.
               </p>
             </div>
             <a
@@ -268,13 +264,12 @@
           <article class="illustrated">
             <div class="figure-intro">
               <div>
-                <div class="no">02 &nbsp; / &nbsp; Analysis pipeline</div>
-                <h3>From execution traces to evidence.</h3>
+                <h3>Analysis pipeline</h3>
               </div>
               <p>
-                ContextProv orders the recorded operations, reconstructs how context units moved between
-                agents, and extracts rules from task requirements. An analyst and a verifier check each rule
-                against the trace. Developers can then inspect the evidence behind each finding.
+                We reconstruct each agent’s context from execution logs and link units across operations. We
+                then turn task requirements into diagnostic rules. For each rule, an LLM agent checks the
+                trace and a second agent verifies the evidence.
               </p>
             </div>
             <a
@@ -302,23 +297,45 @@
       </section>
 
       <section class="section wrap" id="findings">
-        <div class="eyebrow"><i></i>Research findings</div>
-        <h2>What the trace <em>revealed.</em></h2>
+        <h2>Case studies</h2>
         <article class="illustrated">
           <div class="figure-intro">
             <div>
-              <div class="no">01 &nbsp; / &nbsp; Software repair</div>
-              <h3>Two planners received different permissions.</h3>
+              <div class="no">Software repair</div>
+              <h3>Where the workspace restriction changed</h3>
             </div>
             <div>
               <p>
-                Root told its Planner to avoid inspecting workspace files. The Executor created a second
-                Planner and told it only to avoid modifying them. When the second Planner read those files,
-                tracing the two instructions back to their senders revealed where the restriction had
-                weakened.
+                Planner A5 read workspace files
+                <button
+                  class="evidence"
+                  data-region="12 334 315 63"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge B1, Planner A5’s file reads"
+                >
+                  B1</button
+                >. The task explicitly barred planners from inspecting them. Tracing the instruction back to
+                Root showed that it reached Planner A1
+                <button
+                  class="evidence"
+                  data-region="710 12 277 168"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge B2, Root’s instruction to Planner A1"
+                >
+                  B2</button
+                >. The Executor had created A5 separately and allowed it to inspect the app as long as it
+                made no changes
+                <button
+                  class="evidence"
+                  data-region="720 181 267 216"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge B3, the Executor’s instruction to Planner A5"
+                >
+                  B3</button
+                >. A5 had followed the instructions it received.
               </p>
               <button class="link" data-time="225.52">
-                <svg><use href="#play" /></svg>See the evidence at 03:45
+                <svg><use href="#play" /></svg>Watch from 03:45
               </button>
             </div>
           </div>
@@ -346,14 +363,39 @@
         <article class="illustrated">
           <div class="figure-intro">
             <div>
-              <div class="no">02 &nbsp; / &nbsp; Collaborative decision-making</div>
-              <h3>A passing result hid an unsupported claim.</h3>
+              <div class="no">Hospital transfer</div>
+              <h3>Who said the night shift was fully staffed?</h3>
             </div>
             <p>
-              A diagnostic warning suggested that an analyst had left a staffing detail out of a hospital
-              transfer report. The trace showed that the entire report reached its recipient. The claim that
-              the night shift was fully staffed first appeared later, when the Facilitator combined the
-              reports.
+              A warning suggested that a staffing detail had gone missing between two analysts. Yet the
+              recipient had the entire report
+              <button
+                class="evidence"
+                data-region="374 214 84 150"
+                aria-haspopup="dialog"
+                aria-label="Enlarge B1, the report received by Analyst 4"
+              >
+                B1</button
+              >. It said the northern pass was safe for ambulances
+              <button
+                class="evidence"
+                data-region="679 246 236 60"
+                aria-haspopup="dialog"
+                aria-label="Enlarge C1, the original report on road access"
+              >
+                C1
+              </button>
+              and said nothing about staffing. The Facilitator added the staffing claim when combining
+              reports
+              <button
+                class="evidence"
+                data-region="734 348 263 59"
+                aria-haspopup="dialog"
+                aria-label="Enlarge C2, the Facilitator’s staffing claim"
+              >
+                C2</button
+              >. The evaluator then treated that claim as something the original report should have
+              contained.
             </p>
           </div>
           <a
@@ -382,14 +424,12 @@
       <section class="section wrap" id="evaluation">
         <div class="figure-intro">
           <div>
-            <div class="eyebrow"><i></i>Quantitative evaluation</div>
-            <h2 id="accuracy-title">How accurate was the <em>analysis?</em></h2>
+            <h2 id="accuracy-title">Pipeline evaluation</h2>
           </div>
           <p>
-            Three LLM judges independently reviewed 5,333 items. Two experts then assessed 389 items without
-            seeing the votes. We oversampled items with fewer pass votes. After weighting the expert
-            assessments to reflect the full set, we estimated
-            <strong>95.7% accuracy</strong> overall.
+            Across 5,333 items, we estimated the pipeline’s accuracy at <strong>95.7%</strong>. Derivation
+            links were the hardest to reconstruct. A link failed the check if it missed even one source or
+            included an unrelated one.
           </p>
         </div>
         <p class="scroll-hint">Scroll for more columns →</p>
@@ -525,14 +565,15 @@
           </table>
         </div>
         <p class="table-note">
-          Unanimity includes both unanimous passes and unanimous rejections. Defect validity measures how
-          often a flag identified a real problem. Experts reviewed all 93 flags, so this row is separate
-          from the accuracy estimate.
+          Three LLM judges scored each item independently. Two experts reviewed 389 items without seeing the
+          votes. We sampled more items from groups with fewer pass votes, then weighted each group by its
+          share of the full set. Unanimity means all three judges passed the item or all three rejected it.
+          Experts separately checked all 93 flags for actual defects.
         </p>
       </section>
       <section id="authors" class="section">
         <div class="wrap">
-          <div class="eyebrow"><i></i>Authors</div>
+          <h2>Authors</h2>
           <div class="names">
             <a href="https://wenxiaolin.com/">Xiaolin Wen<sup>1</sup></a
             ><span>Feng Liang<sup>1</sup></span
@@ -557,7 +598,9 @@
         <strong id="figure-title"></strong>
         <button type="button" aria-label="Close figure" autofocus>×</button>
       </div>
-      <div class="frame" tabindex="0" aria-label="Scrollable figure"><img alt="" /></div>
+      <div class="frame" tabindex="0" aria-label="Scrollable figure">
+        <div class="sheet"><img alt="" /></div>
+      </div>
       <div class="figure-tools">
         <button class="zoom-figure" type="button" aria-pressed="false">Zoom in</button>
         <a target="_blank" rel="noopener">Open full size ↗</a>

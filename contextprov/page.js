@@ -146,7 +146,13 @@ const viewport = $(".frame");
 const figureImage = $(".frame img");
 const zoomButton = $(".zoom-figure");
 
+const sheet = $(".sheet");
+let figureTitle;
 function zoomFigure(zoomed, x = 0.5, y = 0.5) {
+  $("#figure-title").textContent = figureTitle;
+  dialog.style.maxWidth = "";
+  sheet.removeAttribute("style");
+  figureImage.removeAttribute("style");
   viewport.classList.toggle("zoomed", zoomed);
   zoomButton.setAttribute("aria-pressed", String(zoomed));
   zoomButton.textContent = zoomed ? "Fit to window" : "Zoom in";
@@ -154,17 +160,41 @@ function zoomFigure(zoomed, x = 0.5, y = 0.5) {
   viewport.scrollTop = zoomed ? y * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
 }
 
-for (const link of document.querySelectorAll(".paper-figure")) {
-  link.onclick = (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
+// Coordinates use the paper figure scaled to 1000px wide.
+function focusPanel(trigger, imageWidth) {
+  const [left, top, width, height] = trigger.dataset.region.split(" ").map(Number);
+  $("#figure-title").textContent = trigger.getAttribute("aria-label").replace("Enlarge ", "");
+  dialog.style.maxWidth = Math.max(360, (imageWidth * width) / 1000) + "px";
+  sheet.style.aspectRatio = width + "/" + height;
+  sheet.style.width = "min(100%, " + (70 * width) / height + "dvh)";
+  Object.assign(figureImage.style, {
+    position: "absolute",
+    left: (-100 * left) / width + "%",
+    top: (-100 * top) / height + "%",
+    width: 100000 / width + "%",
+  });
+  viewport.classList.add("zoomed");
+  zoomButton.textContent = "Show full figure";
+  zoomButton.setAttribute("aria-pressed", "true");
+}
+
+for (const trigger of document.querySelectorAll(".paper-figure, .evidence")) {
+  trigger.onclick = (event) => {
+    if (trigger.tagName === "A" && (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal))
+      return;
     event.preventDefault();
+    const article = trigger.closest("article");
+    const link = article.querySelector(".paper-figure");
     const image = link.querySelector("img");
-    $("#figure-title").textContent = link.closest("article").querySelector("h3").textContent;
+    figureTitle = article.querySelector("h3").textContent;
     figureImage.alt = image.alt;
     figureImage.src = link.href;
+    figureImage.width = Number(image.getAttribute("width"));
+    figureImage.height = Number(image.getAttribute("height"));
     $(".figure-tools a").href = link.href;
     dialog.showModal();
     zoomFigure(false);
+    if (trigger.dataset.region) focusPanel(trigger, Number(image.getAttribute("width")));
   };
 }
 figureImage.onclick = (event) => {

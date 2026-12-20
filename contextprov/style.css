@@ -21,7 +21,7 @@
   --ink: #102e2c;
   --muted: #516260;
   --green: #006b60;
-  --paper: #fafaf6;
+  --paper: #fcfcf9;
   --line: #d9dfd9;
   --accent: #d36448;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -95,7 +95,6 @@ nav,
 .try,
 .buttons,
 .button,
-.eyebrow,
 figcaption,
 figcaption button,
 .under,
@@ -107,7 +106,7 @@ footer,
   align-items: center;
 }
 .bar {
-  height: 82px;
+  height: 72px;
   font-size: 15px;
   font-weight: 520;
 }
@@ -140,26 +139,11 @@ nav {
   grid-template-columns: 47% 53%;
   align-items: center;
   gap: 0;
-  padding: clamp(42px, 4.7vw, 84px) 0 clamp(40px, 4.3vw, 76px);
+  padding: clamp(42px, 4vw, 72px) 0;
 }
 .intro {
-  padding-bottom: 18px;
   position: relative;
   z-index: 1;
-}
-.eyebrow,
-.no {
-  font: 600 12px/1.6 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green);
-  gap: 12px;
-}
-.eyebrow i {
-  display: inline-block;
-  width: 25px;
-  height: 2px;
-  background: currentColor;
 }
 h1,
 h2,
@@ -182,14 +166,12 @@ em {
   font-weight: 420;
 }
 h1 {
-  font-size: clamp(68px, 7.7vw, 111px);
-  letter-spacing: -0.067em;
-  margin: 33px 0 12px;
+  font-size: clamp(68px, 7.6vw, 110px);
+  letter-spacing: -0.056em;
+  margin: 0 0 12px;
   white-space: nowrap;
 }
-h1 em {
-  letter-spacing: -0.076em;
-}
+
 .subtitle {
   max-width: 19em;
   font-size: clamp(22px, 2.05vw, 30px);
@@ -206,7 +188,7 @@ h1 em {
   text-wrap: pretty;
 }
 .buttons {
-  margin-top: 35px;
+  margin-top: 28px;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -214,8 +196,8 @@ h1 em {
   font-size: 15px;
   font-weight: 605;
   padding: 0 22px;
-  height: 50px;
-  border-radius: 8px;
+  height: 46px;
+  border-radius: 5px;
   gap: 10px;
   border: 1px solid #c7d1cb;
   transition:
@@ -249,26 +231,88 @@ h1 em {
   isolation: isolate;
   min-width: 0;
 }
-.art:before {
+/* The two instructions are the ones shown in the software repair figure. */
+.handoff {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  width: fit-content;
+  margin-top: 23px;
+  gap: 10px 15px;
+  font-size: clamp(13px, 1.08vw, 16px);
+  line-height: 1.55;
+}
+.sender,
+.recipient {
+  font-size: 0.91em;
+  font-weight: 590;
+  white-space: nowrap;
+}
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.sender:after {
+  content: "";
+  min-width: 24px;
+  height: 1px;
+  flex: 1;
+  background: #7ea278;
+}
+.recipient {
+  position: relative;
+  margin-left: -4px;
+}
+.recipient:before {
   content: "";
   position: absolute;
-  inset: -3% -3% 7% -4%;
-  background: radial-gradient(circle, #bbccc066 0.8px, transparent 1px) 50%/18px 18px;
-  mask-image: radial-gradient(ellipse, #000 52%, transparent 72%);
-  z-index: -1;
+  left: -15px;
+  top: calc(50% - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #7ea278;
+}
+.instruction {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+.instruction mark {
+  color: #274731;
+  background: #dfeeda;
+  padding: 2px 3px;
+  border-radius: 2px;
+}
+.handoff:hover mark {
+  background: #bfdcb9;
 }
 .section {
-  padding-block: clamp(65px, 6.4vw, 100px);
+  padding-block: clamp(56px, 5vw, 78px);
 }
 .system,
-.method,
 #authors {
-  background: #f0f4ee;
-  border-block: 1px solid var(--line);
+  background: #f2f5f0;
+  border-top: 1px solid var(--line);
 }
 h2 {
-  font-size: clamp(42px, 4.6vw, 69px);
-  margin: 22px 0 36px;
+  font-size: clamp(39px, 3.7vw, 54px);
+  margin: 0 0 30px;
+}
+#video {
+  color: #f9faf3;
+  background: #112e2c;
+}
+#video .under,
+.chapters span:last-child {
+  color: #c6d8d4;
+}
+#video a:hover,
+#video .time,
+#video .chapters button:is(:hover, .active) {
+  color: #94e2cb;
 }
 .walk {
   display: grid;
@@ -323,7 +367,7 @@ h2 {
   font-weight: 600;
 }
 .chapters button {
-  border-top: 1px solid #ccd8cf;
+  border-top: 1px solid #ffffff38;
   text-align: left;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -332,7 +376,7 @@ h2 {
   padding: 22px 0;
 }
 .chapters button:last-child {
-  border-bottom: 1px solid #ccd8cf;
+  border-bottom: 1px solid #ffffff38;
 }
 .chapters strong {
   grid-area: 1/1;
@@ -343,7 +387,6 @@ h2 {
 }
 .chapters span:last-child {
   grid-column: 1/-1;
-  color: var(--muted);
   text-wrap: pretty;
 }
 .time {
@@ -353,15 +396,17 @@ h2 {
 }
 .chapters button:hover,
 .chapters button.active {
-  color: var(--green);
-  border-top-color: var(--green);
+  border-top-color: #94e2cb;
 }
 .chapters button.active .time:before {
   content: "▶ ";
   font-size: 11px;
 }
 .no {
-  color: #a64d33;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 630;
+  margin-bottom: 10px;
   letter-spacing: 0.07em;
 }
 h3 {
@@ -441,11 +486,9 @@ footer a:first-child {
     height: 46px;
     padding: 0 15px;
   }
-  .intro {
-    padding-bottom: 0;
-  }
+
   h1 {
-    margin: 27px 0 10px;
+    margin-bottom: 10px;
   }
 }
 @media (max-width: 850px) {
@@ -510,13 +553,10 @@ footer a:first-child {
     font-size: 14px;
   }
   .hero {
-    gap: 38px;
-    padding: 50px 0 36px;
+    gap: 25px;
+    padding: 36px 0 30px;
   }
-  .eyebrow,
-  .no {
-    font-size: 11px;
-  }
+
   .button {
     font-size: 14px;
     gap: 7px;
@@ -524,7 +564,7 @@ footer a:first-child {
   }
   h1 {
     font-size: 16.1vw;
-    margin: 23px 0 7px;
+    margin-bottom: 7px;
   }
   .buttons {
     gap: 10px;
@@ -539,7 +579,7 @@ footer a:first-child {
     padding-block: 50px;
   }
   h2 {
-    margin: 20px 0 28px;
+    margin: 0 0 24px;
     font-size: 39px;
   }
   .affils {
@@ -571,8 +611,8 @@ footer a:first-child {
   }
 }
 h1 em {
-  margin-left: 0.022em;
-  letter-spacing: -0.064em;
+  margin-left: 0.035em;
+  letter-spacing: -0.053em;
 }
 .subtitle {
   text-wrap: balance;
@@ -641,12 +681,29 @@ h1 em {
   margin-bottom: 26px;
 }
 .figure-intro h3 {
-  margin: 14px 0 0;
+  margin: 0;
 }
 .figure-intro p {
   line-height: 1.65;
   color: var(--muted);
   text-wrap: pretty;
+}
+.evidence {
+  font:
+    650 0.82em/1.4 DM,
+    sans-serif;
+  padding: 0 0.28em;
+  border-radius: 3px;
+  color: #a23d38;
+  background: #fff9f6;
+  border: 1px solid #c67570;
+  cursor: zoom-in;
+  vertical-align: 0.08em;
+}
+.evidence:hover,
+.evidence:focus-visible {
+  background: #ae4440;
+  color: white;
 }
 .figure-intro .link {
   margin-top: 12px;
@@ -656,8 +713,7 @@ h1 em {
   display: block;
   background: white;
   border: 1px solid #cfdad3;
-  box-shadow: 0 8px 28px #152f260b;
-  border-radius: 14px;
+  border-radius: 6px;
   cursor: zoom-in;
   position: relative;
 }
@@ -766,12 +822,20 @@ body:has(dialog[open]) {
 }
 .frame img {
   display: block;
+  height: auto;
   width: 100%;
   cursor: zoom-in;
 }
+.sheet {
+  position: relative;
+  overflow: hidden;
+}
+.frame.zoomed .sheet {
+  margin-inline: auto;
+  width: max-content;
+}
 .frame.zoomed img {
   width: auto;
-  max-width: none;
   cursor: zoom-out;
 }
 .figure-tools button {
@@ -832,22 +896,20 @@ figcaption span {
   gap: 16px;
 }
 .demo-head {
-  margin: 22px 0 26px;
+  margin: 0 0 26px;
 }
 .demo-head h2 {
   margin: 0;
 }
 .views {
   display: flex;
-  border: 1px solid #cdd9d0;
-  padding: 4px;
-  border-radius: 30px;
+  gap: 22px;
 }
 .views button {
   font-size: 14px;
   font-weight: 560;
-  border-radius: 30px;
-  padding: 10px 18px;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0;
   white-space: nowrap;
   color: #45645e;
 }
@@ -855,8 +917,8 @@ figcaption span {
   color: #006b60;
 }
 .views button[aria-selected="true"] {
-  color: #fff;
-  background: var(--green);
+  color: var(--green);
+  border-color: currentColor;
 }
 .prompt {
   margin-bottom: 20px;
@@ -880,11 +942,10 @@ figcaption span {
 }
 .demo-frame,
 .snapshot-detail {
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid #cedad3;
   overflow: hidden;
   background: white;
-  box-shadow: 0 12px 36px #152f2610;
 }
 .demo-frame .sample {
   height: 555px;
@@ -917,9 +978,6 @@ figcaption span {
   .views button span {
     display: none;
   }
-  .views button {
-    padding: 10px 14px;
-  }
 }
 @media (max-width: 960px) {
   .demo-head {
@@ -947,6 +1005,7 @@ figcaption span {
     padding-left: 8px;
   }
   .views {
+    gap: 12px;
     width: 100%;
   }
   .views button {
@@ -1003,6 +1062,7 @@ figcaption span {
   }
 }
 
+#findings,
 #evaluation {
   border-top: 1px solid var(--line);
 }
@@ -1012,7 +1072,7 @@ figcaption span {
 .results {
   overflow-x: auto;
   border: 1px solid #cfdad3;
-  border-radius: 14px;
+  border-radius: 6px;
   background: white;
 }
 .results:focus-visible {
@@ -1140,5 +1200,26 @@ figcaption span {
 @media (max-width: 420px) {
   .accuracy tr > :nth-child(n + 7) {
     padding-inline: 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .handoff {
+    column-gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .handoff {
+    margin-top: 16px;
+    grid-template-columns: auto 1fr;
+    row-gap: 4px;
+    font-size: 15px;
+  }
+  .instruction {
+    grid-column: 1/-1;
+  }
+  .instruction + .sender,
+  .instruction + .sender + .recipient {
+    margin-top: 8px;
   }
 }
