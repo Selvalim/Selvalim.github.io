@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContextProv — Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</title>
+    <meta
+      name="description"
+      content="Trace what each agent received, what changed, and what reached an operation. Explore ContextProv, watch the walkthrough, and try the interactive visualization."
+    />
+    <meta name="theme-color" content="#fafaf6" />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader.woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./page.js" defer></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="play" viewBox="0 0 18 18">
+        <path d="M4.5 2.8 15 9 4.5 15.2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7C5.6.7.5 5.8.5 12.1c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.2.5-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2 1-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.8 18.4.7 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img src="assets/mark.svg" alt="" width="34" height="34" />ContextProv</a
+        >
+        <nav aria-label="Page sections">
+          <a href="#system">System</a><a href="#video">Video</a><a href="#findings">Findings</a
+          ><a href="#authors">Authors</a>
+        </nav>
+        <a class="try" href="./demo/" target="_blank" rel="noopener"
+          >Try live demo <svg><use href="#up" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="eyebrow"><i></i>Visual analytics research</div>
+          <h1>Context<em>Prov</em></h1>
+          <p class="subtitle">Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</p>
+          <p class="lead">
+            An instruction can reach an agent and still be missing from its next model call. ContextProv
+            lets you trace what each agent received, how it changed, and what reached each operation.
+          </p>
+          <div class="buttons">
+            <a class="button primary" id="watch" href="#video"
+              ><svg><use href="#play" /></svg>Watch video <span>4:56</span></a
+            >
+            <a class="button" href="https://github.com/Selvalim/ContextProv"
+              ><svg><use href="#git" /></svg>View code</a
+            >
+          </div>
+        </div>
+
+        <figure class="art">
+          <a class="hero-shot" href="#system"
+            ><img
+              class="example-image"
+              alt="Snapshot View of a message from a subagent to its executor"
+              src="assets/snapshot.webp"
+              fetchpriority="high"
+          /></a>
+          <figcaption>
+            <b>Snapshot View</b><span>A message handoff</span>
+            <button
+              class="guide"
+              aria-label="How to read the snapshot"
+              aria-expanded="false"
+              aria-controls="legend"
+            >
+              ?
+            </button>
+          </figcaption>
+          <div hidden id="legend">
+            <b>Reading the snapshot</b>
+            <p>
+              Read from the inside out. Links show how global context maps to each agent’s local context and
+              which units enter the message. The outer ring shows what changed.
+            </p>
+            <p>The dashed sector marks the receiver. Each color represents a context unit’s role.</p>
+            <div id="roles"></div>
+          </div>
+        </figure>
+      </section>
+      <section class="section system" id="system">
+        <div class="wrap">
+          <div class="eyebrow"><i></i>System examples</div>
+          <div class="demo-head">
+            <h2>One execution, <em>three views.</em></h2>
+            <div class="views" role="tablist" aria-label="Explore the system">
+              <button role="tab" id="trace-tab" aria-selected="true" aria-controls="trace">
+                Provenance<span> View</span>
+              </button>
+              <button
+                role="tab"
+                id="snapshot-tab"
+                aria-selected="false"
+                aria-controls="snapshot"
+                tabindex="-1"
+              >
+                Snapshot<span> View</span>
+              </button>
+              <button
+                role="tab"
+                id="diagnosis-tab"
+                aria-selected="false"
+                aria-controls="diagnosis"
+                tabindex="-1"
+              >
+                Diagnosis<span> View</span>
+              </button>
+            </div>
+          </div>
+          <div class="example" id="trace" role="tabpanel" aria-labelledby="trace-tab">
+            <div class="prompt">
+              <p>
+                <strong>Who received the goal?</strong> Follow the red path from Root to three agents, then
+                see where the Executor passed it on.
+              </p>
+              <button hidden type="button" class="explore">
+                Explore this view <svg><use href="#next" /></svg></button
+              ><button hidden class="restore" type="button">
+                Reset trace <span aria-hidden="true">↺</span>
+              </button>
+            </div>
+            <div class="demo-frame">
+              <div class="sample" data-view="provenance">
+                <a href="assets/provenance.webp" target="_blank" rel="noopener"
+                  ><img
+                    class="example-image"
+                    alt="Trace the goal across six agents"
+                    src="assets/provenance.webp"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+            <p hidden class="note">Hover over a unit to preview its path. Click to keep it highlighted.</p>
+          </div>
+          <div class="example" id="snapshot" role="tabpanel" aria-labelledby="snapshot-tab" hidden>
+            <div class="snapshot-detail">
+              <div>
+                <h3>What went into the message?</h3>
+                <p>
+                  A subagent told the Executor it was waiting for the Planner’s instructions. Follow the
+                  links from the inner ring to see which parts of the subagent’s context went into that
+                  message.
+                </p>
+                <p>
+                  The dashed sector marks the Executor. The outer ring shows what changed after delivery.
+                </p>
+                <div class="role-key"></div>
+                <button hidden type="button" class="explore">
+                  Explore this view <svg><use href="#next" /></svg>
+                </button>
+              </div>
+              <div class="sample" data-view="snapshot">
+                <a href="assets/snapshot.webp" target="_blank" rel="noopener"
+                  ><img
+                    class="example-image"
+                    alt="Explore context before and after message delivery"
+                    src="assets/snapshot.webp"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </div>
+          <div class="example" id="diagnosis" role="tabpanel" aria-labelledby="diagnosis-tab" hidden>
+            <div class="prompt">
+              <p>
+                <strong>How did a Planner see restricted files?</strong> A file listing entered the
+                Planner’s context and remained available to later model calls.
+              </p>
+              <button hidden type="button" class="explore">
+                Explore this view <svg><use href="#next" /></svg>
+              </button>
+            </div>
+            <div class="demo-frame">
+              <div class="sample" data-view="diagnosis">
+                <a href="assets/diagnosis.webp" target="_blank" rel="noopener"
+                  ><img
+                    class="example-image"
+                    alt="Inspect rule violations and their supporting evidence"
+                    src="assets/diagnosis.webp"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="video">
+        <div>
+          <div class="eyebrow"><i></i>System walkthrough</div>
+          <h2>Watch the <em>analysis.</em></h2>
+          <div class="walk">
+            <div>
+              <div class="player">
+                <img
+                  src="assets/poster.webp"
+                  loading="lazy"
+                  alt="ContextProv demonstration with open English captions"
+                />
+                <button class="poster" aria-label="Play demonstration">
+                  <svg><use href="#play" /></svg>
+                </button>
+              </div>
+              <div class="under">
+                <span>04:56 &nbsp; / &nbsp; English captions</span
+                ><a class="youtube" href="https://youtu.be/7wwStM8T2Kw" target="_blank" rel="noopener"
+                  >Watch on YouTube ↗</a
+                >
+              </div>
+            </div>
+            <div class="chapters">
+              <button data-time="32.76">
+                <span class="time">00:32</span><strong>Provenance View</strong
+                ><span
+                  >Follow a goal as agents delegate work. Select a revision to see who received the
+                  update.</span
+                >
+              </button>
+              <button data-time="98.36">
+                <span class="time">01:38</span><strong>Snapshot View</strong
+                ><span
+                  >Compare the context available to an agent with the input of one operation, then inspect
+                  what changed.</span
+                >
+              </button>
+              <button data-time="131.24">
+                <span class="time">02:11</span><strong>Diagnosis View</strong
+                ><span
+                  >Open a flagged rule and trace the evidence back to the message, file read, or model call
+                  behind it.</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="findings">
+        <div class="eyebrow"><i></i>Research findings</div>
+        <h2>What the trace <em>revealed.</em></h2>
+        <div class="stories">
+          <article>
+            <div class="no">01 &nbsp; / &nbsp; Software repair</div>
+            <h3>Two planners received different permissions.</h3>
+            <p>
+              Root told its Planner to avoid inspecting workspace files. A second Planner, created by the
+              Executor, was told only to avoid modifying them. Tracing a file read back to the second
+              Planner’s instructions revealed where the restriction had weakened.
+            </p>
+            <button class="link" data-time="225.52">
+              <svg><use href="#play" /></svg>See the evidence at 03:45
+            </button>
+          </article>
+          <article>
+            <div class="no">02 &nbsp; / &nbsp; Collaborative decision-making</div>
+            <h3>A passing result hid an unsupported claim.</h3>
+            <p>
+              An analyst reported that a hospital access road was clear. An automated check flagged the
+              analyst’s message for omitting a detail about night staffing. The trace showed that the
+              analyst had shared the full report. The Facilitator added the unsupported claim later.
+            </p>
+            <a class="link" id="evidence" href="assets/evidence.webp"
+              ><svg><use href="#up" /></svg>Compare the two reports</a
+            >
+          </article>
+        </div>
+        <aside class="study">
+          <div>
+            <div class="eyebrow">Study</div>
+            <p>7 execution traces &nbsp;·&nbsp; 2 case studies &nbsp;·&nbsp; 12 developers</p>
+          </div>
+          <div>
+            <b>73 <em>of</em> 93</b>
+            <p>
+              flagged issues were confirmed by human reviewers. The remaining flags show why developers need
+              to inspect the underlying evidence.
+            </p>
+          </div>
+        </aside>
+      </section>
+      <section id="authors" class="section">
+        <div class="wrap">
+          <div class="eyebrow"><i></i>Authors</div>
+          <div class="names">
+            <a href="https://wenxiaolin.com/">Xiaolin Wen<sup>1</sup></a
+            ><span>Feng Liang<sup>1</sup></span
+            ><span>Kai Xu<sup>2</sup></span
+            ><span>Can Liu<sup>1</sup></span
+            ><span>Shiwei Chen<sup>1</sup></span
+            ><span>Sizhe Cheng<sup>1</sup></span
+            ><span>Phan Cao Tri Nguyen<sup>1</sup></span
+            ><span>Naufal Adityo<sup>3</sup></span
+            ><span>Yong Wang<sup>1</sup></span>
+          </div>
+          <div class="affils">
+            <span><sup>1</sup>Nanyang Technological University</span
+            ><span><sup>2</sup>University of Nottingham</span><span><sup>3</sup>University of Toronto</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog aria-label="Evidence behind the staffing claim">
+      <div class="dialogHead">
+        <strong>From the original message to the pooled report</strong
+        ><button aria-label="Close figure">×</button>
+      </div>
+      <div class="frame">
+        <img
+          alt="The path in panel B shows that A3 sent the full message to A4. In panel C the Facilitator adds a claim about night staffing."
+        />
+      </div>
+      <p>
+        Panel B shows the complete exchange. Panel C shows where the unsupported claim appeared.
+        <a href="assets/evidence.webp" target="_blank" rel="noopener">Full resolution ↗</a>
+      </p>
+    </dialog>
+    <footer class="wrap">
+      <a href="https://wenxiaolin.com/">← Xiaolin Wen</a
+      ><a href="https://github.com/Selvalim/ContextProv">GitHub ↗</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
