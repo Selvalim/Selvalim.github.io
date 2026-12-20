@@ -96,29 +96,6 @@ for (const target of [$("#roles"), $(".role-key")]) {
     target.append(label);
   }
 }
-const root = $(".try").href;
-for (const button of document.querySelectorAll(".explore")) {
-  button.hidden = false;
-  button.onclick = () => {
-    const container = button.closest(".example").querySelector(".sample");
-    const frame = document.createElement("iframe");
-    frame.src = new URL("?view=" + container.dataset.view, root);
-    frame.title = container.querySelector("img").alt;
-    button.disabled = true;
-    button.textContent = "Loading…";
-    frame.onload = () => {
-      container.querySelector("a")?.remove();
-      button.remove();
-      frame.style.visibility = "visible";
-      if (container.dataset.view === "provenance") {
-        $(".restore").hidden = false;
-        $(".note").hidden = false;
-      }
-    };
-    frame.style.visibility = "hidden";
-    container.append(frame);
-  };
-}
 const tabs = [...document.querySelectorAll(".views [role=tab]")];
 function selectView(button) {
   for (const tab of tabs) {
@@ -127,6 +104,12 @@ function selectView(button) {
     tab.tabIndex = active ? 0 : -1;
     const panel = document.getElementById(tab.getAttribute("aria-controls"));
     panel.hidden = !active;
+    // Load each view on first display and keep its selection when switching tabs.
+    const frame = panel.querySelector("iframe[data-src]");
+    if (active && frame) {
+      frame.src = frame.dataset.src;
+      frame.removeAttribute("data-src");
+    }
   }
 }
 tabs.forEach((tab, index) => {

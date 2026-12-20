@@ -18,7 +18,6 @@
   <body id="top">
     <svg width="0" height="0" class="symbols" aria-hidden="true">
       <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
-      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
       <symbol id="play" viewBox="0 0 18 18">
         <path d="M4.5 2.8 15 9 4.5 15.2Z" fill="currentColor" />
       </symbol>
@@ -129,24 +128,17 @@
                 <strong>Who received the goal?</strong> Follow the red path from Root to three agents, then
                 see where the Executor passed it on.
               </p>
-              <button hidden type="button" class="explore">
-                Explore this view <svg><use href="#next" /></svg></button
-              ><button hidden class="restore" type="button">
-                Reset trace <span aria-hidden="true">↺</span>
-              </button>
+              <button class="restore" type="button">Reset trace <span aria-hidden="true">↺</span></button>
             </div>
             <div class="demo-frame">
-              <div class="sample" data-view="provenance">
-                <a href="assets/provenance.webp" target="_blank" rel="noopener"
-                  ><img
-                    class="example-image"
-                    alt="Trace the goal across six agents"
-                    src="assets/provenance.webp"
-                    loading="lazy"
-                /></a>
-              </div>
+              <iframe
+                class="sample"
+                title="Trace the goal across six agents"
+                loading="lazy"
+                src="./demo/?view=provenance"
+              ></iframe>
             </div>
-            <p hidden class="note">Hover over a unit to preview its path. Click to keep it highlighted.</p>
+            <p class="note">Hover over a unit to preview its path. Click to keep it highlighted.</p>
           </div>
           <div class="example" id="snapshot" role="tabpanel" aria-labelledby="snapshot-tab" hidden>
             <div class="snapshot-detail">
@@ -161,19 +153,12 @@
                   The dashed sector marks the Executor. The outer ring shows what changed after delivery.
                 </p>
                 <div class="role-key"></div>
-                <button hidden type="button" class="explore">
-                  Explore this view <svg><use href="#next" /></svg>
-                </button>
               </div>
-              <div class="sample" data-view="snapshot">
-                <a href="assets/snapshot.webp" target="_blank" rel="noopener"
-                  ><img
-                    class="example-image"
-                    alt="Explore context before and after message delivery"
-                    src="assets/snapshot.webp"
-                    loading="lazy"
-                /></a>
-              </div>
+              <iframe
+                class="sample"
+                title="Explore context before and after message delivery"
+                data-src="./demo/?view=snapshot"
+              ></iframe>
             </div>
           </div>
           <div class="example" id="diagnosis" role="tabpanel" aria-labelledby="diagnosis-tab" hidden>
@@ -182,20 +167,13 @@
                 <strong>How did a Planner see restricted files?</strong> A file listing entered the
                 Planner’s context and remained available to later model calls.
               </p>
-              <button hidden type="button" class="explore">
-                Explore this view <svg><use href="#next" /></svg>
-              </button>
             </div>
             <div class="demo-frame">
-              <div class="sample" data-view="diagnosis">
-                <a href="assets/diagnosis.webp" target="_blank" rel="noopener"
-                  ><img
-                    class="example-image"
-                    alt="Inspect rule violations and their supporting evidence"
-                    src="assets/diagnosis.webp"
-                    loading="lazy"
-                /></a>
-              </div>
+              <iframe
+                class="sample"
+                title="Inspect rule violations and their supporting evidence"
+                data-src="./demo/?view=diagnosis"
+              ></iframe>
             </div>
           </div>
         </div>

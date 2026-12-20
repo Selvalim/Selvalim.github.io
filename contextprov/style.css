@@ -923,8 +923,7 @@ figcaption span {
   display: none !important;
 }
 .hero-shot,
-.sample,
-.sample a {
+.sample {
   position: relative;
   display: block;
   min-width: 0;
@@ -934,36 +933,4 @@ figcaption span {
   height: 100%;
   object-fit: contain;
   display: block;
-}
-.sample iframe,
-.sample a {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.explore {
-  white-space: nowrap;
-  align-items: center;
-  gap: 7px;
-  display: flex;
-  flex-shrink: 0;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 650;
-}
-.explore svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.2s;
-}
-.explore:hover svg {
-  transform: translateX(3px);
-}
-.snapshot-detail .explore {
-  margin-top: 22px;
-}
-.demo-frame .sample:not(:has(iframe)) {
-  height: auto;
-  aspect-ratio: 1258/555;
 }
