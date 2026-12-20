@@ -49,21 +49,10 @@
           <h1>Context<em>Prov</em></h1>
           <p class="subtitle">Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</p>
           <p class="lead">
-            A planner read files it was supposed to avoid. When we traced the instruction in ContextProv, we
-            found it had reached a different planner.
+            ContextProv reconstructs each agent’s context from execution logs and shows what went into each
+            model call, tool call, or message. It flags potential violations of task requirements so
+            developers can trace where information went missing or reached the wrong agent.
           </p>
-          <a
-            class="handoff"
-            href="#findings"
-            aria-label="Read the software repair case. Root told Planner A1 not to inspect the workspace. The Executor told Planner A5 not to modify it."
-          >
-            <span class="sender">Root</span>
-            <span class="recipient">Planner A1</span>
-            <span class="instruction">Do not <mark>inspect</mark> workspace/**.</span>
-            <span class="sender">Executor</span>
-            <span class="recipient">Planner A5</span>
-            <span class="instruction">Do not <mark>modify</mark> workspace/**.</span>
-          </a>
           <div class="buttons">
             <a class="button primary" id="watch" href="#video"
               ><svg><use href="#play" /></svg>Watch video <span>4:56</span></a
@@ -303,6 +292,14 @@
             <div>
               <div class="no">Software repair</div>
               <h3>Where the workspace restriction changed</h3>
+              <div class="handoff" role="group" aria-label="Instructions sent to the two planners">
+                <span class="sender">Root</span>
+                <span class="recipient">Planner A1</span>
+                <span class="instruction">Do not <mark>inspect</mark> workspace/**.</span>
+                <span class="sender">Executor</span>
+                <span class="recipient">Planner A5</span>
+                <span class="instruction">Do not <mark>modify</mark> workspace/**.</span>
+              </div>
             </div>
             <div>
               <p>
