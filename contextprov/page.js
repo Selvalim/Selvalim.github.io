@@ -127,7 +127,7 @@ $(".restore").onclick = () => {
   const frame = $("#trace iframe");
   frame.src = frame.src;
 };
-$(".hero-shot").onclick = () => selectView($("#snapshot-tab"));
+
 function explain(show) {
   legend.hidden = !show;
   guide.setAttribute("aria-expanded", String(show));
@@ -141,13 +141,42 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") explain(false);
 });
 const dialog = $("dialog");
-$("#evidence").onclick = (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
-  event.preventDefault();
-  $("dialog img").src = event.currentTarget.href;
-  dialog.showModal();
+
+const viewport = $(".frame");
+const figureImage = $(".frame img");
+const zoomButton = $(".zoom-figure");
+
+function zoomFigure(zoomed, x = 0.5, y = 0.5) {
+  viewport.classList.toggle("zoomed", zoomed);
+  zoomButton.setAttribute("aria-pressed", String(zoomed));
+  zoomButton.textContent = zoomed ? "Fit to window" : "Zoom in";
+  viewport.scrollLeft = zoomed ? x * viewport.scrollWidth - viewport.clientWidth / 2 : 0;
+  viewport.scrollTop = zoomed ? y * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
+}
+
+for (const link of document.querySelectorAll(".paper-figure")) {
+  link.onclick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
+    event.preventDefault();
+    const image = link.querySelector("img");
+    $("#figure-title").textContent = link.closest("article").querySelector("h3").textContent;
+    figureImage.alt = image.alt;
+    figureImage.src = link.href;
+    $(".figure-tools a").href = link.href;
+    dialog.showModal();
+    zoomFigure(false);
+  };
+}
+figureImage.onclick = (event) => {
+  const bounds = figureImage.getBoundingClientRect();
+  zoomFigure(
+    !viewport.classList.contains("zoomed"),
+    (event.clientX - bounds.left) / bounds.width,
+    (event.clientY - bounds.top) / bounds.height,
+  );
 };
-$("dialog button").onclick = () => dialog.close();
+zoomButton.onclick = () => zoomFigure(!viewport.classList.contains("zoomed"));
+$(".dialogHead button").onclick = () => dialog.close();
 dialog.onclick = (event) => {
   if (event.target === dialog) dialog.close();
 };

@@ -262,6 +262,7 @@ h1 em {
   padding-block: clamp(65px, 6.4vw, 100px);
 }
 .system,
+.method,
 #authors {
   background: #f0f4ee;
   border-block: 1px solid var(--line);
@@ -360,7 +361,6 @@ h2 {
   content: "▶ ";
   font-size: 11px;
 }
-.stories,
 .study {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -377,13 +377,12 @@ h3 {
   font-size: clamp(30px, 2.7vw, 40px);
   line-height: 1.12;
 }
-.stories p,
 .study p {
   color: var(--muted);
   line-height: 1.7;
   text-wrap: pretty;
 }
-.stories p {
+.figure-intro p {
   font-size: 17px;
 }
 .link {
@@ -491,7 +490,6 @@ footer a:first-child {
   }
   .hero,
   .walk,
-  .stories,
   .study {
     grid-template-columns: 1fr;
     gap: 34px;
@@ -586,10 +584,9 @@ footer a:first-child {
   .study {
     margin-top: 32px;
   }
-  .stories p {
+  .figure-intro p {
     font-size: 16px;
   }
-  .stories,
   .study {
     padding-top: 25px;
   }
@@ -661,16 +658,106 @@ h1 em {
   border-radius: 2px;
   margin-right: 5px;
 }
-.stories article {
-  display: flex;
-  flex-direction: column;
+
+.illustrated {
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.illustrated + .illustrated {
+  margin-top: clamp(42px, 5vw, 76px);
+}
+.figure-intro {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 6%;
   align-items: start;
+  margin-bottom: 26px;
 }
-.stories p {
-  margin-bottom: 21px;
+.figure-intro h3 {
+  margin: 14px 0 0;
 }
-.stories .link {
-  margin-top: auto;
+.figure-intro p {
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.figure-intro .link {
+  margin-top: 12px;
+}
+.paper-figure {
+  padding: clamp(8px, 1.25vw, 18px);
+  display: block;
+  background: white;
+  border: 1px solid #cfdad3;
+  box-shadow: 0 8px 28px #152f260b;
+  border-radius: 14px;
+  cursor: zoom-in;
+  position: relative;
+}
+.paper-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.enlarge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: white;
+  background: var(--ink);
+  border-radius: 22px;
+  padding: 7px 14px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.enlarge svg {
+  width: 14px;
+  height: 14px;
+}
+.paper-figure:hover .enlarge,
+.paper-figure:focus-visible .enlarge {
+  opacity: 1;
+  transform: none;
+}
+.paper-figure:hover {
+  border-color: #779d91;
+}
+@media (max-width: 920px) {
+  nav {
+    gap: 18px;
+    margin-right: 18px;
+  }
+  .try {
+    padding-left: 18px;
+  }
+  .figure-intro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .illustrated {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 850px) {
+  nav {
+    display: none;
+  }
+  .bar {
+    justify-content: space-between;
+  }
+  .try {
+    border: 0;
+    padding: 0;
+  }
 }
 dialog {
   width: min(94vw, 1540px);
@@ -688,7 +775,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 .dialogHead,
-dialog p {
+.figure-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -707,14 +794,24 @@ dialog p {
 .frame {
   overflow: auto;
   background: white;
-  max-height: 65vh;
+  max-height: 70dvh;
+  overscroll-behavior: contain;
 }
 .frame img {
   display: block;
   width: 100%;
-  min-width: 930px;
+  cursor: zoom-in;
 }
-dialog p {
+.frame.zoomed img {
+  width: auto;
+  max-width: none;
+  cursor: zoom-out;
+}
+.figure-tools button {
+  font-weight: 620;
+  color: var(--green);
+}
+.figure-tools {
   font-size: 14px;
   flex-wrap: wrap;
 }
@@ -848,9 +945,7 @@ figcaption span {
   font-size: 14px;
   margin-top: 28px;
 }
-#findings {
-  border-top: 1px solid var(--line);
-}
+
 @media (max-width: 1190px) {
   .views button span {
     display: none;
@@ -928,9 +1023,15 @@ figcaption span {
   display: block;
   min-width: 0;
 }
-.example-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
+
+.art .touch-hint {
+  display: none;
+}
+@media (hover: none) {
+  .art .pointer-hint {
+    display: none;
+  }
+  .art .touch-hint {
+    display: inline;
+  }
 }

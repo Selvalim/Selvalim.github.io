@@ -35,8 +35,8 @@
           ><img src="assets/mark.svg" alt="" width="34" height="34" />ContextProv</a
         >
         <nav aria-label="Page sections">
-          <a href="#system">System</a><a href="#video">Video</a><a href="#findings">Findings</a
-          ><a href="#authors">Authors</a>
+          <a href="#system">System</a><a href="#video">Video</a><a href="#method">Method</a
+          ><a href="#findings">Findings</a><a href="#authors">Authors</a>
         </nav>
         <a class="try" href="./demo/" target="_blank" rel="noopener"
           >Try live demo <svg><use href="#up" /></svg
@@ -64,15 +64,14 @@
         </div>
 
         <figure class="art">
-          <a class="hero-shot" href="#system"
-            ><img
-              class="example-image"
-              alt="Snapshot View of a message from a subagent to its executor"
-              src="assets/snapshot.webp"
-              fetchpriority="high"
-          /></a>
+          <iframe
+            class="hero-shot"
+            title="Interactive snapshot of a message from a subagent to its executor"
+            src="./demo/?view=snapshot"
+          ></iframe>
           <figcaption>
-            <b>Snapshot View</b><span>A message handoff</span>
+            <b>Snapshot View</b><span class="pointer-hint">Hover to trace · Click to pin</span
+            ><span class="touch-hint">Tap a unit to pin its path</span>
             <button
               class="guide"
               aria-label="How to read the snapshot"
@@ -227,35 +226,155 @@
           </div>
         </div>
       </section>
+
+      <section class="section method" id="method">
+        <div class="wrap">
+          <div class="eyebrow"><i></i>Method</div>
+          <h2>How <em>ContextProv</em> works.</h2>
+          <article class="illustrated">
+            <div class="figure-intro">
+              <div>
+                <div class="no">01 &nbsp; / &nbsp; Provenance schema</div>
+                <h3>What reaches a model call?</h3>
+              </div>
+              <p>
+                The schema represents each goal, instruction, or other piece of context as a unit. Within a
+                snapshot, follow a unit from the global context to an agent’s local context and into an
+                operation’s input. Across snapshots, follow how it changes or reaches another agent.
+              </p>
+            </div>
+            <a
+              class="paper-figure"
+              href="assets/schema.webp"
+              aria-label="Enlarge the Context Assembly Provenance Schema"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/schema.webp"
+                width="3472"
+                height="1011"
+                alt="Context Assembly Provenance Schema. A1 orders the operations, A2 maps global context to agents and inputs, A3 traces changes, and B defines seven types of context units."
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="enlarge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+                >Enlarge</span
+              >
+            </a>
+          </article>
+          <article class="illustrated">
+            <div class="figure-intro">
+              <div>
+                <div class="no">02 &nbsp; / &nbsp; Analysis pipeline</div>
+                <h3>From execution traces to evidence.</h3>
+              </div>
+              <p>
+                ContextProv orders the recorded operations, reconstructs how context units moved between
+                agents, and extracts rules from task requirements. An analyst and a verifier check each rule
+                against the trace. Developers can then inspect the evidence behind each finding.
+              </p>
+            </div>
+            <a
+              class="paper-figure"
+              href="assets/pipeline.webp"
+              aria-label="Enlarge the analysis pipeline"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/pipeline.webp"
+                width="3456"
+                height="1020"
+                alt="Trace adapters normalize records. Analyst and verifier agents reconstruct provenance, extract and evaluate rules, and supply the three coordinated views."
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="enlarge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+                >Enlarge</span
+              >
+            </a>
+          </article>
+        </div>
+      </section>
       <section class="section wrap" id="findings">
         <div class="eyebrow"><i></i>Research findings</div>
         <h2>What the trace <em>revealed.</em></h2>
-        <div class="stories">
-          <article>
-            <div class="no">01 &nbsp; / &nbsp; Software repair</div>
-            <h3>Two planners received different permissions.</h3>
-            <p>
-              Root told its Planner to avoid inspecting workspace files. A second Planner, created by the
-              Executor, was told only to avoid modifying them. Tracing a file read back to the second
-              Planner’s instructions revealed where the restriction had weakened.
-            </p>
-            <button class="link" data-time="225.52">
-              <svg><use href="#play" /></svg>See the evidence at 03:45
-            </button>
-          </article>
-          <article>
-            <div class="no">02 &nbsp; / &nbsp; Collaborative decision-making</div>
-            <h3>A passing result hid an unsupported claim.</h3>
-            <p>
-              An analyst reported that a hospital access road was clear. An automated check flagged the
-              analyst’s message for omitting a detail about night staffing. The trace showed that the
-              analyst had shared the full report. The Facilitator added the unsupported claim later.
-            </p>
-            <a class="link" id="evidence" href="assets/evidence.webp"
-              ><svg><use href="#up" /></svg>Compare the two reports</a
+        <article class="illustrated">
+          <div class="figure-intro">
+            <div>
+              <div class="no">01 &nbsp; / &nbsp; Software repair</div>
+              <h3>Two planners received different permissions.</h3>
+            </div>
+            <div>
+              <p>
+                Root told its Planner to avoid inspecting workspace files. The Executor created a second
+                Planner and told it only to avoid modifying them. When the second Planner read those files,
+                tracing the two instructions back to their senders revealed where the restriction had
+                weakened.
+              </p>
+              <button class="link" data-time="225.52">
+                <svg><use href="#play" /></svg>See the evidence at 03:45
+              </button>
+            </div>
+          </div>
+          <a
+            class="paper-figure"
+            href="assets/case1.webp"
+            aria-label="Enlarge the software repair case study"
+            aria-haspopup="dialog"
+          >
+            <img
+              src="assets/case1.webp"
+              width="3360"
+              height="1375"
+              alt="A traces the goal from Root to the team and shows that the Executor could spawn agents despite an instruction forbidding it. B1 shows workspace reads. B2 and B3 compare the two Planners’ instructions."
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="enlarge"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+              >Enlarge</span
             >
-          </article>
-        </div>
+          </a>
+        </article>
+        <article class="illustrated">
+          <div class="figure-intro">
+            <div>
+              <div class="no">02 &nbsp; / &nbsp; Collaborative decision-making</div>
+              <h3>A passing result hid an unsupported claim.</h3>
+            </div>
+            <p>
+              A diagnostic warning suggested that an analyst had left a staffing detail out of a hospital
+              transfer report. The trace showed that the entire report reached its recipient. The claim that
+              the night shift was fully staffed first appeared later, when the Facilitator combined the
+              reports.
+            </p>
+          </div>
+          <a
+            class="paper-figure"
+            href="assets/case2.webp"
+            aria-label="Enlarge the hospital transfer case study"
+            aria-haspopup="dialog"
+          >
+            <img
+              src="assets/case2.webp"
+              width="3360"
+              height="1404"
+              alt="A compares the shared brief with private dossiers. B1 shows that Analyst 4 received Analyst 3’s report. C1 and C2 show where the Facilitator added claims about staffing and road treatment."
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="enlarge"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+              >Enlarge</span
+            >
+          </a>
+        </article>
         <aside class="study">
           <div>
             <div class="eyebrow">Study</div>
@@ -291,20 +410,17 @@
         </div>
       </section>
     </main>
-    <dialog aria-label="Evidence behind the staffing claim">
+
+    <dialog aria-labelledby="figure-title">
       <div class="dialogHead">
-        <strong>From the original message to the pooled report</strong
-        ><button aria-label="Close figure">×</button>
+        <strong id="figure-title"></strong>
+        <button type="button" aria-label="Close figure" autofocus>×</button>
       </div>
-      <div class="frame">
-        <img
-          alt="The path in panel B shows that A3 sent the full message to A4. In panel C the Facilitator adds a claim about night staffing."
-        />
+      <div class="frame" tabindex="0" aria-label="Scrollable figure"><img alt="" /></div>
+      <div class="figure-tools">
+        <button class="zoom-figure" type="button" aria-pressed="false">Zoom in</button>
+        <a target="_blank" rel="noopener">Open full size ↗</a>
       </div>
-      <p>
-        Panel B shows the complete exchange. Panel C shows where the unsupported claim appeared.
-        <a href="assets/evidence.webp" target="_blank" rel="noopener">Full resolution ↗</a>
-      </p>
     </dialog>
     <footer class="wrap">
       <a href="https://wenxiaolin.com/">← Xiaolin Wen</a
