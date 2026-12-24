@@ -16,7 +16,8 @@ cv.css('.cv-publications').each do |section|
     title = normalize.call(paper.at_css('p:first-child a').text)
     home_paper = home.css('.paper-box').find { |card| normalize.call(card.at_css('.paper-box-text > p:first-child a').text) == title }
     year = home_paper.at_css('.paper-year').text.to_i
-    [awarded ? 0 : first_author ? 1 : 2, -year]
+    pinned = home_paper['data-cv-pinned'] == 'true'
+    [pinned ? 0 : 1, awarded ? 0 : first_author ? 1 : 2, -year]
   end
   raise "Invalid publication order in #{section.at_css('h2').text}" unless keys == keys.sort
 end

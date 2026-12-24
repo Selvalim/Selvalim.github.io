@@ -9,10 +9,9 @@
 <span class='anchor' id='about-me'></span>
 
 # **Xiaolin Wen 温啸林 (Shawn)**
-I am now a PhD candidate in [VIDA Lab](https://vida-lab.org/) at [Nanyang Technological University (NTU)](https://www.ntu.edu.sg/) under the guidance of [Prof. Yong Wang](https://yong-wang.org/index.html). In 2023, I got my master's degree in computer science at [Vision Computing Lab](https://scuvis.org/), [Sichuan University](https://www.scu.edu.cn/), and my supervisor was [Prof. Min Zhu](https://cs.scu.edu.cn/info/1279/19761.htm). In 2020, I got my dual bachelor's degree in computer science and technology & financial engineering at [Sichuan University](https://www.scu.edu.cn/). I have also served as a reviewer for major conferences and journals in visualization, HCI, and Blockchain, including IEEE VIS, IEEE TVCG, ACM CHI, IEEE PacificVis, ChinaVis, and TWEB.
+I am now a PhD candidate in [VIDA Lab](https://vida-lab.org/) at [Nanyang Technological University (NTU)](https://www.ntu.edu.sg/) under the guidance of [Prof. Yong Wang](https://yong-wang.org/index.html). In 2023, I got my master's degree in computer science at [Vision Computing Lab](https://scuvis.org/), [Sichuan University](https://www.scu.edu.cn/), and my supervisor was [Prof. Min Zhu](https://cs.scu.edu.cn/info/1279/19761.htm). In 2020, I got my dual bachelor's degree in computer science and technology & financial engineering at [Sichuan University](https://www.scu.edu.cn/). I have also served as a reviewer for IEEE VIS, IEEE TVCG, ACM CHI, EuroVis, IEEE PacificVis, ChinaVis, and ACM Transactions on the Web (TWEB).
 
-My research interests include Human-Computer Interaction and Data Visualization.
-Now, I am working on **Visualization for Fintech** and **LLM-assisted Visualization Design**.
+My research interests include **human–computer interaction** and **data visualization**. I design interactive charts and interfaces that help people explore financial transactions. I also study how people use large language models to create visualizations.
 
 Email: [xiaolin004@e.ntu.edu.sg](mailto:xiaolin004@e.ntu.edu.sg)
 
@@ -21,6 +20,7 @@ Email: [xiaolin004@e.ntu.edu.sg](mailto:xiaolin004@e.ntu.edu.sg)
 
 # 🔥 News
 <div class="news-card" markdown="1">
+- *2026.12*: 🎉🎉 [**ContextProv**](./contextprov/) has been accepted by **ACM CHI 2027**! [arXiv](https://arxiv.org/abs/2612.37271)
 - *2026.12*: 📜 **DataRecycle** has been accepted by **IEEE Transactions on Visualization and Computer Graphics (TVCG)**!
 - *2026.10*: 📜 **DFCollection** and **Visualization for Quantum Computing: Current State and Future Directions** have been accepted by **Visual Informatics (VI)** and **IEEE TVCG**, respectively!
 - *2026.08*: 🎓 Passed the Ph.D. Qualifying Examination and became a **Ph.D. candidate**!
@@ -45,7 +45,7 @@ Email: [xiaolin004@e.ntu.edu.sg](mailto:xiaolin004@e.ntu.edu.sg)
 - *2024.07*: 🧑‍💻 Became a Research Engineer at [**Nanyang Technological University**](https://www.ntu.edu.sg/), Singapore!
 - *2024.01*: 🎤 Gave a talk titled "**Visualization for Web3 Fraud Detection**" at [**Sichuan University**](https://www.scu.edu.cn/)!
 - *2023.12*: 📜 **VIOLET** is accepted by **2024 IEEE PacificVis (TVCG Track)**!
-- *2023.09*: 🎤 Attended a panel discussion as a Guest Speaker at the **Web3 Security Forum**, **SMU Singapore**!
+- *2023.09*: 🎤 Spoke as a guest panelist at [**Singapore Management University**](https://www.smu.edu.sg/) to discuss how blockchain data can help people assess risks in Web3.
 - *2023.09*: 🧑‍💻 Became a Research Engineer at [**Singapore Management University**](https://www.smu.edu.sg/)!
 - *2023.06*: 🎓 Graduated from [**Sichuan University**](https://www.scu.edu.cn/) with a Master's degree in **Computer Science and Technology**!
 - *2023.06*: 🎖️ Received the **Research Star Award** and **Excellent Graduation Thesis Award** at [**Sichuan University**](https://www.scu.edu.cn/)!
@@ -153,6 +153,20 @@ Email: [xiaolin004@e.ntu.edu.sg](mailto:xiaolin004@e.ntu.edu.sg)
 <script src="{{ "/assets/js/publication-filters.js" | relative_url }}" defer></script>
 
 <div class="pub-scroll" markdown="1">
+
+<div class='paper-box' data-categories='selected llm-vis' data-cv-pinned='true'><div class='paper-box-image'><div style="position: relative;"><div class="badge">CHI 2027</div><img src='paperInfo/ContextProv.png' alt="ContextProv interface showing Provenance View, Snapshot View, and Diagnosis View" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[ContextProv: Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems](./contextprov/)
+
+<span class="me">Xiaolin Wen</span>, Feng Liang, Kai Xu, Can Liu, Shiwei Chen, Sizhe Cheng, Phan Cao Tri Nguyen, Naufal Adityo, and Yong Wang.
+
+Proceedings of the 2027 ACM CHI Conference on Human Factors in Computing Systems (CHI 2027), Accepted / To Appear, 2027.
+
+[Project Page](./contextprov/) [PDF](./paperInfo/ContextProv.pdf) [arXiv](https://arxiv.org/abs/2612.37271) [Demo](./contextprov/demo/) [Video](https://youtu.be/7wwStM8T2Kw) [Code](https://github.com/Selvalim/ContextProv) [DOI](https://doi.org/10.1145/3856830.3876343)
+</div>
+<div class="paper-year" aria-label="Year 2027">2027</div>
+</div>
 
 <div class='paper-box' data-categories='selected llm-vis awarded'><div class='paper-box-image'><div style="position: relative;"><div class="badge">🏆 PacificVis 2026</div><img src='paperInfo/Athanor.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -677,24 +691,24 @@ China Machine Press, Beijing, 2023. (In Chinese.) ISBN: 978-7-111-72656-2.
 - *2026.06*, **From On-chain Signals to Trustworthy Insights: Visual Analytics for Cryptocurrency Fraud Sensemaking**, [Sichuan University](https://www.scu.edu.cn/), China.
 - *2025.12*, **Intelligent Visual Analytics for Cryptocurrency Fraud Detection**, [Nanjing University](https://www.nju.edu.cn/), China.
 - *2024.01*, **Visualization for Web3 Fraud Detection**, [Sichuan University](https://www.scu.edu.cn/), China.
-- *2023.09*, **Panel Discussion: On-chain Data and Web3 Security**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
+- *2023.09*, **Panel discussion** on using blockchain data to assess risks in Web3, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
 
 
 # 💻 Internships
 
 - *2024.07 – 2024.12*, **Research Engineer**, [Nanyang Technological University](https://www.ntu.edu.sg/), Singapore.
-  - Visualization + LLM.
-  - Visualization for software engineering.
-  - Visualization for FinTech and Web3.
+  - Studied how people use large language models to create visualizations.
+  - Studied visualization techniques for software engineering.
+  - Explored ways to visualize financial and blockchain transactions.
 
 - *2023.09 – 2024.07*, **Research Engineer**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
-  - Visual Identification of Ponzi Scheme on Ethereum.
-  - Visualization for FinTech and Web3.
+  - Studied how visualizations can help analysts identify potential Ponzi schemes on Ethereum.
+  - Explored ways to visualize financial and blockchain transactions.
 
 - *2022.02 – 2022.09*, **Research Assistant**, [Singapore Management University](https://www.smu.edu.sg/), Singapore.
-  - Dynamic Weighted Graph Visualization.
-  - Visual detection of Wash Trading in NFT markets.
-  - Visual Identification of Ponzi Scheme on Ethereum.
+  - Visualized how relationships in weighted networks change over time.
+  - Studied how transaction patterns can reveal potential wash trading in NFT markets.
+  - Studied how visualizations can help analysts identify potential Ponzi schemes on Ethereum.
 
 - *2021.10 – 2021.12*, **Visiting Student**, [Southern University of Science and Technology](https://www.sustech.edu.cn/en/), China.
-  - Dynamic Weighted Graph Visualization.
+  - Visualized how relationships in weighted networks change over time.

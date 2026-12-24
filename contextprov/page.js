@@ -1,10 +1,180 @@
 const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+// 1. SEVEN CONTEXT UNIT ROLE SWATCHES
+const roles = {
+  Goal: "#CE5555",
+  Instruction: "#7EA278",
+  Tools: "#9A86BE",
+  Knowledge: "#6582B8",
+  Artifact: "#D0A64B",
+  State: "#E49BC5",
+  Memory: "#AD9888",
+};
+for (const target of $$("#roles, .role-key")) {
+  for (const [name, color] of Object.entries(roles)) {
+    const label = document.createElement("span");
+    const swatch = document.createElement("i");
+    swatch.style.backgroundColor = color;
+    label.append(swatch, name);
+    target.append(label);
+  }
+}
+
+// 2. HELPER: ENSURE LAZY IFRAME IS LOADED & POST PRESET MESSAGE
+function sendDemoPreset(frame, payload) {
+  if (!frame) return;
+  if (frame.dataset.src) {
+    const url = new URL(frame.dataset.src, location.href);
+    if (payload.units) url.searchParams.set("units", payload.units);
+    if (payload.op) url.searchParams.set("op", payload.op);
+    if (payload.rule) url.searchParams.set("rule", payload.rule);
+    frame.src = url.href;
+    frame.removeAttribute("data-src");
+    return;
+  }
+  if (frame.contentWindow) {
+    frame.contentWindow.postMessage({ type: "contextprov:preset", ...payload }, "*");
+  }
+}
+
+function activateChip(clicked, groupSelector) {
+  const container = clicked.closest(groupSelector);
+  if (!container) return;
+  container.querySelectorAll(".chip").forEach((btn) => btn.classList.toggle("active", btn === clicked));
+}
+
+// 3. HERO STAGE SWITCHER (ANNOTATED OVERVIEW <-> LIVE RADIAL SNAPSHOT)
+const heroTabs = $$(".stage-switch [role=tab]");
+const heroDesc = $("#hero-stage-desc");
+function selectHeroMode(button) {
+  for (const tab of heroTabs) {
+    const active = tab === button;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    panel.hidden = !active;
+    const frame = panel.querySelector("iframe[data-src]");
+    if (active && frame) {
+      frame.src = frame.dataset.src;
+      frame.removeAttribute("data-src");
+    }
+  }
+  if (heroDesc) {
+    heroDesc.textContent =
+      button.id === "hero-tab-live"
+        ? "Interactive radial snapshot: hover or click any context unit to trace how Global and Local contexts enter an operation."
+        : "Three linked views connect automated rule screening (C) with cross-agent timeline provenance (A) and per-operation radial context mapping (B).";
+  }
+}
+heroTabs.forEach((tab) => {
+  tab.onclick = () => selectHeroMode(tab);
+});
+
+$$("[data-hero-op]").forEach((btn) => {
+  btn.onclick = () => {
+    activateChip(btn, ".preset-group");
+    const op = btn.dataset.heroOp;
+    const kicker = $("#hero-op-kicker");
+    if (kicker) kicker.textContent = "Interactive Preview · Operation " + op;
+    sendDemoPreset($("#hero-snapshot-frame"), { op });
+  };
+});
+
+// 4. SYSTEM TABS & CALLOUT JUMPS
+const tabs = $$(".views [role=tab]");
+function selectView(button) {
+  for (const tab of tabs) {
+    const active = tab === button;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    panel.hidden = !active;
+    const frame = panel.querySelector("iframe[data-src]");
+    if (active && frame) {
+      frame.src = frame.dataset.src;
+      frame.removeAttribute("data-src");
+    }
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.onclick = () => selectView(tab);
+  tab.onkeydown = (e) => {
+    const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const button = tabs[(next + tabs.length) % tabs.length];
+    button.focus();
+    selectView(button);
+  };
+});
+
+$$("[data-jump-view]").forEach((card) => {
+  card.onclick = () => {
+    const targetTab = document.getElementById(card.dataset.jumpView);
+    if (targetTab) selectView(targetTab);
+  };
+});
+
+// 5. GUIDED INTERACTIVE PRESETS FOR PROVENANCE, SNAPSHOT, AND DIAGNOSIS VIEWS
+let currentProvUnits = "A0:S0:A0U5";
+$$("[data-prov-units]").forEach((btn) => {
+  btn.onclick = () => {
+    activateChip(btn, ".preset-row");
+    currentProvUnits = btn.dataset.provUnits;
+    $("#prov-caption").textContent = btn.dataset.provCaption;
+    $("#prov-deep-link").href = "./demo/index.html?units=" + encodeURIComponent(currentProvUnits);
+    sendDemoPreset($("#prov-frame"), { units: currentProvUnits });
+  };
+});
+
+$(".restore").onclick = () => {
+  const firstChip = $("[data-prov-units]");
+  if (firstChip) firstChip.click();
+  const frame = $("#prov-frame");
+  frame.src = "./demo/index.html?view=provenance&units=" + encodeURIComponent(currentProvUnits);
+};
+
+$$("[data-snap-op]").forEach((btn) => {
+  btn.onclick = () => {
+    activateChip(btn, ".preset-row");
+    const op = btn.dataset.snapOp;
+    $("#snap-title").textContent = btn.dataset.snapTitle;
+    $("#snap-desc").textContent = btn.dataset.snapDesc;
+    $("#snap-deep-link").href = "./demo/index.html?op=" + encodeURIComponent(op);
+    sendDemoPreset($("#snap-frame"), { op });
+  };
+});
+
+$$("[data-diag-rule]").forEach((btn) => {
+  btn.onclick = () => {
+    activateChip(btn, ".preset-row");
+    const rule = btn.dataset.diagRule;
+    $("#diag-caption").textContent = btn.dataset.diagCaption;
+    $("#diag-deep-link").href = "./demo/index.html?rule=" + encodeURIComponent(rule);
+    sendDemoPreset($("#diag-frame"), { rule });
+  };
+});
+
+// 6. YOUTUBE VIDEO PLAYER & FULL-DURATION CHAPTER HIGHLIGHTING (4:56 = 296s)
 const cover = $(".player img");
 const poster = $(".poster");
-const chapterButtons = [...document.querySelectorAll(".chapters button")];
+const chapterButtons = $$(".chapters button");
+const VIDEO_DURATION_SEC = 297;
 const scrollToPlayer = () => $(".player").scrollIntoView({ block: "center" });
 const videoId = new URL($(".youtube").href).pathname.slice(1);
 let frame, youtube, clock;
+
+function highlightChapter(time) {
+  chapterButtons.forEach((button, i) => {
+    const start = Number(button.dataset.time);
+    const end = Number(chapterButtons[i + 1]?.dataset.time ?? VIDEO_DURATION_SEC);
+    const isHere = time >= Math.floor(start) && time < Math.floor(end);
+    button.classList.toggle("active", isHere);
+    button.setAttribute("aria-current", String(isHere));
+  });
+}
+
 function playYouTube(time) {
   if (youtube) {
     if (time !== undefined) youtube.seekTo(time, true);
@@ -33,7 +203,6 @@ function playYouTube(time) {
   frame.src = src;
   poster.hidden = true;
   cover.replaceWith(frame);
-  // The iframe also works when the optional chapter tracking API is blocked.
   window.onYouTubeIframeAPIReady = () => {
     new YT.Player(frame, {
       events: {
@@ -53,101 +222,28 @@ function playYouTube(time) {
   api.src = "https://www.youtube.com/iframe_api";
   document.head.append(api);
 }
+
 $("#watch").onclick = (event) => {
   event.preventDefault();
   scrollToPlayer();
   playYouTube();
 };
 poster.onclick = () => playYouTube();
-function highlightChapter(time) {
-  chapterButtons.forEach((button, i) => {
-    const isHere =
-      time >= Math.floor(+button.dataset.time) &&
-      time < Math.floor(+(chapterButtons[i + 1]?.dataset.time || 142.75));
-    button.classList.toggle("active", isHere);
-    button.setAttribute("aria-current", String(isHere));
-  });
-}
-document.querySelectorAll("[data-time]").forEach(
-  (button) =>
-    (button.onclick = () => {
-      if (!button.closest(".chapters") || matchMedia("(max-width:850px)").matches) scrollToPlayer();
-      playYouTube(Number(button.dataset.time));
-    }),
-);
-const guide = $(".guide"),
-  legend = $("#legend");
-
-const roles = {
-  Goal: "#CE5555",
-  Instruction: "#7EA278",
-  Tools: "#9A86BE",
-  Knowledge: "#6582B8",
-  Artifact: "#D0A64B",
-  State: "#E49BC5",
-  Memory: "#AD9888",
-};
-for (const target of [$("#roles"), $(".role-key")]) {
-  for (const [name, color] of Object.entries(roles)) {
-    const label = document.createElement("span");
-    const swatch = document.createElement("i");
-    swatch.style.backgroundColor = color;
-    label.append(swatch, name);
-    target.append(label);
-  }
-}
-const tabs = [...document.querySelectorAll(".views [role=tab]")];
-function selectView(button) {
-  for (const tab of tabs) {
-    const active = tab === button;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute("aria-controls"));
-    panel.hidden = !active;
-    // Load each view on first display and keep its selection when switching tabs.
-    const frame = panel.querySelector("iframe[data-src]");
-    if (active && frame) {
-      frame.src = frame.dataset.src;
-      frame.removeAttribute("data-src");
-    }
-  }
-}
-tabs.forEach((tab, index) => {
-  tab.onclick = () => selectView(tab);
-  tab.onkeydown = (e) => {
-    const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    const button = tabs[(next + tabs.length) % tabs.length];
-    button.focus();
-    selectView(button);
+$$("[data-time]").forEach((button) => {
+  button.onclick = () => {
+    if (!button.closest(".chapters") || matchMedia("(max-width:930px)").matches) scrollToPlayer();
+    playYouTube(Number(button.dataset.time));
   };
 });
-$(".restore").onclick = () => {
-  const frame = $("#trace iframe");
-  frame.src = frame.src;
-};
 
-function explain(show) {
-  legend.hidden = !show;
-  guide.setAttribute("aria-expanded", String(show));
-  guide.textContent = show ? "×" : "?";
-}
-guide.onclick = () => explain(legend.hidden);
-document.addEventListener("click", (e) => {
-  if (e.target !== guide && !legend.contains(e.target)) explain(false);
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") explain(false);
-});
+// 7. HIGH-RES FIGURE LIGHTBOX & EVIDENCE REGION CROPPING
 const dialog = $("dialog");
-
 const viewport = $(".frame");
 const figureImage = $(".frame img");
 const zoomButton = $(".zoom-figure");
-
 const sheet = $(".sheet");
 let figureTitle;
+
 function zoomFigure(zoomed, x = 0.5, y = 0.5) {
   $("#figure-title").textContent = figureTitle;
   dialog.style.maxWidth = "";
@@ -178,15 +274,18 @@ function focusPanel(trigger, imageWidth) {
   zoomButton.setAttribute("aria-pressed", "true");
 }
 
-for (const trigger of document.querySelectorAll(".paper-figure, .evidence")) {
+for (const trigger of $$(".paper-figure, .evidence")) {
   trigger.onclick = (event) => {
     if (trigger.tagName === "A" && (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal))
       return;
     event.preventDefault();
-    const article = trigger.closest("article");
-    const link = article.querySelector(".paper-figure");
+    const container = trigger.closest("article, section");
+    const link = trigger.classList.contains("paper-figure")
+      ? trigger
+      : container.querySelector(".paper-figure");
     const image = link.querySelector("img");
-    figureTitle = article.querySelector("h3").textContent;
+    const heading = container.querySelector("h4, h3, h2");
+    figureTitle = heading ? heading.textContent : "ContextProv Figure";
     figureImage.alt = image.alt;
     figureImage.src = link.href;
     figureImage.width = Number(image.getAttribute("width"));
@@ -197,6 +296,7 @@ for (const trigger of document.querySelectorAll(".paper-figure, .evidence")) {
     if (trigger.dataset.region) focusPanel(trigger, Number(image.getAttribute("width")));
   };
 }
+
 figureImage.onclick = (event) => {
   const bounds = figureImage.getBoundingClientRect();
   zoomFigure(
@@ -210,3 +310,26 @@ $(".dialogHead button").onclick = () => dialog.close();
 dialog.onclick = (event) => {
   if (event.target === dialog) dialog.close();
 };
+
+// 8. ONE-CLICK BIBTEX COPY
+const copyBtn = $("#copy-bib");
+if (copyBtn) {
+  copyBtn.onclick = async () => {
+    const text = $("#bibtex-code").textContent.trim();
+    const label = copyBtn.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(text);
+      label.textContent = "Copied ✓";
+      setTimeout(() => {
+        label.textContent = "Copy BibTeX";
+      }, 2000);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents($("#bibtex-code"));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      label.textContent = "Selected ✓";
+    }
+  };
+}

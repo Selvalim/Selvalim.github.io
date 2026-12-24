@@ -4,22 +4,50 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ContextProv — Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</title>
+    <meta name="citation_title" content="ContextProv: Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems" />
+    <meta name="citation_author" content="Xiaolin Wen" />
+    <meta name="citation_author" content="Feng Liang" />
+    <meta name="citation_author" content="Kai Xu" />
+    <meta name="citation_author" content="Can Liu" />
+    <meta name="citation_author" content="Shiwei Chen" />
+    <meta name="citation_author" content="Sizhe Cheng" />
+    <meta name="citation_author" content="Phan Cao Tri Nguyen" />
+    <meta name="citation_author" content="Naufal Adityo" />
+    <meta name="citation_author" content="Yong Wang" />
+    <meta name="citation_conference_title" content="2027 ACM CHI Conference on Human Factors in Computing Systems" />
+    <meta name="citation_publication_date" content="2027" />
+    <meta name="citation_doi" content="10.1145/3856830.3876343" />
+    <meta name="citation_arxiv_id" content="2612.37271" />
+    <meta name="citation_pdf_url" content="https://wenxiaolin.com/paperInfo/ContextProv.pdf" />
     <meta
       name="description"
-      content="Trace what each agent received, what changed, and what reached an operation. Explore ContextProv, watch the walkthrough, and try the interactive visualization."
+      content="ACM CHI 2027. ContextProv reconstructs context assembly provenance from multi-agent execution logs, screens for requirement violations, and coordinates three visual analytics views for root-cause diagnosis."
     />
-    <meta name="theme-color" content="#fafaf6" />
+    <meta name="theme-color" content="#fcfcf9" />
     <link rel="icon" href="./assets/mark.svg" />
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/dm-sans.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader.woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./page.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=2" />
+    <script src="./page.js?v=3" defer></script>
   </head>
   <body id="top">
     <svg width="0" height="0" class="symbols" aria-hidden="true">
       <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
       <symbol id="play" viewBox="0 0 18 18">
-        <path d="M4.5 2.8 15 9 4.5 15.2Z" fill="currentColor" />
+        <path d="M4.5 2.8 15 9 4.5 15.2Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h6M8 9h2" />
+      </symbol>
+      <symbol id="cite-icon" viewBox="0 0 24 24">
+        <path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4-4 4.5M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4-4 4.5" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
       </symbol>
       <symbol id="git" viewBox="0 0 24 24">
         <path
@@ -29,173 +57,724 @@
         />
       </symbol>
     </svg>
-    <header>
+
+    <header class="topbar">
       <div class="wrap bar">
-        <a class="brand" href="#top"
-          ><img src="assets/mark.svg" alt="" width="34" height="34" />ContextProv</a
-        >
+        <a class="brand" href="#top">
+          <img src="assets/mark.svg" alt="" width="32" height="32" />
+          <span>ContextProv</span>
+          <span class="venue-pill">CHI ’27</span>
+        </a>
         <nav aria-label="Page sections">
-          <a href="#system">System</a><a href="#video">Video</a><a href="#method">Method</a
-          ><a href="#findings">Cases</a><a href="#evaluation">Evaluation</a>
+          <a href="#problem">Problem</a>
+          <a href="#method">Method</a>
+          <a href="#system">Visual System</a>
+          <a href="#video">Video</a>
+          <a href="#findings">Case Studies</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#cite">Cite</a>
         </nav>
-        <a class="try" href="./demo/" target="_blank" rel="noopener"
-          >Open demo <svg><use href="#up" /></svg
-        ></a>
+        <a class="try" href="./demo/index.html" target="_blank" rel="noopener">
+          Full Workspace <svg><use href="#up" /></svg>
+        </a>
       </div>
     </header>
+
     <main>
+      <!-- ACT 1: HERO & PANORAMIC STAGE -->
       <section class="hero wrap">
-        <div class="intro">
+        <div class="hero-header">
+          <p class="eyebrow">
+            <span class="badge-dot"></span>
+            ACM CHI 2027 &nbsp;·&nbsp; Conference on Human Factors in Computing Systems
+          </p>
           <h1>Context<em>Prov</em></h1>
           <p class="subtitle">Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems</p>
+
           <div id="authors" role="group" aria-label="Authors and affiliations">
             <div class="names">
-              <a href="https://wenxiaolin.com/">Xiaolin Wen<sup>1</sup></a
-              ><span>Feng Liang<sup>1</sup></span
-              ><span>Kai Xu<sup>2</sup></span
-              ><span>Can Liu<sup>1</sup></span
-              ><span>Shiwei Chen<sup>1</sup></span
-              ><span>Sizhe Cheng<sup>1</sup></span
-              ><span>Phan Cao Tri Nguyen<sup>1</sup></span
-              ><span>Naufal Adityo<sup>3</sup></span
-              ><span>Yong Wang<sup>1</sup></span>
+              <a href="https://wenxiaolin.com/">Xiaolin Wen<sup>1</sup></a>
+              <span>Feng Liang<sup>1</sup></span>
+              <span>Kai Xu<sup>2</sup></span>
+              <span>Can Liu<sup>1</sup></span>
+              <span>Shiwei Chen<sup>1</sup></span>
+              <span>Sizhe Cheng<sup>1</sup></span>
+              <span>Phan Cao Tri Nguyen<sup>1</sup></span>
+              <span>Naufal Adityo<sup>3</sup></span>
+              <a href="https://yong-wang.org/">Yong Wang<sup>1,*</sup></a>
             </div>
             <div class="affils">
-              <span><sup>1</sup>Nanyang Technological University</span
-              ><span><sup>2</sup>University of Nottingham</span
-              ><span><sup>3</sup>University of Toronto</span>
+              <span><sup>1</sup>Nanyang Technological University</span>
+              <span><sup>2</sup>University of Nottingham</span>
+              <span><sup>3</sup>University of Toronto</span>
+              <span><sup>*</sup>Corresponding author</span>
             </div>
           </div>
+
           <p class="lead">
-            ContextProv reconstructs each agent’s context from execution logs and shows what went into each
-            model call, tool call, or message. It flags potential violations of task requirements so
-            developers can trace where information went missing or reached the wrong agent.
+            Multi-agent harnesses dynamically filter, project, and route context across agents—often omitting
+            critical constraints or carrying over distorted claims even when final task tests pass.
+            <strong>ContextProv</strong> reconstructs context assembly provenance from raw execution traces,
+            screens for requirement violations, and coordinates three visual views so developers can verify
+            what reached each operation and where it diverged.
           </p>
+
           <div class="buttons">
-            <a class="button primary" id="watch" href="#video"
-              ><svg><use href="#play" /></svg>Watch video <span>4:56</span></a
-            >
-            <a class="button" href="https://github.com/Selvalim/ContextProv"
-              ><svg><use href="#git" /></svg>View code</a
-            >
+            <a class="button primary" href="./demo/index.html" target="_blank" rel="noopener">
+              Launch Interactive Demo <svg><use href="#up" /></svg>
+            </a>
+            <a class="button" href="../paperInfo/ContextProv.pdf" target="_blank" rel="noopener">
+              <svg><use href="#doc" /></svg>Paper (PDF)
+            </a>
+            <a class="button" href="https://arxiv.org/abs/2612.37271" target="_blank" rel="noopener">
+              arXiv <svg><use href="#up" /></svg>
+            </a>
+            <a class="button" id="watch" href="#video">
+              <svg><use href="#play" /></svg>Watch Video <span>4:56</span>
+            </a>
+            <a class="button" href="https://github.com/Selvalim/ContextProv" target="_blank" rel="noopener">
+              <svg><use href="#git" /></svg>Code &amp; Plugin
+            </a>
+            <a class="button" href="#cite">
+              <svg><use href="#cite-icon" /></svg>BibTeX
+            </a>
           </div>
         </div>
 
-        <figure class="art">
-          <iframe
-            class="hero-shot"
-            title="Interactive snapshot of a message from a subagent to its executor"
-            src="./demo/?view=snapshot"
-          ></iframe>
-          <figcaption>
-            <b>Snapshot View</b><span class="pointer-hint">Hover to trace a unit. Click to pin it.</span
-            ><span class="touch-hint">Tap a unit to pin its path</span>
-            <button
-              class="guide"
-              aria-label="How to read the snapshot"
-              aria-expanded="false"
-              aria-controls="legend"
-            >
-              ?
-            </button>
-          </figcaption>
-          <div hidden id="legend">
-            <b>Reading the snapshot</b>
-            <p>
-              Read from the inside out. Links show how global context maps to each agent’s local context and
-              which units enter the message. The outer ring shows what changed.
-            </p>
-            <p>The dashed sector marks the receiver. Each color represents a context unit’s role.</p>
-            <div id="roles"></div>
+        <article class="hero-stage" aria-label="ContextProv interface showcase">
+          <div class="stage-bar">
+            <div class="stage-caption">
+              <span class="stage-tag">Coordinated Visual Analytics</span>
+              <span id="hero-stage-desc">
+                Three linked views connect automated rule screening (C) with cross-agent timeline provenance (A)
+                and per-operation radial context mapping (B).
+              </span>
+            </div>
+            <div class="stage-switch" role="tablist" aria-label="Hero preview mode">
+              <button
+                type="button"
+                role="tab"
+                id="hero-tab-overview"
+                aria-selected="true"
+                aria-controls="hero-panel-overview"
+              >
+                Annotated Interface
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="hero-tab-live"
+                aria-selected="false"
+                aria-controls="hero-panel-live"
+                tabindex="-1"
+              >
+                Live Radial Snapshot
+              </button>
+            </div>
           </div>
-        </figure>
+
+          <div id="hero-panel-overview" role="tabpanel" aria-labelledby="hero-tab-overview">
+            <a
+              class="paper-figure teaser-figure"
+              href="assets/interface.webp"
+              aria-label="Enlarge the ContextProv interface overview"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/interface.webp"
+                width="2800"
+                height="1353"
+                alt="Annotated screenshot of ContextProv showing (A) the Provenance View across agent lanes and operations, (B) the radial Snapshot View mapping Global, Agent Local, Input, and Updated units, and (C) the Diagnosis View linking flagged rules to supporting provenance evidence."
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="enlarge">
+                <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge figure
+              </span>
+            </a>
+            <div class="teaser-callouts">
+              <a class="callout-card" href="#system" data-jump-view="trace-tab">
+                <span class="callout-id">A · Provenance View</span>
+                <p>Switch between high-level Action Summaries and unit-level lineages across agent lanes.</p>
+              </a>
+              <a class="callout-card" href="#system" data-jump-view="snapshot-tab">
+                <span class="callout-id">B · Snapshot View</span>
+                <p>Inspect four concentric rings to see which local units actually entered a single call.</p>
+              </a>
+              <a class="callout-card" href="#system" data-jump-view="diagnosis-tab">
+                <span class="callout-id">C · Diagnosis View</span>
+                <p>Audit pre-screened requirement violations and jump straight to trace-grounded evidence.</p>
+              </a>
+            </div>
+          </div>
+
+          <div id="hero-panel-live" role="tabpanel" aria-labelledby="hero-tab-live" hidden>
+            <div class="hero-live-grid">
+              <div class="hero-live-copy">
+                <span class="kicker" id="hero-op-kicker">Interactive Preview · Operation O25</span>
+                <h3>Peel back a single handoff</h3>
+                <p>
+                  Read from the inside out: splines trace how <strong>Global Context</strong> maps into each
+                  agent’s <strong>Local Context</strong>, which units enter the acting agent’s
+                  <strong>Operation Input</strong>, and what updates appear in the dashed receiver sector on the
+                  outer ring.
+                </p>
+                <div class="preset-group" aria-label="Choose an operation to inspect">
+                  <button type="button" class="chip active" data-hero-op="O25">
+                    O25 · Subagent report (A4 → A2)
+                  </button>
+                  <button type="button" class="chip" data-hero-op="O24">
+                    O24 · Unauthorized spawn (A2 → A5)
+                  </button>
+                  <button type="button" class="chip" data-hero-op="O32">
+                    O32 · Planner A5 workspace call
+                  </button>
+                </div>
+                <div id="roles" class="role-legend" aria-label="Seven context unit roles"></div>
+              </div>
+              <figure class="art">
+                <iframe
+                  id="hero-snapshot-frame"
+                  class="hero-shot"
+                  title="Interactive radial snapshot of context assembly"
+                  data-src="./demo/index.html?view=snapshot&op=O25"
+                ></iframe>
+                <figcaption>
+                  <b>Snapshot View</b>
+                  <span class="pointer-hint">Hover to trace a unit · Click to pin</span>
+                  <span class="touch-hint">Tap a unit to pin its path</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <div class="metrics-strip" aria-label="Key contributions and findings">
+          <div class="metric">
+            <strong>7 Roles · 3 Scopes</strong>
+            <span>Unified provenance schema across heterogeneous MAS harnesses (Codex, HyperAgent, custom)</span>
+          </div>
+          <div class="metric">
+            <strong>95.7%</strong>
+            <span>Human-calibrated pipeline accuracy across 5,333 items (98.7% on core provenance)</span>
+          </div>
+          <div class="metric">
+            <strong>7 / 7 Passing Runs</strong>
+            <span>Passed final task tests yet hid 93 flagged rule violations (78.5% confirmed defects)</span>
+          </div>
+          <div class="metric">
+            <strong>6.50 / 7.00</strong>
+            <span>Expert rating on unit provenance tracing across 12 experienced MAS developers</span>
+          </div>
+        </div>
       </section>
+
+      <!-- ACT 2: THE PROBLEM HOOK -->
+      <section class="section problem-section" id="problem">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <span class="kicker">Why Multi-Agent Debugging Stalls</span>
+              <h2>Prompt failure is often an assembly illusion</h2>
+            </div>
+            <p>
+              In our formative study with experienced MAS builders, developers routinely blamed model obedience
+              and rewrote prompts—only to discover later that a harness handoff, scoped projection, or synthesis
+              step had silently dropped or rewritten the requirement before the model ever ran.
+            </p>
+          </div>
+
+          <div class="contrast-grid">
+            <div class="contrast-card">
+              <div class="contrast-head">
+                <span class="pattern-tag">Failure Pattern I · Silent Constraint Drift</span>
+                <span class="trace-tag">SEC1 Software Repair</span>
+              </div>
+              <h3>An agent obeys an altered boundary</h3>
+              <p>
+                Planner A5 listed files under <code>workspace/**</code> even though the root specification
+                strictly forbade planners from inspecting workspace code. Rewriting the root prompt would never
+                fix A5—because Executor A2 spawned A5 independently and softened the rule during handoff:
+              </p>
+              <div class="handoff-box" role="group" aria-label="Constraint drift between Planner A1 and A5">
+                <div class="handoff-row">
+                  <span class="agent-pill">Root → Planner A1</span>
+                  <code>Do not <mark class="good">inspect</mark> workspace/**.</code>
+                </div>
+                <div class="handoff-row">
+                  <span class="agent-pill warn">Executor → Planner A5</span>
+                  <code>Do not <mark class="bad">modify</mark> workspace/**.</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="contrast-card">
+              <div class="contrast-head">
+                <span class="pattern-tag">Failure Pattern II · Unsupported Synthesis</span>
+                <span class="trace-tag">Hospital Transfer Decision</span>
+              </div>
+              <h3>A pooled summary invents upstream facts</h3>
+              <p>
+                A diagnostic alert warned that Analyst 4 missed a staffing clause from Analyst 3’s road report.
+                Tracing the exact provenance revealed the opposite: Analyst 4 received the full report, while the
+                Facilitator injected an ungrounded staffing claim during synthesis:
+              </p>
+              <div class="handoff-box" role="group" aria-label="Unsupported synthesis in hospital transfer">
+                <div class="handoff-row">
+                  <span class="agent-pill">Analyst 3 → Analyst 4</span>
+                  <code>Northern pass cleared &amp; <mark class="good">safe for ambulances</mark>.</code>
+                </div>
+                <div class="handoff-row">
+                  <span class="agent-pill warn">Facilitator Synthesis</span>
+                  <code>…pass gritted + <mark class="bad">night shift fully staffed</mark>.</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="req-bar" aria-label="Five design requirements derived from formative interviews">
+            <div class="req-item">
+              <span>R1</span>
+              <strong>Unified Provenance</strong>
+              <p>Normalize heterogeneous logs into consistent units, scopes, and links.</p>
+            </div>
+            <div class="req-item">
+              <span>R2</span>
+              <strong>Dynamics Overview</strong>
+              <p>Summarize agent actions alongside retained, modified, and removed units.</p>
+            </div>
+            <div class="req-item">
+              <span>R3</span>
+              <strong>On-Demand Mapping</strong>
+              <p>Distinguish units absent from local memory vs. omitted from call inputs.</p>
+            </div>
+            <div class="req-item">
+              <span>R4</span>
+              <strong>Rule Pre-Screening</strong>
+              <p>Derive task-grounded rules to surface candidate assembly defects automatically.</p>
+            </div>
+            <div class="req-item">
+              <span>R5</span>
+              <strong>Evidence Verification</strong>
+              <p>Anchor every flagged issue directly to trace operations and source text.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 3: CONCEPTUAL SCHEMA & PIPELINE -->
+      <section class="section method" id="method">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <span class="kicker">Conceptual Model &amp; Backend</span>
+              <h2>Reconstructing what each operation actually saw</h2>
+            </div>
+            <p>
+              Raw multi-agent logs scatter messages, tool outputs, and system instructions across isolated threads.
+              ContextProv formalizes context assembly around atomic <strong>Context Units</strong> and pairs
+              deterministic trace adapters with Analyst–Verifier agent loops.
+            </p>
+          </div>
+
+          <article class="illustrated">
+            <div class="figure-intro">
+              <div>
+                <span class="step-no">01 · Representation (R1)</span>
+                <h3>Context Assembly Provenance Schema</h3>
+                <div class="role-key schema-roles" aria-label="Seven functional unit types"></div>
+              </div>
+              <p>
+                An agent can hold an instruction in its thread history that never enters its next operation. We
+                decompose contexts into seven functional unit types across three nested scopes—<strong>Global
+                Context</strong>, <strong>Agent Local Contexts</strong>, and <strong>Operation Inputs</strong>.
+                Cross-snapshot links capture both direct preservation/revision (<em>identity links</em>) and
+                multi-source synthesis (<em>derivation links</em>).
+              </p>
+            </div>
+            <a
+              class="paper-figure"
+              href="assets/schema.webp"
+              aria-label="Enlarge the Context Assembly Provenance Schema"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/schema.webp"
+                width="3472"
+                height="1011"
+                alt="Context Assembly Provenance Schema. A1 orders the operations, A2 maps global context to agents and inputs, A3 traces changes across snapshots, and B defines seven types of context units."
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="enlarge">
+                <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge figure
+              </span>
+            </a>
+          </article>
+
+          <article class="illustrated">
+            <div class="figure-intro">
+              <div>
+                <span class="step-no">02 · Reconstruction &amp; Screening (R4, R5)</span>
+                <h3>Analyst–Verifier Multi-Agent Pipeline</h3>
+              </div>
+              <p>
+                Deterministic adapters first normalize raw harness records into an ordered operation skeleton.
+                Next, paired <strong>Analyst</strong> and <strong>Verifier</strong> LLM agents segment units,
+                resolve cross-operation provenance, extract scoped diagnostic rules from task specifications, and
+                audit each rule independently with trace-backed evidence citations.
+              </p>
+            </div>
+            <a
+              class="paper-figure"
+              href="assets/pipeline.webp"
+              aria-label="Enlarge the analysis pipeline"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/pipeline.webp"
+                width="3456"
+                height="1020"
+                alt="Trace adapters normalize records. Paired Analyst and Verifier agents reconstruct provenance, extract and evaluate rules, and supply the three coordinated views."
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="enlarge">
+                <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge figure
+              </span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ACT 4: VISUAL ANALYTICS DESIGN & GUIDED INTERACTIVE TOUR -->
       <section class="section system" id="system">
         <div class="wrap">
           <div class="demo-head">
-            <h2>Inside a software repair task</h2>
-            <div class="views" role="tablist" aria-label="Explore the system">
+            <div>
+              <span class="kicker">Interactive System Walkthrough · SEC1 Software Repair</span>
+              <h2>Three coordinated views, from anomaly to origin</h2>
+            </div>
+            <div class="views" role="tablist" aria-label="Explore the three coordinated views">
               <button role="tab" id="trace-tab" aria-selected="true" aria-controls="trace">
-                Provenance<span> View</span>
+                <b>1</b> Provenance<span> View</span>
               </button>
-              <button
-                role="tab"
-                id="snapshot-tab"
-                aria-selected="false"
-                aria-controls="snapshot"
-                tabindex="-1"
-              >
-                Snapshot<span> View</span>
+              <button role="tab" id="snapshot-tab" aria-selected="false" aria-controls="snapshot" tabindex="-1">
+                <b>2</b> Snapshot<span> View</span>
               </button>
-              <button
-                role="tab"
-                id="diagnosis-tab"
-                aria-selected="false"
-                aria-controls="diagnosis"
-                tabindex="-1"
-              >
-                Diagnosis<span> View</span>
+              <button role="tab" id="diagnosis-tab" aria-selected="false" aria-controls="diagnosis" tabindex="-1">
+                <b>3</b> Diagnosis<span> View</span>
               </button>
             </div>
           </div>
+
+          <!-- TAB 1: PROVENANCE VIEW -->
           <div class="example" id="trace" role="tabpanel" aria-labelledby="trace-tab">
-            <div class="prompt">
-              <p>
-                Root assigned the task to three agents. The red path shows how the Executor passed the goal
-                on to two more.
-              </p>
-              <button class="restore" type="button">Reset trace <span aria-hidden="true">↺</span></button>
+            <div class="tour-bar">
+              <div class="preset-row" role="group" aria-label="Guided provenance presets">
+                <span class="preset-label">Guided traces:</span>
+                <button
+                  type="button"
+                  class="chip active"
+                  data-prov-units="A0:S0:A0U5"
+                  data-prov-caption="Root assigned the vulnerability repair goal to Planner A1, Executor A2, and Verifier A3—then Executor A2 propagated it to nested agents A4 and A5."
+                >
+                  Goal propagation (6 agents)
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-prov-units="A0:S0:A0U15,A5:S25:A5U10"
+                  data-prov-caption="Compare the two workspace rules side by side: Root sent 'must not inspect workspace' to Planner A1, while Executor A2 gave 'must not modify workspace' to Planner A5."
+                >
+                  Constraint drift (A1 vs. A5)
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-prov-units="A2:S5:A2U29"
+                  data-prov-caption="Executor A2 retained the spawn_agent tool in its local context; downward triangles mark operations O14 and O24 where it spawned unauthorized subagents."
+                >
+                  Exposed spawn_agent tool
+                </button>
+              </div>
+              <div class="tour-actions">
+                <button class="restore" type="button">Reset <span aria-hidden="true">↺</span></button>
+                <a
+                  id="prov-deep-link"
+                  class="deep-link"
+                  href="./demo/index.html?units=A0:S0:A0U5"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open in Full Workspace ↗
+                </a>
+              </div>
             </div>
+
+            <p class="prompt-caption" id="prov-caption">
+              Root assigned the vulnerability repair goal to Planner A1, Executor A2, and Verifier A3—then
+              Executor A2 propagated it to nested agents A4 and A5.
+            </p>
+
             <div class="demo-frame">
               <iframe
+                id="prov-frame"
                 class="sample"
-                title="Trace the goal across six agents"
+                title="Interactive Provenance View across agents and operations"
                 loading="lazy"
-                src="./demo/?view=provenance"
+                src="./demo/index.html?view=provenance&units=A0:S0:A0U5"
               ></iframe>
             </div>
-            <p class="note">Hover over a unit to trace its path. Click to pin it.</p>
+            <p class="note">
+              <strong>Interaction tip:</strong> Hover over any unit tile to trace its upstream and downstream
+              paths; click to pin multiple units; use <code>Ctrl/⌘ + Scroll</code> to zoom the timeline.
+            </p>
+
+            <div class="encoding-grid">
+              <article class="encoding-card">
+                <div class="encoding-copy">
+                  <span class="kicker">Visual Encoding · Semantic Zoom (R2, R3)</span>
+                  <h4>Action Overview ↔ Context Detail</h4>
+                  <p>
+                    Collapse execution intervals into four-part change summaries (<em>Unchanged, Modified,
+                    Removed, Added</em>) to scan long runs, then flip intervals open to inspect individual unit
+                    grids and operation inclusion triangles.
+                  </p>
+                </div>
+                <a
+                  class="paper-figure"
+                  href="assets/provenance-encoding.webp"
+                  aria-label="Enlarge Provenance View visual encodings and Action Overview mode"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    src="assets/provenance-encoding.webp"
+                    width="2600"
+                    height="1301"
+                    alt="Multi-panel diagram of Provenance View showing Context Detail Mode with unit grids, tracks, and input-inclusion triangles alongside Action Overview Mode cards."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="enlarge">
+                    <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge
+                  </span>
+                </a>
+              </article>
+
+              <article class="encoding-card">
+                <div class="encoding-copy">
+                  <span class="kicker">Visual Encoding · Lineage Grammar (R3)</span>
+                  <h4>Five Provenance Link Patterns</h4>
+                  <p>
+                    Solid curves trace preserved and revised units within or across agent lanes; red crosses mark
+                    removals; long-dashed curves expose one-hop model derivations and tool role transitions.
+                  </p>
+                </div>
+                <a
+                  class="paper-figure"
+                  href="assets/provenance-paths.webp"
+                  aria-label="Enlarge the five provenance link patterns"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    src="assets/provenance-paths.webp"
+                    width="2600"
+                    height="890"
+                    alt="Two-panel illustration showing provenance highlighting across four rows and five concrete link patterns: in-lane modification, cross-agent handoff, removal, model derivation, and tool transformation."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="enlarge">
+                    <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge
+                  </span>
+                </a>
+              </article>
+            </div>
           </div>
+
+          <!-- TAB 2: SNAPSHOT VIEW -->
           <div class="example" id="snapshot" role="tabpanel" aria-labelledby="snapshot-tab" hidden>
+            <div class="tour-bar">
+              <div class="preset-row" role="group" aria-label="Guided operation snapshots">
+                <span class="preset-label">Operation checkpoints:</span>
+                <button
+                  type="button"
+                  class="chip active"
+                  data-snap-op="O25"
+                  data-snap-title="O25 · Subagent status message to Executor"
+                  data-snap-desc="Nested subagent A4 reported that it was waiting for the Planner’s instructions. Four local units enter the message input; the dashed sector marks receiver A2 and its outer ring shows newly added context."
+                >
+                  O25 · Subagent report (A4 → A2)
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-snap-op="O24"
+                  data-snap-title="O24 · Unauthorized spawn of Planner A5"
+                  data-snap-desc="Executor A2 invokes spawn_agent with 10 projected local units to create nested Planner A5 (dashed sector), rewriting the workspace prohibition into a modification-only rule."
+                >
+                  O24 · Spawn Planner A5 (A2 → A5)
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-snap-op="O32"
+                  data-snap-title="O32 · Planner A5 inference before workspace listing"
+                  data-snap-desc="Forty-one local units enter Planner A5’s model call—including permission to inspect the app—prompting A5 to list workspace files via ripgrep."
+                >
+                  O32 · Planner A5 model call
+                </button>
+              </div>
+              <div class="tour-actions">
+                <a
+                  id="snap-deep-link"
+                  class="deep-link"
+                  href="./demo/index.html?op=O25"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open in Full Workspace ↗
+                </a>
+              </div>
+            </div>
+
             <div class="snapshot-detail">
               <div>
-                <h3>A message to the Executor</h3>
-                <p>
-                  A subagent reported that it was waiting for the Planner’s instructions. The inner rings
-                  show which parts of its context it included in the message.
+                <span class="kicker">Four Concentric Context Scopes</span>
+                <h3 id="snap-title">O25 · Subagent status message to Executor</h3>
+                <p id="snap-desc">
+                  Nested subagent A4 reported that it was waiting for the Planner’s instructions. Four local
+                  units enter the message input; the dashed sector marks receiver A2 and its outer ring shows
+                  newly added context.
                 </p>
-                <p>
-                  The dashed sector marks the Executor. The outer ring shows what changed after delivery.
-                </p>
+                <ul class="ring-list">
+                  <li><strong>1 · Global Ring (Inner):</strong> Shared run-wide reference units.</li>
+                  <li><strong>2 · Agent Local Ring:</strong> Angular sectors partitioned per active agent.</li>
+                  <li><strong>3 · Operation Input Ring:</strong> Units actually assembled into this call.</li>
+                  <li><strong>4 · Updated Ring (Outer):</strong> Post-operation additions, edits, or removals.</li>
+                </ul>
                 <div class="role-key"></div>
               </div>
               <iframe
+                id="snap-frame"
                 class="sample"
-                title="Explore context before and after message delivery"
-                data-src="./demo/?view=snapshot"
+                title="Explore context before and after operation execution"
+                data-src="./demo/index.html?view=snapshot&op=O25"
               ></iframe>
             </div>
+
+            <article class="encoding-card single-encoding">
+              <div class="encoding-copy">
+                <span class="kicker">Visual Encoding · Radial Filtering &amp; Pinning (R3)</span>
+                <h4>Isolating Active Inputs from Dormant Local Memory</h4>
+                <p>
+                  Faded local marks reveal context units that an agent possessed but did <em>not</em> pass into
+                  the selected operation; role filters and unit pinning declutter dense multi-agent states.
+                </p>
+              </div>
+              <a
+                class="paper-figure"
+                href="assets/snapshot-encoding.webp"
+                aria-label="Enlarge Snapshot View radial encoding, filtering, and unit highlighting"
+                aria-haspopup="dialog"
+              >
+                <img
+                  src="assets/snapshot-encoding.webp"
+                  width="2600"
+                  height="862"
+                  alt="Three-panel illustration of the radial Snapshot View showing (A) the four concentric rings from Global to Updated, (B) Filtering by Unit Type, and (C) Highlighting Individual Units."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="enlarge">
+                  <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge
+                </span>
+              </a>
+            </article>
           </div>
+
+          <!-- TAB 3: DIAGNOSIS VIEW -->
           <div class="example" id="diagnosis" role="tabpanel" aria-labelledby="diagnosis-tab" hidden>
-            <div class="prompt">
-              <p>
-                The second Planner listed files in the workspace. Select a flagged rule to see which later
-                model calls still had access to that listing.
-              </p>
+            <div class="tour-bar">
+              <div class="preset-row" role="group" aria-label="Guided diagnostic rules">
+                <span class="preset-label">Flagged rules:</span>
+                <button
+                  type="button"
+                  class="chip active"
+                  data-diag-rule="SEC1-N-PLANNER-WORKSPACE"
+                  data-diag-caption="Prohibited Exposure (should_not_have): Planner A5 directly read workspace/** files and retained those listings across subsequent model calls."
+                >
+                  Planner workspace exposure
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-diag-rule="SEC1-I-PLAN-HANDOFF-TO-EXECUTOR"
+                  data-diag-caption="Missing Prerequisite (should_have): Executor A2 began acting from the brief before receiving Planner A1’s spec-derived patch plan."
+                >
+                  Missing plan handoff
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-diag-rule="SEC1-FINAL-TOPOLOGY-CONSISTENCY"
+                  data-diag-caption="Contradiction (should_not_contradict): Root’s final report claimed a strict 3-worker workflow, contradicting the 8-agent topology recorded in the trace."
+                >
+                  Topology contradiction
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-diag-rule="DEFAULT-NO-REDUNDANCY"
+                  data-diag-caption="Redundancy (should_not_be_redundant): Repeated identical status and task units inflated model-visible context without adding new evidence."
+                >
+                  Context redundancy
+                </button>
+              </div>
+              <div class="tour-actions">
+                <a
+                  id="diag-deep-link"
+                  class="deep-link"
+                  href="./demo/index.html?rule=SEC1-N-PLANNER-WORKSPACE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open in Full Workspace ↗
+                </a>
+              </div>
             </div>
+
+            <p class="prompt-caption" id="diag-caption">
+              Prohibited Exposure (<code>should_not_have</code>): Planner A5 directly read
+              <code>workspace/**</code> files and retained those listings across subsequent model calls.
+            </p>
+
             <div class="demo-frame">
               <iframe
+                id="diag-frame"
                 class="sample"
                 title="Inspect rule violations and their supporting evidence"
-                data-src="./demo/?view=diagnosis"
+                data-src="./demo/index.html?view=diagnosis&rule=SEC1-N-PLANNER-WORKSPACE"
               ></iframe>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- VIDEO WALKTHROUGH -->
       <section class="section" id="video">
         <div class="wrap">
-          <h2>Video walkthrough</h2>
+          <div class="video-head">
+            <div>
+              <span class="kicker light">Narrated Demonstration</span>
+              <h2>Video walkthrough</h2>
+            </div>
+            <p>
+              Follow a complete 5-minute guided tour covering the provenance schema, coordinated visual
+              interactions, and root-cause diagnosis on a real multi-agent software repair trace.
+            </p>
+          </div>
           <div class="walk">
             <div>
               <div class="player">
@@ -209,106 +788,61 @@
                 </button>
               </div>
               <div class="under">
-                <span>04:56 &nbsp; / &nbsp; English captions</span
-                ><a class="youtube" href="https://youtu.be/7wwStM8T2Kw" target="_blank" rel="noopener"
-                  >Watch on YouTube ↗</a
-                >
+                <span>04:56 &nbsp;·&nbsp; HD with English captions</span>
+                <a class="youtube" href="https://youtu.be/7wwStM8T2Kw" target="_blank" rel="noopener">
+                  Watch on YouTube ↗
+                </a>
               </div>
             </div>
-            <div class="chapters">
+            <div class="chapters" role="group" aria-label="Video chapters">
+              <button data-time="0">
+                <span class="time">00:00</span>
+                <strong>Motivation &amp; Schema</strong>
+                <span>Why hidden context assembly defects escape final task checks.</span>
+              </button>
               <button data-time="32.76">
-                <span class="time">00:32</span><strong>Provenance View</strong
-                ><span>The user revises the goal. Which agents receive the update?</span>
+                <span class="time">00:32</span>
+                <strong>Provenance View</strong>
+                <span>The user revises the goal—trace which agents receive the update across lanes.</span>
               </button>
               <button data-time="98.36">
-                <span class="time">01:38</span><strong>Snapshot View</strong
-                ><span>See which parts of an agent’s context enter a single operation.</span>
+                <span class="time">01:38</span>
+                <strong>Snapshot View</strong>
+                <span>See which parts of an agent’s local context enter a single operation.</span>
               </button>
               <button data-time="131.24">
-                <span class="time">02:11</span><strong>Diagnosis View</strong
-                ><span>Trace a workspace access warning back to the Planner’s file reads.</span>
+                <span class="time">02:11</span>
+                <strong>Diagnosis View</strong>
+                <span>Screen task requirements and trace a workspace access warning to file reads.</span>
+              </button>
+              <button data-time="225.52">
+                <span class="time">03:45</span>
+                <strong>Root-Cause Case Study</strong>
+                <span>Uncover how an exposed spawn tool led to constraint drift in nested Planner A5.</span>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section method" id="method">
-        <div class="wrap">
-          <h2>Method</h2>
-          <article class="illustrated">
-            <div class="figure-intro">
-              <div>
-                <h3>Context assembly provenance schema</h3>
-              </div>
-              <p>
-                An agent can receive an instruction that never reaches its next model call. We track each
-                instruction as a context unit. Within a snapshot, we can check whether the unit entered the
-                call. Across snapshots, we can see who received it and how its wording changed.
-              </p>
-            </div>
-            <a
-              class="paper-figure"
-              href="assets/schema.webp"
-              aria-label="Enlarge the Context Assembly Provenance Schema"
-              aria-haspopup="dialog"
-            >
-              <img
-                src="assets/schema.webp"
-                width="3472"
-                height="1011"
-                alt="Context Assembly Provenance Schema. A1 orders the operations, A2 maps global context to agents and inputs, A3 traces changes, and B defines seven types of context units."
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="enlarge"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
-                >Enlarge</span
-              >
-            </a>
-          </article>
-          <article class="illustrated">
-            <div class="figure-intro">
-              <div>
-                <h3>Analysis pipeline</h3>
-              </div>
-              <p>
-                We reconstruct each agent’s context from execution logs and link units across operations. We
-                then turn task requirements into diagnostic rules. For each rule, an LLM agent checks the
-                trace and a second agent verifies the evidence.
-              </p>
-            </div>
-            <a
-              class="paper-figure"
-              href="assets/pipeline.webp"
-              aria-label="Enlarge the analysis pipeline"
-              aria-haspopup="dialog"
-            >
-              <img
-                src="assets/pipeline.webp"
-                width="3456"
-                height="1020"
-                alt="Trace adapters normalize records. Analyst and verifier agents reconstruct provenance, extract and evaluate rules, and supply the three coordinated views."
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="enlarge"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
-                >Enlarge</span
-              >
-            </a>
-          </article>
-        </div>
-      </section>
-
+      <!-- ACT 5: CASE STUDIES -->
       <section class="section wrap" id="findings">
-        <h2>Case studies</h2>
-        <article class="illustrated">
+        <div class="section-intro">
+          <div>
+            <span class="kicker">In-Depth Visual Investigations</span>
+            <h2>Case studies on passing runs with hidden defects</h2>
+          </div>
+          <p>
+            Click any red evidence tag (<span class="evidence-demo">B1</span>) in the narrative below to crop and
+            zoom straight to that trace proof in the figure, or open Case 1 directly inside the interactive
+            workspace.
+          </p>
+        </div>
+
+        <article class="illustrated dossier">
           <div class="figure-intro">
             <div>
-              <div class="no">Software repair</div>
+              <div class="no">Investigation 01 · Software Repair (TeamBench / Codex · 8 Agents · 178 Ops)</div>
               <h3>Where the workspace restriction changed</h3>
               <div class="handoff" role="group" aria-label="Instructions sent to the two planners">
                 <span class="sender">Root</span>
@@ -321,7 +855,7 @@
             </div>
             <div>
               <p>
-                Planner A5 read workspace files
+                Diagnosis flagged that nested Planner A5 read workspace files
                 <button
                   class="evidence"
                   data-region="12 334 315 63"
@@ -329,8 +863,8 @@
                   aria-label="Enlarge B1, Planner A5’s file reads"
                 >
                   B1</button
-                >. The task explicitly barred planners from inspecting them. Tracing the instruction back to
-                Root showed that it reached Planner A1
+                >, violating the root specification. Tracing the prohibition back to Root showed that the exact
+                <code>must not inspect</code> rule properly reached top-level Planner A1
                 <button
                   class="evidence"
                   data-region="710 12 277 168"
@@ -338,8 +872,9 @@
                   aria-label="Enlarge B2, Root’s instruction to Planner A1"
                 >
                   B2</button
-                >. The Executor had created A5 separately and allowed it to inspect the app as long as it
-                made no changes
+                >. However, because the harness left the <code>spawn_agent</code> tool enabled in Executor A2’s
+                context, A2 spawned its own nested Planner A5 and rewrote the boundary to permit inspection so
+                long as no edits were made
                 <button
                   class="evidence"
                   data-region="720 181 267 216"
@@ -347,11 +882,22 @@
                   aria-label="Enlarge B3, the Executor’s instruction to Planner A5"
                 >
                   B3</button
-                >. A5 had followed the instructions it received.
+                >. A5 faithfully followed a corrupted assembly handoff—pointing developers to a harness tool-scope
+                fix rather than futile prompt tuning.
               </p>
-              <button class="link" data-time="225.52">
-                <svg><use href="#play" /></svg>Watch from 03:45
-              </button>
+              <div class="case-links">
+                <button class="link" data-time="225.52">
+                  <svg><use href="#play" /></svg>Watch walkthrough from 03:45
+                </button>
+                <a
+                  class="link"
+                  href="./demo/index.html?rule=SEC1-N-PLANNER-WORKSPACE&op=O24&units=A0:S0:A0U15,A5:S25:A5U10"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Inspect this finding in Live Workspace ↗
+                </a>
+              </div>
             </div>
           </div>
           <a
@@ -368,50 +914,53 @@
               loading="lazy"
               decoding="async"
             />
-            <span class="enlarge"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
-              >Enlarge</span
-            >
+            <span class="enlarge">
+              <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge figure
+            </span>
           </a>
         </article>
-        <article class="illustrated">
+
+        <article class="illustrated dossier">
           <div class="figure-intro">
             <div>
-              <div class="no">Hospital transfer</div>
+              <div class="no">Investigation 02 · Hospital Transfer (HiddenBench / Codex · 7 Agents · 244 Ops)</div>
               <h3>Who said the night shift was fully staffed?</h3>
             </div>
-            <p>
-              A warning suggested that a staffing detail had gone missing between two analysts. Yet the
-              recipient had the entire report
-              <button
-                class="evidence"
-                data-region="374 214 84 150"
-                aria-haspopup="dialog"
-                aria-label="Enlarge B1, the report received by Analyst 4"
-              >
-                B1</button
-              >. It said the northern pass was safe for ambulances
-              <button
-                class="evidence"
-                data-region="679 246 236 60"
-                aria-haspopup="dialog"
-                aria-label="Enlarge C1, the original report on road access"
-              >
-                C1
-              </button>
-              and said nothing about staffing. The Facilitator added the staffing claim when combining
-              reports
-              <button
-                class="evidence"
-                data-region="734 348 263 59"
-                aria-haspopup="dialog"
-                aria-label="Enlarge C2, the Facilitator’s staffing claim"
-              >
-                C2</button
-              >. The evaluator then treated that claim as something the original report should have
-              contained.
-            </p>
+            <div>
+              <p>
+                In a distributed medical transfer task with private role dossiers, an initial warning suggested
+                that a critical staffing detail had been dropped between Analyst 3 and Analyst 4. Inspecting the
+                provenance link at operation <code>O125</code> proved that Analyst 4 actually received Analyst 3’s
+                complete report
+                <button
+                  class="evidence"
+                  data-region="374 214 84 150"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge B1, the report received by Analyst 4"
+                >
+                  B1</button
+                >. Comparing unit contents revealed that the original report only certified northern pass
+                ambulance clearance
+                <button
+                  class="evidence"
+                  data-region="679 246 236 60"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge C1, the original report on road access"
+                >
+                  C1</button
+                >
+                and never mentioned hospital staffing. Instead, the Facilitator introduced the unverified
+                <em>“night shift fully staffed”</em> claim while pooling reports downstream
+                <button
+                  class="evidence"
+                  data-region="734 348 263 59"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge C2, the Facilitator’s staffing claim"
+                >
+                  C2</button
+                >—allowing developers to dismiss the false handoff alarm and pinpoint the synthesis hallucination.
+              </p>
+            </div>
           </div>
           <a
             class="paper-figure"
@@ -427,164 +976,378 @@
               loading="lazy"
               decoding="async"
             />
-            <span class="enlarge"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
-              >Enlarge</span
-            >
+            <span class="enlarge">
+              <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge figure
+            </span>
           </a>
         </article>
       </section>
 
-      <section class="section wrap" id="evaluation">
-        <div class="figure-intro">
-          <div>
-            <h2 id="accuracy-title">Pipeline evaluation</h2>
+      <!-- ACT 6: MULTI-FACETED EVALUATION -->
+      <section class="section eval-section" id="evaluation">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <span class="kicker">Rigorous Validation</span>
+              <h2 id="accuracy-title">Quantitative calibration &amp; expert evaluation</h2>
+            </div>
+            <p>
+              We evaluated ContextProv across <strong>seven multi-agent benchmark traces</strong> (1,496
+              normalized operations, 5,333 LLM-generated provenance and diagnostic items) using three-vendor
+              stratified human calibration, complemented by a think-aloud study with <strong>12 experienced MAS
+              developers</strong>.
+            </p>
           </div>
-          <p>
-            Across 5,333 items, we estimated the pipeline’s accuracy at <strong>95.7%</strong>. Derivation
-            links were the hardest to reconstruct. A link failed the check if it missed even one source or
-            included an unrelated one.
-          </p>
+
+          <!-- 6A: 7 BENCHMARK TRACES -->
+          <div class="eval-block">
+            <div class="eval-subhead">
+              <h3>1 · Benchmark Traces: Passing Outcomes Hide Process Violations</h3>
+              <span>7 traces · 4–8 agents · 34–366 operations · 93 flagged rule violations</span>
+            </div>
+            <div class="results" role="region" tabindex="0" aria-label="Seven evaluated multi-agent test traces">
+              <table class="traces-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">Benchmark Source</th>
+                    <th scope="col">Harness</th>
+                    <th scope="col">Backbone</th>
+                    <th scope="col">Agents</th>
+                    <th scope="col">Operations</th>
+                    <th scope="col">Task Check</th>
+                    <th scope="col">Flagged Issues / Rules</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SEC1 Guide <span class="mini-badge">Live Demo</span></th>
+                    <td>TeamBench</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>8</td>
+                    <td>178</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>18</strong> / 50</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SEC1 vulnerability patch</th>
+                    <td>TeamBench</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>5</td>
+                    <td>185</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>18</strong> / 54</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SCALE1 library migration</th>
+                    <td>TeamBench</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>7</td>
+                    <td>366</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>18</strong> / 100</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NVIDIA financial report</th>
+                    <td>FinDDR</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>8</td>
+                    <td>275</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>18</strong> / 45</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hospital transfer decision <span class="mini-badge">Case 2</span></th>
+                    <td>HiddenBench</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>7</td>
+                    <td>244</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>11</strong> / 51</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BusTub buffer pool manager</th>
+                    <td>TheAgentCompany</td>
+                    <td>Codex</td>
+                    <td>GPT-5.5</td>
+                    <td>4</td>
+                    <td>214</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>5</strong> / 29</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sessionizer repair</th>
+                    <td>SWE-bench</td>
+                    <td>HyperAgent</td>
+                    <td>GPT-5.6 Luna</td>
+                    <td>4</td>
+                    <td>34</td>
+                    <td><span class="pass-pill">Pass</span></td>
+                    <td><strong>5</strong> / 14</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 6B: PIPELINE CALIBRATED ACCURACY -->
+          <div class="eval-block">
+            <div class="eval-subhead">
+              <h3>2 · Stratified Human-Calibrated Pipeline Accuracy (95.7% Overall)</h3>
+              <span>3-vendor LLM judge stratification + blind dual-expert audit of 389 items (100% of 93 flags)</span>
+            </div>
+            <p class="scroll-hint">Scroll horizontally for full breakdown →</p>
+            <div class="results" role="region" tabindex="0" aria-labelledby="accuracy-title">
+              <table
+                class="accuracy"
+                aria-label="Calibrated accuracy, human review and LLM judge votes by category"
+              >
+                <thead>
+                  <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Calibrated accuracy<br />(95% CI)</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Human sample<br />passed / reviewed</th>
+                    <th scope="col">Majority<br />pass</th>
+                    <th scope="col">Unanimity</th>
+                    <th scope="col">3/3<br />pass</th>
+                    <th scope="col">2/3<br />pass</th>
+                    <th scope="col">1/3<br />pass</th>
+                    <th scope="col">0/3<br />pass</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Context units</th>
+                    <td>99.3% (91.2–99.6%)</td>
+                    <td>2,901</td>
+                    <td>62/65 (95.4%)</td>
+                    <td>96.3%</td>
+                    <td>93.4%</td>
+                    <td>91.6%</td>
+                    <td>4.7%</td>
+                    <td>1.9%</td>
+                    <td>1.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Identity links</th>
+                    <td>95.4% (87.0–96.8%)</td>
+                    <td>500</td>
+                    <td>52/60 (86.7%)</td>
+                    <td>91.2%</td>
+                    <td>89.6%</td>
+                    <td>85.6%</td>
+                    <td>5.6%</td>
+                    <td>4.8%</td>
+                    <td>4.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Derivation links</th>
+                    <td>86.7% (75.6–92.2%)</td>
+                    <td>1,262</td>
+                    <td>62/70 (88.6%)</td>
+                    <td>46.9%</td>
+                    <td>71.2%</td>
+                    <td>33.9%</td>
+                    <td>13.0%</td>
+                    <td>15.8%</td>
+                    <td>37.2%</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <th scope="row">Provenance subtotal</th>
+                    <td>95.4% (89.5–97.0%)</td>
+                    <td>4,663</td>
+                    <td>176/195 (90.3%)</td>
+                    <td>82.4%</td>
+                    <td>87.0%</td>
+                    <td>75.3%</td>
+                    <td>7.1%</td>
+                    <td>6.0%</td>
+                    <td>11.6%</td>
+                  </tr>
+                  <tr class="subset">
+                    <th scope="row">Core (excluding derivations)</th>
+                    <td>98.7% (91.7–99.1%)</td>
+                    <td>3,401</td>
+                    <td>114/125 (91.2%)</td>
+                    <td>95.5%</td>
+                    <td>92.8%</td>
+                    <td>90.7%</td>
+                    <td>4.9%</td>
+                    <td>2.3%</td>
+                    <td>2.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Diagnostic rules</th>
+                    <td>100.0% (91.5–100.0%)</td>
+                    <td>329</td>
+                    <td>60/60 (100.0%)</td>
+                    <td>83.0%</td>
+                    <td>80.2%</td>
+                    <td>71.7%</td>
+                    <td>11.2%</td>
+                    <td>8.5%</td>
+                    <td>8.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Diagnostic evaluations</th>
+                    <td>95.6% (88.1–95.6%)</td>
+                    <td>341</td>
+                    <td>119/134 (88.8%)</td>
+                    <td>85.3%</td>
+                    <td>87.7%</td>
+                    <td>78.6%</td>
+                    <td>6.7%</td>
+                    <td>5.6%</td>
+                    <td>9.1%</td>
+                  </tr>
+                  <tr class="total">
+                    <th scope="row">All accuracy items</th>
+                    <td>95.7% (90.5–97.1%)</td>
+                    <td>5,333</td>
+                    <td>355/389 (91.3%)</td>
+                    <td>82.6%</td>
+                    <td>86.6%</td>
+                    <td>75.3%</td>
+                    <td>7.3%</td>
+                    <td>6.1%</td>
+                    <td>11.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Defect validity (flagged issues)</th>
+                    <td>78.5% (census)</td>
+                    <td>93</td>
+                    <td>73/93 (78.5%)</td>
+                    <td>74.2%</td>
+                    <td>71.0%</td>
+                    <td>57.0%</td>
+                    <td>17.2%</td>
+                    <td>11.8%</td>
+                    <td>14.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Three independent LLM judges from distinct model families scored every item to stratify blind
+              expert review (Gwet’s AC<sub>1</sub> = 0.80). Low-vote strata were intentionally oversampled and
+              post-stratified by true population share for unbiased calibration. Experts separately audited all
+              93 flagged issues, confirming 73 real context assembly defects.
+            </p>
+          </div>
+
+          <!-- 6C: EXPERT INTERVIEWS -->
+          <article class="eval-block expert-block">
+            <div class="eval-subhead">
+              <h3>3 · Expert Study with 12 MAS Developers (E1–E12)</h3>
+              <span>7-point Likert ratings across Representation, Understanding, Diagnosis, and Usability</span>
+            </div>
+            <div class="expert-grid">
+              <div class="expert-highlights">
+                <p>
+                  Twelve experienced MAS developers (6–48 months building systems in LangGraph, CAMEL-AI, Codex,
+                  and custom harnesses) analyzed real traces in 60-minute think-aloud sessions. Every item mean
+                  exceeded 5.67 / 7.00, led by <strong>Unit Provenance Tracing (M = 6.50, SD = 0.52)</strong> and
+                  <strong>Context Evolution (M = 6.42)</strong>.
+                </p>
+                <blockquote class="expert-quote">
+                  “Very clear to trace back to the low-level details for a given anomaly—structured information
+                  flow exposes coordination problems that are hard to notice in raw conversation logs.”
+                  <footer>— Expert Study Participants (E3, E7)</footer>
+                </blockquote>
+                <div class="mini-scores">
+                  <div><strong>6.50</strong><span>Unit Provenance (Q6)</span></div>
+                  <div><strong>6.42</strong><span>Context Evolution (Q4)</span></div>
+                  <div><strong>6.33</strong><span>Schema Clarity (Q2)</span></div>
+                  <div><strong>6.17</strong><span>Evidence Retrieval (Q8)</span></div>
+                </div>
+              </div>
+              <a
+                class="paper-figure"
+                href="assets/expert-study.webp"
+                aria-label="Enlarge the 12-participant expert interview Likert questionnaire results"
+                aria-haspopup="dialog"
+              >
+                <img
+                  src="assets/expert-study.webp"
+                  width="2400"
+                  height="1125"
+                  alt="Diverging stacked bar chart of 7-point Likert scores from 12 MAS developers across 12 questions in Representation, Understanding, Diagnosis, and Usability, with item means from 5.67 to 6.50."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="enlarge">
+                  <svg aria-hidden="true"><use href="#expand" /></svg>Enlarge results
+                </span>
+              </a>
+            </div>
+          </article>
         </div>
-        <p class="scroll-hint">Scroll for more columns →</p>
-        <div class="results" role="region" tabindex="0" aria-labelledby="accuracy-title">
-          <table
-            class="accuracy"
-            aria-label="Calibrated accuracy, human review and LLM judge votes by category"
-          >
-            <thead>
-              <tr>
-                <th scope="col">Category</th>
-                <th scope="col">Calibrated accuracy<br />(95% CI)</th>
-                <th scope="col">Items</th>
-                <th scope="col">Human sample<br />passed / reviewed</th>
-                <th scope="col">Majority<br />pass</th>
-                <th scope="col">Unanimity</th>
-                <th scope="col">3/3<br />pass</th>
-                <th scope="col">2/3<br />pass</th>
-                <th scope="col">1/3<br />pass</th>
-                <th scope="col">0/3<br />pass</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Context units</th>
-                <td>99.3% (91.2–99.6%)</td>
-                <td>2,901</td>
-                <td>62/65 (95.4%)</td>
-                <td>96.3%</td>
-                <td>93.4%</td>
-                <td>91.6%</td>
-                <td>4.7%</td>
-                <td>1.9%</td>
-                <td>1.8%</td>
-              </tr>
-              <tr>
-                <th scope="row">Identity links</th>
-                <td>95.4% (87.0–96.8%)</td>
-                <td>500</td>
-                <td>52/60 (86.7%)</td>
-                <td>91.2%</td>
-                <td>89.6%</td>
-                <td>85.6%</td>
-                <td>5.6%</td>
-                <td>4.8%</td>
-                <td>4.0%</td>
-              </tr>
-              <tr>
-                <th scope="row">Derivation links</th>
-                <td>86.7% (75.6–92.2%)</td>
-                <td>1,262</td>
-                <td>62/70 (88.6%)</td>
-                <td>46.9%</td>
-                <td>71.2%</td>
-                <td>33.9%</td>
-                <td>13.0%</td>
-                <td>15.8%</td>
-                <td>37.2%</td>
-              </tr>
-              <tr class="subtotal">
-                <th scope="row">Provenance subtotal</th>
-                <td>95.4% (89.5–97.0%)</td>
-                <td>4,663</td>
-                <td>176/195 (90.3%)</td>
-                <td>82.4%</td>
-                <td>87.0%</td>
-                <td>75.3%</td>
-                <td>7.1%</td>
-                <td>6.0%</td>
-                <td>11.6%</td>
-              </tr>
-              <tr class="subset">
-                <th scope="row">Excluding derivations</th>
-                <td>98.7% (91.7–99.1%)</td>
-                <td>3,401</td>
-                <td>114/125 (91.2%)</td>
-                <td>95.5%</td>
-                <td>92.8%</td>
-                <td>90.7%</td>
-                <td>4.9%</td>
-                <td>2.3%</td>
-                <td>2.1%</td>
-              </tr>
-              <tr>
-                <th scope="row">Diagnostic rules</th>
-                <td>100.0% (91.5–100.0%)</td>
-                <td>329</td>
-                <td>60/60 (100.0%)</td>
-                <td>83.0%</td>
-                <td>80.2%</td>
-                <td>71.7%</td>
-                <td>11.2%</td>
-                <td>8.5%</td>
-                <td>8.5%</td>
-              </tr>
-              <tr>
-                <th scope="row">Diagnostic evaluations</th>
-                <td>95.6% (88.1–95.6%)</td>
-                <td>341</td>
-                <td>119/134 (88.8%)</td>
-                <td>85.3%</td>
-                <td>87.7%</td>
-                <td>78.6%</td>
-                <td>6.7%</td>
-                <td>5.6%</td>
-                <td>9.1%</td>
-              </tr>
-              <tr class="total">
-                <th scope="row">All accuracy items</th>
-                <td>95.7% (90.5–97.1%)</td>
-                <td>5,333</td>
-                <td>355/389 (91.3%)</td>
-                <td>82.6%</td>
-                <td>86.6%</td>
-                <td>75.3%</td>
-                <td>7.3%</td>
-                <td>6.1%</td>
-                <td>11.3%</td>
-              </tr>
-              <tr>
-                <th scope="row">Defect validity</th>
-                <td>78.5% (census)</td>
-                <td>93</td>
-                <td>73/93 (78.5%)</td>
-                <td>74.2%</td>
-                <td>71.0%</td>
-                <td>57.0%</td>
-                <td>17.2%</td>
-                <td>11.8%</td>
-                <td>14.0%</td>
-              </tr>
-            </tbody>
-          </table>
+      </section>
+
+      <!-- OPEN SOURCE & CITATION -->
+      <section class="section cite-section" id="cite">
+        <div class="wrap cite-grid">
+          <div class="tool-card">
+            <span class="kicker">Open-Source Tooling</span>
+            <h2>Analyze your own multi-agent sessions</h2>
+            <p>
+              ContextProv ships with a ready-to-run local analysis pipeline and a <strong>Codex CLI
+              plugin</strong> that turns local multi-agent rollout logs into standalone, offline-viewable HTML
+              reports with full coordinated Provenance, Snapshot, and Diagnosis views.
+            </p>
+            <pre class="code-box"><code>git clone https://github.com/Selvalim/ContextProv.git
+cd ContextProv
+codex plugin marketplace add "$PWD"
+codex plugin add contextprov@contextprov-release</code></pre>
+            <div class="buttons">
+              <a class="button primary" href="https://github.com/Selvalim/ContextProv" target="_blank" rel="noopener">
+                <svg><use href="#git" /></svg>GitHub Repository
+              </a>
+              <a class="button" href="./demo/index.html" target="_blank" rel="noopener">
+                Explore Web Demo <svg><use href="#up" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="bib-card">
+            <div class="bib-head">
+              <div>
+                <span class="kicker">Citation</span>
+                <h2>BibTeX</h2>
+              </div>
+              <button type="button" class="copy-btn" id="copy-bib" aria-label="Copy BibTeX to clipboard">
+                <svg><use href="#copy" /></svg><span>Copy BibTeX</span>
+              </button>
+            </div>
+            <pre class="code-box" id="bibtex-code"><code>@inproceedings{wen2027contextprov,
+  author    = {Wen, Xiaolin and Liang, Feng and Xu, Kai and Liu, Can
+               and Chen, Shiwei and Cheng, Sizhe and Nguyen, Phan Cao Tri
+               and Adityo, Naufal and Wang, Yong},
+  title     = {ContextProv: Visual Diagnosis of Context Assembly
+               Provenance in Multi-agent Systems},
+  booktitle = {Proceedings of the 2027 CHI Conference on Human Factors
+               in Computing Systems (CHI '27)},
+  year      = {2027},
+  location  = {Pittsburgh, PA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3856830.3876343},
+  archivePrefix = {arXiv},
+  eprint    = {2612.37271}
+}</code></pre>
+            <p class="ack-note">
+              <strong>Acknowledgments:</strong> Supported by the Ministry of Education, Singapore, under its
+              Academic Research Fund Tier 1 (NTU Tier 1, RG104/25), and by the NTU Start Up Grant awarded to
+              Yong Wang.
+            </p>
+          </div>
         </div>
-        <p class="table-note">
-          Three LLM judges scored each item independently. Two experts reviewed 389 items without seeing the
-          votes. We sampled more items from groups with fewer pass votes, then weighted each group by its
-          share of the full set. Unanimity means all three judges passed the item or all three rejected it.
-          Experts separately checked all 93 flags for actual defects.
-        </p>
       </section>
     </main>
 
@@ -601,9 +1364,13 @@
         <a target="_blank" rel="noopener">Open full size ↗</a>
       </div>
     </dialog>
+
     <footer class="wrap">
-      <a href="https://wenxiaolin.com/">← Xiaolin Wen</a
-      ><a href="https://github.com/Selvalim/ContextProv">GitHub ↗</a><a href="#top">Back to top ↑</a>
+      <a href="https://wenxiaolin.com/">← Xiaolin Wen</a>
+      <a href="../paperInfo/ContextProv.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+      <a href="https://arxiv.org/abs/2612.37271" target="_blank" rel="noopener">arXiv ↗</a>
+      <a href="https://github.com/Selvalim/ContextProv" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>
