@@ -1,6 +1,6 @@
 {
   "author_id": "qN8hC60AAAAJ",
-  "updated": "2026-12-17T08:51:29.297831+00:00",
+  "updated": "2026-12-26T14:32:25.786182+00:00",
   "citedby": 228,
   "cites_per_year": {
     "2022": 11,
@@ -123,6 +123,12 @@
       "num_citations": 1,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:Y0pCki6q_DkC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413568744862795471"
+    },
+    {
+      "title": "ContextProv: Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems",
+      "num_citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:aqlVkmm33-oC",
+      "citations_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:aqlVkmm33-oC"
     },
     {
       "title": "DataRecycle: Trustworthy Distillation of Structured Data from Scattered Web Evidence",
