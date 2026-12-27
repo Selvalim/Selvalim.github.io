@@ -109,12 +109,13 @@ function createCompare({root,get,page,wake,cards,shuffled,die,cube,settle,reduce
     const action=playingCards?'抽牌':'摇骰'
     const headline=done?(tie?leaders.length+' 人并列第一':name(leaders[0])+'获胜'):'轮到 '+name(shown)+action
     const orderList=done?ranked:range(shown).reverse()
+    const rolling=fresh&&!playingCards&&!reduced()
     const rows=orderList.map(i=>{
-      const lead=done&&leaders.includes(i)
+      const lead=done&&!rolling&&leaders.includes(i)
       const h=hands[i]
       return `<section class="${lead?'cmpLead':''} ${fresh&&i>=shown-fresh?'cmpNew':''}">
         <strong>${lead?'★ ':''}${name(i)}<span>${sum?total(h)+' 点':playingCards?cards[h[0]].symbol+' 起':h[0]+' 点起'}</span></strong>
-        <div class="cmpHand" style="--count:${Math.min(6,size)}">${pieces(h,fresh&&i>=shown-fresh&&!reduced())}</div>
+        <div class="cmpHand" style="--count:${Math.min(6,size)}">${pieces(h,rolling&&i>=shown-fresh)}</div>
       </section>`
     }).join('')
     const subtitle=done?(tie?'金色座位进入加赛':'已按本轮成绩排名'):`已完成 ${shown} / ${seats.length} 人`
@@ -127,12 +128,17 @@ function createCompare({root,get,page,wake,cards,shuffled,die,cube,settle,reduce
       <div class="cmpActions">${shown<seats.length-1?'<button id="cmpAll">全部'+action+'</button>':''}
         <button id="cmpGo" class="pMain">${done?(tie?'并列者加赛':'全员再来一局'):name(shown)+' '+action}</button></div>`)
     get('#pBack').textContent='‹ 游戏库'
-    if(fresh&&!playingCards&&!reduced()){
+    if(rolling){
       const actions=get('.cmpActions'),rows=get('.cmpRows')
       actions.querySelectorAll('button').forEach(b=>b.disabled=true)
       rows.classList.add('cmpRolling')
       settle(rows,()=>{
         rows.classList.remove('cmpRolling')
+        if(done)for(const i of leaders){
+          const winner=rows.children[orderList.indexOf(i)]
+          winner.classList.add('cmpLead')
+          winner.querySelector('strong').prepend('★ ')
+        }
         actions.querySelectorAll('button').forEach(b=>b.disabled=false)
       })
     }

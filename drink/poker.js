@@ -371,6 +371,7 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
     if(surf.drawn===52)wake()
   }
   function surfBoard(animation=''){
+    const pendingStatus=animation==='flip'&&!reduced()?get('.sStatus'):null
     const {deck,drawn,streak,passed,last,drinks}=surf
     const left=52-drawn,win=streak===options.goal,current=cards[deck[drawn-1]]
     const previous=last&&cards[deck[drawn-2]]
@@ -415,7 +416,12 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
       const actions=get('.sBottom')
       actions.inert=true
       const overlay=get('.sShow')
-      setTimeout(()=>{overlay?.remove();actions.inert=false},animation==='flip'?880:390)
+      const updated=get('.sStatus')
+      if(pendingStatus)updated.replaceWith(pendingStatus)
+      const showResult=()=>{if(pendingStatus?.isConnected)pendingStatus.replaceWith(updated)}
+      const flip=overlay?.querySelector('.sRotate').getAnimations()[0]
+      flip?.finished.then(showResult,showResult)
+      setTimeout(()=>{showResult();overlay?.remove();actions.inert=false},animation==='flip'?880:390)
     }
     if(left){
       const image=new Image()
@@ -546,7 +552,6 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
     const timing={duration:1250,fill:'forwards',easing:'ease-in-out'}
     original.animate([{transform:'none'},{transform:pose(-offset,0,scale),offset:.25},{transform:pose(-offset,0,scale),offset:.74},{transform:'none'}],timing)
     flying.animate([{transform:pose(rail.clientWidth*.78,-to.height*.18,.55)},{transform:pose(offset,0,scale),offset:.25},{transform:pose(offset,0,scale),offset:.74},{transform:'none'}],timing)
-    flying.firstChild.animate([{transform:'rotateY(0)'},{transform:'rotateY(180deg)'}],{duration:360,delay:130,fill:'both'})
     setTimeout(()=>{
       if(!stage.isConnected)return
       get('.wFeedback').innerHTML=waveMessage()

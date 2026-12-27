@@ -21,7 +21,6 @@
 .pullWell:before{inset:8%;border:1px solid #e9d49561;outline:1px solid #e9d49530;outline-offset:4px;background:repeating-linear-gradient(65deg,#ffffff04 0 1px,transparent 1px 3px)}
 #dice[data-screen=pullSetup] .pullBowl{width:min(73%,max(124px,calc(100dvh - 510px)),280px)}
 .pullPiece{position:absolute;display:grid;place-items:center;width:1em;height:1em;transform:translate(-50%,-50%) rotate(var(--tilt));line-height:1}
-#dice .pullPiece>.die{box-shadow:0 .045em #dbcbb0,0 .085em #ac9067,0 .14em .14em #001713a8,inset 0 .035em .05em white}
 .pullPiece.bonus{color:#ffe09c;border-radius:22%;font-weight:400;background:#12372e;box-shadow:inset 0 0 0 2px #efcd84}
 #dice .pullMeter{display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:14px;color:#b9d5c9}
 #dice .pullMeter strong{font-size:18px;color:#f5d597;font-variant-numeric:tabular-nums}
@@ -35,25 +34,46 @@
 #dice .pullWin span{font-size:12cqw}
 #dice .pullWin strong{font-size:13cqw;letter-spacing:.08em}
 #dice .pullWin p{font-size:5cqw}
-.pullCube{display:inline-block;flex:none;vertical-align:middle;width:1em;height:1em;position:relative;transform-style:preserve-3d;animation:pullTumble .74s ease-out var(--lag,0ms) both}
+/* Project every face independently so mobile compositors cannot flatten the cube.
+   Hide outward normals pointing away from the player, even without backface culling. */
+@property --roll-x{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --roll-y{syntax:"<angle>";inherits:true;initial-value:0deg}
+.pullCube{--roll-duration:.74s;display:inline-block;flex:none;vertical-align:middle;width:1em;height:1em;position:relative}
 .pullCube:nth-child(even){--spin:-1}
-@media(prefers-reduced-motion:reduce){.pullCube{animation:none}}
-:is(#dice,#poker) .pullCube .die{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(.499em)}
-.pullCube .die:nth-child(2){--y:90deg}
-.pullCube .die:nth-child(3){--y:180deg}
-.pullCube .die:nth-child(4){--y:-90deg}
-.pullCube .die:nth-child(5){--x:90deg}
-.pullCube .die:nth-child(6){--x:-90deg}
+:is(#dice,#poker) .pullCube .die{position:absolute;inset:0}
+@supports not (opacity:cos(0deg)){
+ :is(#dice,#poker) .pullCube .die:not(:first-child){display:none}
+}
+@supports (opacity:cos(0deg)){
+ .pullCube .die{
+   --front:calc(cos(var(--roll-x)) * cos(var(--roll-y)));
+   --right:calc(-1 * cos(var(--roll-x)) * sin(var(--roll-y)));
+   --bottom:sin(var(--roll-x));
+   opacity:clamp(0,calc(1000 * var(--normal)),1);
+   transform:rotateX(var(--roll-x)) rotateY(var(--roll-y)) rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(.5em)
+ }
+ .pullCube .die:first-child{--normal:var(--front)}
+ .pullCube .die:nth-child(2){--y:90deg;--normal:var(--right)}
+ .pullCube .die:nth-child(3){--y:180deg;--normal:calc(-1 * var(--front))}
+ .pullCube .die:nth-child(4){--y:-90deg;--normal:calc(-1 * var(--right))}
+ .pullCube .die:nth-child(5){--x:90deg;--normal:calc(-1 * var(--bottom))}
+ .pullCube .die:nth-child(6){--x:-90deg;--normal:var(--bottom)}
+}
+:is(#dice,#poker) .pullCube .die:not(:first-child){border-radius:6%;box-shadow:inset 0 0 0 .018em #32473755}
+@media(prefers-reduced-motion:no-preference){
+ .pullCube{animation:pullTumble var(--roll-duration) ease-out var(--lag,0ms) both}
+ .pullCube .die:first-child{animation:diceLand calc(var(--roll-duration) * .9) ease-out var(--lag,0ms) backwards}
+ @keyframes diceLand{0%,78%{border-radius:6%;box-shadow:inset 0 0 0 .018em #32473755}}
+}
 .pullRolling .caught{animation:pullOut .81s .83s both}
 @keyframes pullTumble{
-  0%{transform:translate(-25%,20%) rotateX(430deg) rotateY(calc(520deg * var(--spin,1)))}
-  38%{transform:translate(20%,-30%) rotateX(210deg) rotateY(calc(240deg * var(--spin,1)))}
-  70%{transform:translate(-6%,5%) rotateX(-20deg) rotateY(calc(-12deg * var(--spin,1)))}
-  90%,100%{transform:translate(0,0) rotateX(0deg) rotateY(0deg)}
+  0%{transform:translate(-12%,12%) scale(.72);--roll-x:430deg;--roll-y:calc(520deg * var(--spin,1))}
+  38%{transform:translate(12%,-19%) scale(.72);--roll-x:210deg;--roll-y:calc(240deg * var(--spin,1))}
+  70%{transform:translate(-4%,4%) scale(.82);--roll-x:-20deg;--roll-y:calc(-12deg * var(--spin,1))}
+  90%,100%{transform:translate(0,0) scale(1);--roll-x:0deg;--roll-y:0deg}
 }
 @keyframes pullOut{
-  0%{filter:none}
-  25%,60%{filter:drop-shadow(0 0 .12em #ffcd4c) sepia(.7) saturate(2);transform:translate(-50%,-50%) scale(1.13)}
+  25%,60%{transform:translate(-50%,-50%) scale(1.13)}
   100%{transform:translate(-50%,-230%) scale(.3);opacity:0}
 }
 @media(max-height:670px){

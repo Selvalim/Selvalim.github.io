@@ -42,7 +42,7 @@ body:has(#dice[open]){overflow:hidden}
 #dice .stage{position:relative;font-size:min(67vw,32dvh,278px);width:1em;height:1.12em;touch-action:none;cursor:grab;margin-top:19dvh}
 .stage .cup{transform:translateY(var(--lift,0%));will-change:transform}
 .stage .tray{position:absolute;bottom:-.1em;left:-.05em;width:1.1em;height:.72em;border-radius:50%;background:radial-gradient(ellipse,#2a634e,#133e30 60%,#a67c46 61%,#ffdc95 64%,#442b17 66%);box-shadow:0 6px #523721;display:grid;place-content:center;gap:.04em;grid-template-columns:repeat(3,.19em)}
-:is(#dice,#poker[data-variant=roulette],#poker[data-variant=compare]) .die{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:.04em;width:1em;height:1em;padding:.12em;border-radius:22%;background:linear-gradient(140deg,#fff,#f6e7c4);box-shadow:0 .075em #b59b72,0 .13em .15em #0006;vertical-align:middle;flex-shrink:0}
+:is(#dice,#poker[data-variant=roulette],#poker[data-variant=compare]) .die{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:.04em;width:1em;height:1em;padding:.12em;border-radius:22%;background:#fffef6;box-shadow:inset 0 0 0 .025em #32473790,0 .065em #abac91,0 .095em .08em #143c3024;vertical-align:middle;flex-shrink:0}
 .die i{background:#172c29;border-radius:50%;box-shadow:inset 0 1px 1px #0008}
 .die.red i{background:#bf392c}
 #dice .tray .die{font-size:.19em}
@@ -110,7 +110,7 @@ body:has(#dice[open]){overflow:hidden}
 #dice .tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:.13em;font-size:var(--tile);line-height:1;width:100%}
 #dice .tiles>div{display:flex}
 #dice .shown small{font-size:clamp(10px,3.3cqw,14px);line-height:1.35;white-space:nowrap;background:#062e25;color:#fff0bc;border-radius:6px;padding:0 3px}
-#dice .hit .die{background:#ffce59;box-shadow:0 0 5px #ffc85199}
+#dice .hit .die{background:#ffce59}
 #dice .sub .die{background:#94dfff}
 #dice .hand:has(.die:nth-child(5)){display:grid;grid-template-columns:repeat(3,1em)}
 #dice .hand:has(.die:nth-child(5):last-child) .die:nth-child(n+4){transform:translateX(55%)}
@@ -160,7 +160,6 @@ body:has(#dice[open]){overflow:hidden}
 #dice .shFelt{background:radial-gradient(ellipse,#8a394a,#541f34 63%,#310f26 71%);max-width:min(425px,max(255px,calc((100dvh - 330px)*.93)));margin:14px auto}
 #dice .shFelt .shown small{background:#371224;font-size:clamp(9px,3.6cqw,15px)}
 #dice .shFelt .shLow small{background:#ffdc86;color:#39190d;font-weight:750}
-.shLow .tiles{filter:drop-shadow(0 0 4px #ffc354aa)}
 #dice .shFelt .center strong{font-size:7cqw;color:#ffde98}
 #dice .shFelt .center p{font-size:4cqw}
 #dice .shActions{display:grid;gap:9px}
@@ -212,7 +211,6 @@ body:has(#dice[open]){overflow:hidden}
 #dice .windFelt .center p{margin:1px}
 #dice .windFelt .shLow small{color:#372006;background:#ffdc86}
 #dice .windFelt .windMatch small{color:white;background:#c1445d}
-#dice .windFelt .windMatch .tiles{filter:drop-shadow(0 0 5px #ff8196)}
 #dice .windChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #dice .windChoices button{font-weight:700;border-radius:15px}
 #dice .windChoices button:first-child{background:#c6e8f7;color:#11283e}
@@ -240,7 +238,7 @@ body:has(#dice[open]){overflow:hidden}
 #dice .windFelt .windTarget{--halo:#59ecff}
 #dice .windFelt .windTarget small{color:#062c40;background:#73efff}
 #dice .windTarget .windCount{color:inherit}
-#dice .windFelt :is(.windActor,.windTarget) .tiles{width:fit-content;border-radius:6px;box-shadow:0 0 0 2px var(--halo),0 0 12px var(--halo);background:var(--halo)}
+#dice .windFelt :is(.windActor,.windTarget) .tiles{width:fit-content;border-radius:6px;box-shadow:0 0 0 2px var(--halo);background:var(--halo)}
 #dice .windFelt :is(.windActor,.windTarget) small{font-weight:800;box-shadow:0 0 0 1px var(--halo)}
 #dice .windFelt .shown button{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:none;font-size:0}
 #dice .windFelt .shown button:active{background:#ffffff45}
