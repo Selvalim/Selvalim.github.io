@@ -103,6 +103,21 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
     if(get('#pFull'))get('#pFull').textContent=fullText()
   })
   let releaseRail
+  const boardOptions={
+    catch:[['.ctSizes','头像数量 · 切换后重新开局']],
+    links:[['.llModes','计分方式 · 从下一手生效']],
+    roulette:[['#rrPlayers','轮流人数'],['#rrAudio']],
+    drawTable:[['.drawModes','抽牌方式'],['#drawJokers'],['.drawTools']],
+    table:[['.pTools']],
+    surfBoard:[['#sSettings']],waveBoard:[['#wSettings']],waveChoose:[['#wSettings']],waveCount:[['#wSettings']],
+    raceBoard:[['#raceReset'],['#raceLog']],
+    cmpBoard:[['#cmpChange','人数与比大小规则']],
+    dealTable:[['#dealChange','人数与发牌方式']],
+    dreamTable:[['#dmSettings','人数与庄家']],
+    tenBoard:[['#tenSettings','人数与公牌数量']],
+    jqBoard:[['#jqSettings','人数与公杯模式'],['#jqRules']],
+    luckyWheel:[['.lkTop','数字范围与抽取方式']],luckyNumber:[['.lkTop','数字范围与抽取方式']]
+  }
   function page(name,title,html){
     releaseRail?.()
     releaseRail=null
@@ -110,6 +125,7 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
     root.dataset.view=name
     root.innerHTML=`<div class="pWrap"><div class="pTop"><button id="pBack">‹ ${name==='table'?'游戏库':'牌桌'}</button>
       <h2>${title}</h2><div>${document.fullscreenEnabled?'<button id="pFull">'+fullText()+'</button>':''}</div></div>${html}</div>`
+    if(boardOptions[name])boardSettings(root,boardOptions[name])
     root.scrollTop=0
     get('#pBack').onclick=back
     if(get('#pFull'))get('#pFull').onclick=async()=>{
@@ -398,7 +414,7 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
       <div class="sBottom">
         ${!left||win?`<button class="pMain" id="sNext">${!left?(win?'换人 · 再洗一副':'续一副 · 保留累计和连胜'):'下一位接着猜'}</button>`:
         `<div class="sCalls">${choices.map(key=>`<button data-call="${key}">${labels[key]}</button>`).join('')}</div>`}
-        <button id="sSettings">已过关 ${passed} 人 · ${options.aceHigh?'A':'K'} 最大 · 玩法设置</button>
+        <small>已过关 ${passed} 人 · ${options.aceHigh?'A':'K'} 最大</small><button id="sSettings">玩法设置</button>
       </div>`)
     get('#pBack').textContent='‹ 游戏库'
     addReplay(root,()=>surfDeal(),'重新洗牌，清空连胜、过关人数和累计罚酒。')
@@ -652,7 +668,7 @@ const {openPoker,openSurf,openWave,openDraw,openRace,openJQKA,openPour,openRoule
         <div class="wControls">
           ${won?'<button class="pMain" id="wNext">下一位 · 重新发牌</button>':`<div class="sCalls">${choices}</div>`}
         </div>
-        <div class="wFoot"><button id="wSettings">${aceHigh?'A':'K'} 最大 · 错了${restart?'重来':'留在本关'} · 设置</button></div>`)
+        <div class="wFoot"><small>${aceHigh?'A':'K'} 最大 · 错了${restart?'重来':'留在本关'}</small>${settings}</div>`)
       waveCarousel(active,animation)
       if(won)get('#wNext').onclick=startWave
       root.querySelectorAll('[data-call]').forEach(btn=>btn.onclick=()=>guessWave(btn.dataset.call))

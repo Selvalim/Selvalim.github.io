@@ -1,0 +1,31 @@
+.brand h1{font-size:clamp(22px,7.4vw,29px);white-space:nowrap}
+.boardSettings{box-sizing:border-box;width:min(92vw,380px);max-height:88dvh;margin:auto;padding:18px 18px 22px;border:2px solid var(--ink);border-radius:24px;background:linear-gradient(var(--tint),var(--paper) 108px);color:var(--ink);box-shadow:0 5px var(--ink);overscroll-behavior:contain}
+.boardSettings[open]{display:grid;gap:14px}
+.boardSettings::backdrop{background:#112e296b;backdrop-filter:blur(4px)}
+.settingsHead{display:flex;align-items:center;justify-content:space-between;font-size:21px}
+:is(#poker,#dice)[open] .boardSettings :is(button,select){min-height:46px;font-size:16px;padding:6px 9px}
+:is(#poker,#dice)[open] .settingsHead button{min-width:70px;background:var(--mint)!important}
+.boardSettings :is(.drawTools,.drawModes,.pTools,.rControls,.rModes){display:grid;gap:10px;padding:0;background:none}
+.boardSettings :is(.pTools,.rControls){grid-template-columns:1fr}
+.boardSettings .rModes{grid-template-columns:1fr 1fr}
+#dice .boardSettings .line{font-size:16px;padding:6px 0}
+#poker .boardSettings #drawJokers{justify-content:center}
+#poker .rrOptions,.raceBar,.cmpInfo{justify-content:center}
+#poker .raceBar{font-size:15px}
+.rBottom{grid-template-columns:1fr}
+@media(orientation:portrait){
+ #dice .rStage{width:min(100%,max(190px,calc(100dvh - 264px)),460px);margin:auto}
+ #poker[data-variant=draw] .pDeck{height:min(54dvh,100vw,475px)}
+ #poker[data-view=table]:not(:has(.pChoice)) .pDeck{height:min(44dvh,90vw,425px)}
+ #poker[data-view=roulette] .rrWheel{width:min(100%,max(245px,calc(100dvh - 267px)),460px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #poker[data-view=catch] .pWrap{grid-template-rows:auto auto 1fr}
+ .ctGrid{grid-row-end:4}
+ #poker[data-view=links] .pWrap{grid-template-rows:auto auto 1fr auto}
+ .llStage{grid-row-end:5}
+ #dice .rStage{grid-row-end:4}
+}
+#poker[open] .boardSettings .ctSizes button{padding-inline:2px;white-space:nowrap}
+#poker[open] .boardSettings .lkTop{flex-wrap:wrap}
+#poker[open] .boardSettings .lkTop button{flex:auto}

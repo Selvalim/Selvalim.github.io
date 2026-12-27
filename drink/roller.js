@@ -21,6 +21,7 @@ function createRoller({root,get,range,cup,die,page,step,fullscreenButton,reduced
       <div class="rStage" role="button" tabindex="0">${bowl('')}<div class="rLid">${cup}</div></div>
       <div class="rInfo" aria-live="polite"></div>
       <div class="rBottom"><button class="cta" id="rRoll">摇一摇</button><button id="rAudio" aria-label="摇骰音效">音效</button></div>`)
+    boardSettings(root,[['.rControls'],['#rAudio']])
     root.showModal()
     setActive(true)
     get('#rBack').onclick=close

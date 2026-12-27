@@ -133,7 +133,7 @@ function createRace({root,get,cards,suits,page,shuffled,reduced,wake}){
     const status=!e?'冲线后免喝，四匹马全部到达结束。':won?order.map(s=>suits[s]).join(' → '):
       intermediate?'全部过线，即将揭暗牌…':e.rank?'已免喝 · 剩 '+(4-order.length)+' 匹继续跑':`距终点还有 ${gates.length+1-e.step} 格`
     page('raceBoard','扑克赛马',`
-      <div class="raceBar"><button id="raceReset">设置 · ${gates.length} 条线</button><span>余 ${deck.length-n} 张</span><button id="raceLog">记录 · ${n}</button></div>
+      <div class="raceBar"><span>${gates.length} 条线 ·</span><button id="raceReset">设置 · ${gates.length} 条线</button><span>余 ${deck.length-n} 张</span><button id="raceLog">记录 · ${n}</button></div>
       ${track(pos,cleared-Number(intermediate),e,motion,order)}
       <div class="racePanel ${motion?'raceFlip':''} ${e?.line?'racePenalty':''}">
         <button class="raceCard" aria-label="${won?'查看记录':'翻牌'}"><span class="pFlip ${e?'up':''}"><img class="pBack" src="cards/pal.svg" alt="">

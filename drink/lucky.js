@@ -111,7 +111,7 @@ function createLucky({root,get,page,wake,reduced}){
       get('#lkNumber').style.setProperty('--digits',Math.max(2,String(last??'?').length))
     }
     get('.lkResult strong').textContent=state.count?(wheel?'抽中 '+last+' 号':'第 '+state.count+' 次抽取'):(wheel?'小狗帮你选':'今天的幸运数字')
-    get('.lkResult small').textContent=state.unique?'剩余 '+available()+' / '+size()+' 个数字':wheel?'看顶部指针 · 可重复':'点击号码牌也能抽取'
+    get('.lkResult small').textContent=state.min+' ~ '+state.max+' · '+(state.unique?'剩余 '+available()+' 个数字':'可重复抽取')
     get('.lkHistory').innerHTML=state.count?'<span>最近</span>'+state.history.map(v=>`<b>${v}</b>`).join(''):'<span>抽取记录会出现在这里</span>'
     get('#lkGo').textContent=!available()?'已抽完 · 重新开始':wheel?'转一转':state.count?'再抽一次':'生成随机数'
   }

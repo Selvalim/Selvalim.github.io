@@ -67,7 +67,7 @@ function createLinks({root,get,page,wake,reduced,cards,shuffled}){
       })
       get('#llLeft').textContent=43-count
       lockModes(done)
-      get('#llMove').textContent=!count?'每次覆盖一张':game.local!==game.lastLocal?'下一手生效':lastMove()
+      get('#llMove').textContent=!count?(game.local?'只算落点':'全场 8 线'):game.local!==game.lastLocal?'下一手生效':lastMove()
       get('#llAgain').hidden=!done
       const hits=count?linkHits(table,slot,game.lastLocal):[]
       const centerBonus=game.lastLocal&&slot===4&&!hits.length
