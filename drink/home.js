@@ -206,3 +206,12 @@ const $=s=>document.querySelector(s),q=$('#query'),n=$('#count'),g=$('#gear'),m=
   q.oninput=n.onchange=g.onchange=speed.onchange=amountFilter.onchange=sort.onchange=render
   render()
 })()
+
+// Leave the lobby, rule sheets and native editing menus alone.
+function guardGamePress(event){
+  const target=event.target instanceof Element?event.target:event.target.parentElement
+  if(target?.closest('#poker,#dice,#bomb')&&!target.closest('input,textarea,select,a,[contenteditable="true"]')){
+    event.preventDefault()
+  }
+}
+for(const type of ['selectstart','contextmenu','dragstart'])document.addEventListener(type,guardGamePress,true)

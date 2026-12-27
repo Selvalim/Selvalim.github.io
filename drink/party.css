@@ -162,3 +162,17 @@
 #poker[open] .wPreview button{border-radius:8px}
 #poker[open] .dealCommunity span{background:#fff8eb;border-width:1px}
 #poker[open] .rrWheel .rrActive{box-shadow:0 0 0 2px #986023}
+
+/* WebKit can start selection on the label or artwork inside a held control. */
+:is(#poker,#dice,#bomb), :is(#poker,#dice,#bomb) * {
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+}
+:is(#poker,#dice,#bomb) :is(input,textarea,select,a,[contenteditable="true"]) {
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+#pvHold * {pointer-events:none}

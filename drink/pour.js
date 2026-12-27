@@ -56,7 +56,8 @@ function createPour({root,get,page,wake,reduced}){
       run(start)
     }
     stop=finish
-    hold.oncontextmenu=e=>e.preventDefault()
+    // This control uses pointer events only. Suppress the iOS long-touch menu.
+    hold.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
     hold.onpointerdown=e=>{
       if(e.button!==0||!e.isPrimary||pointer!==null)return
       e.preventDefault()
