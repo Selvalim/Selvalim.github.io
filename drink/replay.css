@@ -1,0 +1,17 @@
+:is(#dice,#bomb,#poker) .replayHeader{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+:is(#dice,#bomb,#poker) .replayHeader>button{justify-self:start;padding-inline:9px;white-space:nowrap}
+:is(#dice,#bomb,#poker) .replayHeader h2{font-size:clamp(17px,5.1vw,22px);letter-spacing:0;white-space:nowrap}
+:is(#dice,#bomb,#poker) .replayTools{display:flex;justify-content:flex-end;gap:4px}
+:is(#dice,#bomb,#poker) .replayTools button{white-space:nowrap;padding-inline:7px;min-width:44px;font-size:14px}
+:is(#dice,#bomb,#poker) .replayTools .replayButton{color:#ffe1a1;border-color:#fcd48e70}
+@media(max-width:380px),(orientation:landscape) and (max-height:530px){
+ :is(#dice,#bomb,#poker) .replayHeader{grid-template-columns:auto 1fr auto}
+ :is(#dice,#bomb,#poker) .replayHeader h2{font-size:17px}
+ :is(#dice,#bomb,#poker) .replayTools button{padding-inline:5px;font-size:13px}
+}
+.replayConfirm{max-width:340px;padding:20px;background:#fff9ed;color:#25372e;box-shadow:0 12px 65px #0007}
+.replayConfirm::backdrop{background:#050914ac;backdrop-filter:blur(4px)}
+.replayConfirm h2{margin:0;font-size:21px}
+.replayConfirm p{margin:10px 0 18px;font-size:15px}
+.replayConfirm button{width:46%;padding:10px 3px;font-size:15px}
+.replayConfirm [value=restart]{background:#194738;color:white}

@@ -1,0 +1,193 @@
+/* Shared touch targets and text sizing */
+#toggle,#speed,#reset,#modes button,.gameTile .guide,.ruleTop button,.replayConfirm form>button{min-height:44px}
+#reset,.ruleTop button{min-width:44px}
+#speed{font-size:16px}
+.startTile span{font-size:clamp(12px,7.8cqw,16px)}
+.gameTile .guide{font-size:clamp(14px,8cqw,16px)}
+.startTile .pace[data-pace=自定]{font-size:clamp(11px,7cqw,15px)}
+@container(max-width:170px){
+ .startTile[data-game="37"] .pace{top:21cqw}
+ .startTile[data-game="37"] .gameArt{top:36%;height:39%}
+}
+@media(max-width:360px){
+ #speed{font-size:14px}
+ #reset{padding-inline:3px}
+ .shelf{flex-wrap:wrap}
+ .ruleActions button{font-size:14px!important}
+}
+:is(#dice,#bomb,#poker){max-height:100dvh}
+:is(#dice,#bomb,#poker) :is(input:not([type=checkbox]),select,textarea){font-size:16px}
+:is(#dice,#bomb,#poker) :is(.bar,.bTop,.pTop) button,
+#poker :is(#jqSettings,#tenSettings,#rrAudio),#dice :is(#rOpen,#full){min-width:44px}
+#poker :is(.raceBar button,#rrPlayers,#rrAudio,#sGoal,#wFocus,#pMiss,.pChoice,.wFoot button),
+#dice :is(#wild,#shAll,#shRanks,.windActions button,#shRoll){min-height:44px}
+#poker .sGoal button,#poker #wCountLine button,#dice .rControls .step button{min-width:44px}
+#poker #jqLog small,#poker .dealSeats small,#poker[data-variant=ten] .dealSeats small{font-size:13px}
+#poker .raceScale span,.raceRibbon,.raceGate,.raceLabel,#poker .racePanel p,.racePrior{font-size:14px}
+#poker .raceRank{font-size:clamp(11px,3.5cqw,15px)}
+#poker .raceTrack{--card:min(17.6cqw,17.3cqh)}
+.dealConfirm .dealChoices button{width:100%;margin:0;min-height:44px}
+#poker[data-variant=draw] .pMeter,#poker #drawJokers{font-size:14px}
+#poker[data-variant=draw] .pMeter>div{gap:4px}
+#poker .wPreview{overflow-x:auto;justify-content:safe center;padding:7px 4px 4px;margin:0;scrollbar-width:none}
+#poker .wPreview button{flex:1 0 44px;max-width:58px;min-height:44px;font-size:18px}
+#poker .wFoot button{font-size:14px}
+#dice :is(#leopardHint,#rerollHint,.view-total,.tag,.windChoices small),#dice[data-screen=setup] .panel p{font-size:13px}
+#dice .seat .views{font-size:clamp(12px,3.8cqw,15px);padding-inline:4px}
+#dice .felt .center p{font-size:clamp(12px,3.8cqw,16px)}
+#dice .felt:not(.shCrowded) .shown small{font-size:clamp(12px,3.8cqw,15px)}
+#dice .shFelt.shCrowded .shown small{font-size:clamp(10px,3.2cqw,13px)}
+#dice .shActions button{padding-block:5px}
+#dice .windCompare .shDice{font-size:min(12vw,7.5dvh,59px)}
+#dice .actions .faces{gap:4px}
+#dice .actions .faces .die{font-size:clamp(30px,9vw,40px)}
+#dice .actions .faces button{padding-block:6px}
+#dice .rControls .rModes button{padding-inline:6px}
+#dice .shGuide p{font-size:14px}
+#dice :is(#shStart,#wStart,#ghStart,#pullStart),#poker :is(#raceStart,#jqStart,#sStart,#wStart){
+ position:sticky;bottom:max(7px,env(safe-area-inset-bottom));z-index:2;flex-shrink:0
+}
+#dice :is(#shStart,#wStart,#ghStart,#pullStart):disabled{opacity:1;filter:grayscale(.7) brightness(.75)}
+#dice[data-screen=setup] .frame{gap:10px}
+#dice[data-screen=setup] .line{padding-block:7px}
+@media(max-height:690px){
+ #dice[data-screen=shTable] .frame{gap:3px;padding-block:6px}
+ #dice .shActions{gap:4px}
+ #dice .shFelt{margin-block:12px;max-width:min(380px,max(228px,calc((100dvh - 300px)*.93)))}
+ #dice .windFelt{max-width:min(380px,max(226px,calc((100dvh - 295px)*.93)))}
+ #dice .windMenu button{padding-inline:4px}
+ #dice .shHero .shDice{margin:4px auto 16px}
+ #dice[data-screen$=Setup] .frame{gap:8px}
+ #poker[data-view=surfBoard] .pWrap{gap:5px;padding-block:7px}
+ #poker[data-view=surfBoard] .sCalls{gap:7px}
+ #poker[data-view=surfBoard] .sCalls button{min-height:50px}
+ #poker[data-view=surfBoard] .sCards{width:min(100%,48dvh)}
+ #poker[data-view=raceSetup] .raceFan{height:14dvh;margin-top:0}
+ #bomb[data-screen=setup] .bHero .bIcon{font-size:56px}
+ #bomb[data-screen=setup] .bPanel label{padding:6px 0}
+}
+@media(max-width:360px){
+ #poker[data-variant=draw] .pMeter,#poker #drawJokers{font-size:13px}
+ #dice[data-screen=table] .frame{padding-inline:14px}
+ #dice[data-screen=roller] .frame{padding-inline:10px}
+ #dice .ghFaces{gap:3px}
+ #poker .raceLabel{font-size:13px;padding:3px}
+}
+/* In landscape, keep the playing surface beside the controls. */
+@media(orientation:landscape) and (max-height:530px) and (min-width:550px){
+ #dice:is([data-screen=table],[data-screen=shTable],[data-screen=shWindTable]),
+ #poker:is([data-view=table],[data-view=drawTable],[data-view=surfBoard],[data-view=waveBoard],[data-view=waveChoose]),
+ #bomb[data-screen=board]{max-width:980px}
+ #dice:is([data-screen=table],[data-screen=shTable],[data-screen=shWindTable]) .frame{
+  display:grid;height:100%;grid-template-columns:minmax(0,1fr) minmax(278px,1fr);grid-template-rows:auto 1fr;gap:6px 14px;align-items:center;padding:8px 10px
+ }
+ #dice:is([data-screen=table],[data-screen=shTable],[data-screen=shWindTable]) .frame>.bar{grid-column:2}
+ #dice:is([data-screen=table],[data-screen=shTable],[data-screen=shWindTable]) .frame>div:nth-child(2){grid-area:1/1/3/2}
+ #dice:is([data-screen=shTable],[data-screen=shWindTable]) .shFelt{width:min(94%,83dvh);margin:auto}
+ #dice[data-screen=table] .felt{width:min(94%,76dvh);margin:12px auto}
+ #dice[data-screen=table] .frame>div:nth-child(2)>p{margin:0 0 14px;font-size:13px}
+ #dice .shActions{gap:6px}
+ #dice .shActions .shSelect button{font-size:min(7.6vw,15dvh,58px)}
+ #dice .windChoices button{padding-inline:4px}
+ #dice .windCompare{font-size:14px}
+ #dice .windCompare .shDice{font-size:min(10dvh,46px)}
+ #dice .shActions .shDice:not(.windCompare .shDice){font-size:min(7vw,13dvh,50px)}
+ #dice .actions .faces .die{font-size:min(5vw,38px)}
+ #dice .orient{padding:6px}
+ #poker:is([data-view=table],[data-view=drawTable],[data-view=surfBoard],[data-view=waveBoard],[data-view=waveChoose]) .pWrap{
+  display:grid;grid-template-columns:minmax(205px,1fr) minmax(290px,1.18fr);gap:5px 14px;padding:7px 12px;align-items:center
+ }
+ #poker:is([data-view=table],[data-view=drawTable]) .pMat{grid-area:1/1/6/2;min-height:0}
+ #poker:is([data-view=table],[data-view=drawTable]) .pDeck{height:min(79dvh,45vw,340px)}
+ #poker:is([data-view=table],[data-view=drawTable]) .pWrap>*:not(.pMat){grid-column:2}
+ #poker:is([data-view=table],[data-view=drawTable]) h1{font-size:20px}
+ #poker .pInfo p{min-height:0;font-size:15px;margin-top:4px}
+ #poker .pActions{gap:4px}
+ #poker[data-view=drawTable] .pMeter,#poker #drawJokers{font-size:13px}
+ #poker[data-view=drawTable] .drawModes{padding:0}
+ #poker[data-view=drawTable] .pWrap{gap:3px 12px}
+ #poker[data-view=surfBoard] .pWrap{grid-template-columns:1fr minmax(254px,.88fr)}
+ #poker[data-view=surfBoard] .sCards{grid-area:2/1/5/2;width:min(100%,85dvh)}
+ #poker[data-view=surfBoard] .sStatus{grid-area:1/1}
+ #poker[data-view=surfBoard] .pTop{grid-area:1/2}
+ #poker[data-view=surfBoard] .sBottom{grid-area:3/2/5/3}
+ #poker[data-view=surfBoard] .sFeedback{grid-area:2/2}
+ #poker .sFeedback h1{font-size:21px}
+ #poker[data-view=waveChoose] .wEnds{grid-area:1/1/5/2}
+ #poker[data-view=waveChoose] .wEnd{width:min(44%,39dvh)}
+ #poker[data-view=waveChoose] .wList span{font-size:18px;height:43px}
+ #poker[data-view=waveChoose] .wLead h1{font-size:19px}
+ #poker[data-view=waveBoard]{--w:min(24vw,38dvh);--pad:0px}
+ #poker[data-view=waveBoard] .pWrap{grid-template-columns:minmax(0,1fr) minmax(254px,.95fr)}
+ #poker[data-view=waveBoard] .sStatus{grid-area:1/1}
+ #poker[data-view=waveBoard] .wStage{grid-area:2/1/4/2;overflow:hidden}
+ #poker[data-view=waveBoard] .wRail{padding-block:8px}
+ #poker[data-view=waveBoard] #wFocus{grid-area:4/1;padding:2px}
+ #poker[data-view=waveBoard] .sCalls{gap:6px}
+ #poker[data-view=waveBoard] .sCalls button{min-height:46px}
+ #poker[data-view=waveBoard] .wFeedback{min-height:0}
+ #poker[data-view=pourSetup] .pBox{grid-template-columns:1fr 1fr}
+ #poker[data-view=pourSetup] .pvSamples{grid-row:1/4}
+ #bomb[data-screen=board] .bWrap{display:grid;grid-template-columns:minmax(246px,1fr) 1.12fr;gap:4px 10px;align-items:center;grid-template-rows:auto 1fr 1fr 1fr auto;padding:6px 10px}
+ #bomb .bPlay{display:contents}
+ #bomb .bTabs{grid-area:5/1;margin:0}
+ #bomb #bPad{grid-area:1/2/6/3}
+ #bomb .bGrid{min-height:0}
+ #bomb .bGrid button{height:clamp(44px,16dvh,64px);font-size:19px}
+ #bomb .bRange{gap:14px}
+ #bomb .bRange strong{font-size:30px}
+ #bomb .bTurn{flex-wrap:wrap}
+ #bomb .bKeys{margin:6px 0}
+ #bomb .bKeys button{height:clamp(44px,14dvh,58px)}
+ #bomb .bPrimary{min-height:46px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #bomb .bRange{gap:30px}
+ #dice .ghFaces{gap:2px}
+}
+@media(max-height:630px){
+ #poker[data-view=waveBoard] .pWrap{gap:4px}
+ #poker[data-view=waveBoard] .sCalls{gap:6px}
+ #poker[data-view=waveBoard] .sCalls button{min-height:46px;padding:5px}
+ #poker[data-view=waveBoard] .wRail{padding-block:9px}
+}
+@media(orientation:landscape) and (max-height:360px){
+ #poker[data-view=waveBoard]{--w:min(24vw,31dvh)}
+ #poker[data-view=waveBoard] .pWrap{gap:3px 12px}
+ #poker[data-view=waveBoard] .sStatus strong{font-size:20px}
+}
+@media(max-height:600px) and (orientation:portrait){
+ #poker[data-view=waveBoard]{--w:min(50vw,18dvh)}
+ #poker[data-view=waveBoard] .sStatus strong{font-size:21px}
+ #poker[data-view=waveBoard] .pWrap{gap:3px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #dice[data-screen=ghostSetup] .frame{padding-inline:9px;column-gap:8px}
+ #dice .ghFaces{gap:2px}
+}
+/* Leave room for the long names and the pace badge on a two-column shelf. */
+.startTile:is([data-game="44"],[data-game="48"],[data-game="49"],[data-game="50"],[data-game="51"]) .pace{top:21cqw;right:4cqw}
+.startTile:is([data-game="44"],[data-game="48"],[data-game="49"],[data-game="50"],[data-game="51"]) .gameArt{top:36%;height:39%}
+.startTile[data-game="44"] strong{font-size:clamp(17px,11.7cqw,26px)}
+@media(max-height:530px) and (orientation:landscape){
+ #dice[data-screen=ghostSetup] #ghStart{position:static}
+ #dice[data-screen=ghostSetup] .ghHero .ghSpirit{display:none}
+ #dice[data-screen=ghostSetup] .ghHero h2{font-size:18px;padding:0}
+ #dice[data-screen=ghostSetup] .ghRules{padding:7px}
+ #dice[data-screen=ghostSetup] .line{padding:4px 0}
+ #dice[data-screen=ghostSetup] .ghFaces{margin-top:5px}
+ #dice[data-screen=ghostSetup] .ghFaces button{padding-block:5px}
+ #poker[data-view=raceBoard] .racePanel{padding:5px;gap:6px}
+ #poker[data-view=raceBoard] .racePanel p,#poker[data-view=raceBoard] .racePrior{font-size:13px;line-height:1.32}
+ #poker[data-view=raceBoard] .raceLabel{padding:2px 3px}
+}
+@media(max-height:580px){
+ #poker[data-view=jqSetup] .jqHero{display:none}
+}
+@media(max-width:380px){
+ :is(#dice,#poker,#bomb) .replayHeader h2{font-size:clamp(15px,4.7vw,17px)}
+}
+:fullscreen :is(#dice,#poker,#bomb) .replayHeader h2:before{display:none}
+@container(max-width:205px){
+ .startTile:is([data-game="48"],[data-game="49"],[data-game="50"],[data-game="51"]) .pace{right:2cqw;gap:1px;padding-inline:3px}
+}

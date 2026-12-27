@@ -1,0 +1,54 @@
+#poker[data-variant=pour]{background:radial-gradient(ellipse at 50% 38%,#46436c,#211c38 67%,#15142b)}
+#poker[data-variant=pour] button:not(.pMain){background:#130f2580}
+#poker[data-variant=pour] p,#poker[data-view=pourEdit] p{color:#e1d8f4;font-size:14px}
+#poker[data-view=pourEdit] .pWrap{justify-content:space-between;gap:8px}
+.pvCaption{color:#ffe0ae;font-weight:650;font-size:17px}
+.pvGlass{display:block;position:relative;width:1em;height:1.23em;border-radius:9% 9% 23% 23% / 5% 5% 14% 14%;background:linear-gradient(90deg,#f7f4ff8c,#fff2 7%,#fff4 10%,#fff1 25%,#ffffff09 60%,#fff3 89%,#fffd 97%,#fff6);box-shadow:inset 0 -.045em .025em #ffffffab,inset 0 0 0 .009em #fff9,0 .08em .14em #08051b77}
+.pvGlass:before,.pvGlass:after{content:"";position:absolute;z-index:2;pointer-events:none}
+.pvGlass:before{inset:-4% 0 auto;height:8%;background:#dfebff24;box-shadow:inset 0 0 0 .011em #fff9;border-radius:50%}
+.pvGlass:after{top:9%;left:9%;height:75%;width:8%;border-radius:.04em;background:linear-gradient(#fffc,#fff2);box-shadow:.71em 0 .02em -.025em #fffa}
+.pvInside{position:absolute;inset:4% 3.5% 7%;border-radius:9% 9% 20% 20% / 4% 4% 11% 11%;overflow:hidden}
+.pvLiquid{position:absolute;inset:auto 0 0;height:var(--level);background:linear-gradient(90deg,#d35b09,#ffaf25 25%,#f58d0d 65%,#c4540a);overflow:hidden;box-shadow:inset 0 -.06em .08em #fa6b04}
+.pvLiquid:before{content:"";position:absolute;top:-.038em;left:-10%;width:120%;height:.1em;border-radius:50%;background:#ffe9a0;box-shadow:0 .02em .04em #ffe07d}
+.pvMarks{position:absolute;inset:4% 6% 7% auto;width:12%;background:repeating-linear-gradient(to top,transparent 0 calc(25% - .009em),#fff9 calc(25% - .009em) 25%)}
+#poker[data-view=pourEdit] #pvHold{position:relative;display:grid;place-items:center;width:100%;padding:7dvh 0 10px;border:none;background:transparent;touch-action:none;-webkit-touch-callout:none;user-select:none}
+#pvHold .pvGlass{font-size:min(54vw,27dvh,235px)}
+.pvStream{position:absolute;top:-7dvh;left:48%;width:4%;height:calc(7dvh + 93% - var(--level) * .89);background:linear-gradient(90deg,#ef7b06,#ffe79d,#ffb649);border-radius:20%;opacity:0}
+.flowing .pvStream{opacity:1}
+.flowing .pvLiquid:before{animation:pvWave .43s ease-in-out infinite alternate}
+@keyframes pvWave{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#pvHold .pvLiquid i{position:absolute;left:30%;width:.034em;height:.034em;bottom:0;background:#fff8;border-radius:50%;animation:pvBubble 1.9s ease-out infinite}
+#pvHold .pvLiquid i:nth-child(2){left:64%;animation-delay:-.65s}
+#pvHold .pvLiquid i:nth-child(3){left:49%;animation-delay:-1.3s}
+@keyframes pvBubble{to{bottom:100%;opacity:0}}
+#poker #pvAmount{font-size:clamp(30px,5dvh,48px);line-height:1.25;color:#ffda89;font-variant-numeric:tabular-nums}
+.pvTools,.pvBar,.pvStep,.pvSamples{display:flex;align-items:center;justify-content:center;gap:10px}
+.pvTools{margin:12px 0}
+#poker .pvTools button{flex:auto;padding-inline:6px}
+#poker .pvTools button:disabled,#poker .pvStep button:disabled,#poker #pvConfirm:disabled{opacity:.45}
+.pvSamples{gap:6vw;margin-bottom:4dvh;font-size:min(21vw,14dvh)}
+.pvSamples .pvGlass:nth-child(2){transform:translateY(-14%)}
+#poker #pvSize{background:none;color:#ffdf9e;font-weight:700;appearance:none;text-align:center;border:0;font-size:21px}
+#poker .pvStep button{width:48px;font-size:22px;padding:0}
+.pvBar{justify-content:space-between}
+.pvGrid{margin:auto 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:9px}
+#poker .pvSeat{display:grid;justify-items:center;padding:9px 2px;gap:8px;background:#ffffff08}
+.pvSeat .pvGlass{font-size:min(16vw,9dvh,96px)}
+#poker .pvSeat strong{font-size:15px;color:#ffe7b4}
+@media(max-height:700px){
+ #poker[data-variant=pour] .pWrap{padding:8px 12px;gap:7px}
+ #poker .pvSeat{gap:4px;padding:4px 0}
+ .pvSeat .pvGlass{font-size:7.2dvh}
+ .pvGrid{gap:5px}
+ .pvTools{margin:7px 0}
+}
+@media(max-width:355px){
+ #poker[data-variant=pour] .pTop button{padding-inline:7px;font-size:13px}
+ #poker[data-variant=pour] h2{font-size:19px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #poker[data-view=pourEdit]{max-width:900px}
+ #poker[data-view=pourEdit] .pWrap{display:grid;grid-template-columns:1fr minmax(280px,1fr);align-items:center}
+ #poker #pvHold{grid-area:1/1/5/2}
+ #pvHold .pvGlass{font-size:52dvh}
+}

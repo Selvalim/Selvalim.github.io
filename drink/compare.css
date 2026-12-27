@@ -1,0 +1,52 @@
+#poker[data-variant=compare]{height:100dvh;background:radial-gradient(ellipse at 48% 25%,#276857,#091f25 79%)}
+#poker[data-variant=compare] .pWrap{height:100%;min-height:0;gap:clamp(8px,1.8dvh,18px);padding-inline:clamp(10px,4vw,18px)}
+.cmpArt{display:flex;justify-content:center;align-items:center;gap:.14em;font-size:min(19vw,10dvh,90px);flex:1;min-height:0;filter:drop-shadow(0 10px 8px #001c2355)}
+.cmpArt>*:first-child{transform:translateY(.06em) rotate(-13deg)}
+.cmpArt>*:last-child{transform:rotate(12deg)}
+.cmpArt img{height:min(18dvh,32vw,164px);border-radius:6%}
+.cmpConfig{display:grid;gap:12px}
+.cmpModes{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:16px;padding:4px;background:#051b21aa}
+#poker .cmpModes button{background:transparent;border:none;font-size:16px;font-weight:bold}
+#poker .cmpModes [aria-pressed=true]{background:#c1f3d8;color:#0a332b}
+#poker #cmpHint{font-size:15px;min-height:3.1em}
+.cmpInfo,.cmpActions,.cmpRows strong{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cmpInfo{color:#d7f7e9;font-size:15px}
+.cmpHeadline h1{color:#ffe4a1}
+#poker .cmpHeadline small{font-size:15px;color:#e3f5f0}
+.cmpRows{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;container-type:inline-size;padding:2px}
+.cmpWaiting{height:100%;display:flex;flex-direction:column;justify-content:center;gap:4dvh}
+.cmpWaiting .cmpArt{flex:none}
+#poker .cmpWaiting p{font-size:17px;line-height:2}
+.cmpRows section{padding:10px 12px 15px;margin-bottom:10px;background:#061e24aa;border:1px solid #ceeeb63d;border-radius:18px}
+.cmpRows .cmpLead{border-color:#ffdb8d;background:linear-gradient(120deg,#624b28,#233b34);color:#ffe8a8}
+.cmpRows strong{font-size:18px}
+.cmpRows strong span{font-size:21px}
+.cmpHand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px;align-items:center;font-size:min(72px,11dvh,calc((100cqw - 64px)/var(--count)))}
+.cmpHand img{width:min(94px,14dvh,calc((100cqw - 64px)/var(--count)));aspect-ratio:5/7}
+.cmpActions #cmpAll{min-width:36%;min-height:50px;font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .cmpNew img{animation:dealReveal .3s ease-out}
+}
+@media(max-height:680px){
+ #poker[data-variant=compare] .pWrap{gap:7px;padding-block:max(7px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-bottom))}
+ .cmpConfig{gap:6px}
+ #poker #cmpHint{font-size:14px}
+ #poker[data-view=cmpSetup] .cmpArt img{height:min(14dvh,26vw)}
+}
+@media(max-height:525px) and (orientation:portrait){
+ #poker[data-view=cmpSetup] .cmpArt{display:none}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #poker[data-variant=compare]{max-width:940px}
+ #poker[data-variant=compare] .pWrap{display:grid;grid-template-columns:minmax(256px,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr auto;gap:6px 12px;padding-inline:10px;align-items:center}
+ .cmpRows,.cmpConfig{grid-area:1/2/5/3}
+ .cmpRows{height:100%;width:100%}
+ #poker[data-view=cmpSetup] .cmpArt{font-size:15dvh}
+ #poker[data-view=cmpSetup] .cmpArt img{height:24dvh}
+ #poker .cmpActions button{padding-inline:6px}
+ .cmpHand{font-size:min(14dvh,calc((100cqw - 64px)/var(--count)))}
+ .cmpHand img{width:min(19dvh,calc((100cqw - 64px)/var(--count)))}
+}
+.cmpRolling .cmpNew strong span,.cmpHeadline:has(+ .cmpRolling)>*{visibility:hidden}
+.cmpHeadline:has(+ .cmpRolling){position:relative}
+.cmpHeadline:has(+ .cmpRolling):after{content:"摇骰中…";position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:800}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336">
+<defs>
+<pattern id="lace" width="16" height="16" patternUnits="userSpaceOnUse">
+<path d="M8 0L16 8 8 16 0 8Z M8 4L12 8 8 12 4 8Z" fill="none" stroke="#f2ae8a" stroke-width=".65"/>
+<circle cx="8" cy="8" r="1" fill="#f2be88"/>
+</pattern>
+<g id="crest" fill="#ffe6b1" stroke="#ffe6b1" stroke-width="1">
+<path d="M28 33Q28 22 40 22H200Q212 22 212 33M26 76L26 39Q26 28 39 28H201Q214 28 214 39V76M18 86Q48 79 44 46Q80 52 94 20M222 86Q192 79 196 46Q160 52 146 20" fill="none"/>
+<path d="M120 28L127 42 120 56 113 42Z M38 35L41 40 38 45 35 40Z M202 35L205 40 202 45 199 40Z"/>
+<path d="M120 66L200 168H40Z" fill="#842132"/>
+<path d="M120 73L192 168H48Z" fill="url(#lace)"/>
+</g></defs>
+<rect x="1" y="1" width="238" height="334" rx="12" fill="#fff8e8"/>
+<rect x="9" y="9" width="222" height="318" rx="6" fill="#912137"/>
+<rect x="14" y="14" width="212" height="308" rx="4" fill="url(#lace)" stroke="#ffe6b1"/>
+<use href="#crest"/><use href="#crest" transform="rotate(180 120 168)"/>
+<g fill="#77192a" stroke="#ffdd99"><circle cx="120" cy="168" r="58" stroke-width="2"/><circle cx="120" cy="168" r="53" stroke-dasharray="2 3" stroke-width="4"/><circle cx="120" cy="168" r="48"/></g>
+<g fill="#ffdf9f"><path d="M120 134C114 151 88 158 91 177C93 191 111 192 117 180Q115 192 107 196H133Q125 192 123 180C129 192 147 191 149 177C152 158 126 151 120 134Z"/></g>
+</svg>

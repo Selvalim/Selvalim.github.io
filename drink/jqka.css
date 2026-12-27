@@ -1,0 +1,86 @@
+#poker[data-variant=jqka]{background:radial-gradient(ellipse at 50% 42%,#74344b,#381829 72%,#241320);font-variant-numeric:tabular-nums}
+#poker[data-variant=jqka] .pWrap{padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:10px}
+#poker[data-variant=jqka] button:not(.pMain){background:#200d1e66}
+#poker[data-variant=jqka] p{color:#f2dcda;font-size:14px}
+#poker[data-variant=jqka] h1{color:#ffe3a2;font-size:23px}
+#poker[data-view=jqSetup] .pWrap{justify-content:space-between}
+.jqHero{display:flex;justify-content:center;padding:14px 0}
+.jqHero img{width:min(24%,14dvh);box-shadow:0 5px 16px #17091077;border-radius:6%}
+.jqHero img+img{margin-left:-4%}
+.jqHero img:nth-child(1){transform:translateY(10%) rotate(-15deg)}
+.jqHero img:nth-child(2){transform:rotate(-5deg)}
+.jqHero img:nth-child(3){transform:rotate(5deg)}
+.jqHero img:nth-child(4){transform:translateY(10%) rotate(15deg)}
+.jqOptions,.jqRules,.jqFoot{padding:14px;background:#180c1c80;border:1px solid #f1d5ac30;border-radius:18px}
+.jqOptions>div,.jqStep,.jqStatus,.jqNow,.jqAces,#poker #jqLog,.jqPourArt{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#poker .jqStep button{width:44px;font-size:21px;padding:0}
+#poker .jqStep button:disabled{opacity:.4}
+#poker #jqPlayers{color:#ffe2a3;background:transparent;border:none;appearance:none;text-align:center;font-weight:bold}
+.jqModes{margin:12px 0 7px}
+.jqModes button{flex:1}
+#poker .jqModes button[aria-pressed=true],#poker #jqSkip,#poker #jqAgain{background:#ffde99;color:#421b2d;font-weight:750}
+#poker .jqRules p{display:flex;align-items:baseline;text-align:left;gap:10px}
+.jqRules b{font:700 19px/1.6 Georgia;min-width:20px;text-align:center;color:#ffdc92}
+#poker[data-view=jqBoard] .pWrap{height:100%;min-height:530px;justify-content:space-between}
+.jqStatus{min-height:48px}
+.jqAces{gap:4px}
+.jqAces span{border:1px dashed #f3d19b88;color:#f2d7a783;border-radius:5px;width:23px;line-height:30px;font-family:Georgia;font-weight:bold}
+.jqAces .hit{color:#9c2642;background:#fff2d7}
+.jqAces span:last-child.hit{background:#ffb85e}
+#poker #jqLog{padding:3px 7px;text-align:left;font-size:14px}
+#poker #jqLog small{display:block;font-size:11px}
+.jqGlass{position:relative;overflow:hidden;flex:none;width:2em;height:2.2em;border:2px solid #ffeacb;border-bottom-width:4px;border-radius:3px 3px 20% 20%;background:linear-gradient(100deg,#fff2,#fff0 60%,#fff2)}
+.jqGlass div{position:absolute;bottom:0;width:100%;background:linear-gradient(#ffdf88,#f38a2d);transition:height .35s ease-out;border-top:2px solid #fff1bf}
+.jqGlass:after{content:"";position:absolute;left:13%;top:10%;height:68%;width:9%;border-radius:20px;background:#fffa}
+.jqGrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(5px,1dvh,11px);width:min(100%,calc((100dvh - 287px)*.72));margin:auto;aspect-ratio:5/7}
+#poker .jqGrid .jqTile{position:relative;perspective:900px;padding:0;border:none;min-height:0;min-width:0;touch-action:manipulation;background:transparent;border-radius:7%}
+.jqTile img{position:absolute;inset:0;width:100%;height:100%;border-radius:6%;box-shadow:0 2px 0 #b79c77,0 5px 8px #16081880}
+#poker .jqTile:enabled:active{transform:translateY(-4px)}
+.jqLast{box-shadow:0 0 0 2px #ffd682,0 0 12px #ffb550}
+.jqFoot{padding:9px 14px}
+.jqNow{text-align:left;margin:6px 0}
+#poker .jqNow p{font-size:13px}
+.jqEvent{font-size:15px;font-weight:650;color:#f6d3dc}
+#poker .jqFoot small{display:block;line-height:1.4}
+.jqPourArt{justify-content:center;gap:34px}
+.jqPourArt img{width:min(34%,22dvh);border-radius:6%;transform:rotate(-8deg)}
+.jqHistory>div{padding:12px 0;border-bottom:1px solid #fff2;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+ .jqFlip .pFlip{animation:pTurn .52s ease-out both}
+ .jqDeal .jqTile{animation:jqDeal .24s calc(var(--i)*18ms) backwards}
+ @keyframes jqDeal{from{transform:translateY(-26px) rotate(12deg);opacity:0}}
+}
+@media(max-height:730px){
+ #poker[data-variant=jqka] .pWrap{gap:6px;padding-block:max(6px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-bottom))}
+ .jqGrid{width:min(100%,calc((100dvh - 245px)*.72))}
+ .jqFoot,.jqOptions,.jqRules{padding:7px 10px}
+ .jqNow{margin:3px 0}
+ .jqHero img{width:11dvh}
+ .jqHero{padding:5px 0}
+}
+@media(max-width:360px){
+ #poker[data-variant=jqka] .pWrap{padding-inline:10px}
+ #poker[data-variant=jqka] .pTop button,#poker #jqSettings{font-size:13px;padding-inline:7px}
+ #poker[data-variant=jqka] h1{font-size:19px}
+ .jqAces span{width:19px;line-height:26px}
+ .jqEvent{font-size:13px}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:530px){
+ #poker[data-view=jqBoard]{max-width:920px}
+ #poker[data-view=jqBoard] .pWrap{display:grid;grid-template-columns:1fr minmax(286px,1fr);grid-template-rows:auto auto 1fr;min-height:300px;align-items:center}
+ .jqGrid{grid-area:1/1/4/2;width:min(100%,66dvh)}
+ #poker[data-view=jqBoard] .pTop button{font-size:13px;padding-inline:7px}
+ .jqAces span{width:19px}
+}
+#poker[data-variant=jqka] #jqReveal{position:absolute;inset:0;width:100%;height:max(100%,530px);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5dvh;border:0;border-radius:0;background:radial-gradient(ellipse,#663644b0,#120817ed 75%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden}
+.jqSpot{display:block;width:min(65vw,37dvh,300px);aspect-ratio:5/7;position:relative;perspective:1200px;filter:drop-shadow(0 14px 26px #0008)}
+.jqSpot img{position:absolute;inset:0;width:100%;height:100%;border-radius:6%}
+.jqSpot .pFlip{animation:pTurn .59s ease-out both}
+.jqSpot:after{content:"";position:absolute;inset:0;border-radius:6%;background:linear-gradient(116deg,transparent 40%,#fffc 50%,transparent 60%) 100% 0 / 350% 100%;animation:jqShine .7s .27s both}
+@keyframes jqShine{to{background-position:0 0}}
+#poker .jqRevealText small{font-size:18px;color:#ffdc92}
+.jqRevealText strong{font-size:clamp(22px,6vw,30px);margin:8px 0 18px}
+.jqRevealText>span{font-size:14px;color:#e9ccd6}
+@media(max-height:530px){#poker[data-variant=jqka] #jqReveal{height:100%;flex-direction:row;gap:6vw}}
+#poker #jqWinAgain{position:absolute;z-index:6;bottom:max(16px,env(safe-area-inset-bottom));width:min(78%,320px);left:50%;transform:translateX(-50%)}
+#poker #jqReveal:has(+ #jqWinAgain){padding-bottom:80px}

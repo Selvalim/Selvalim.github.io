@@ -1,0 +1,60 @@
+#dice[data-screen=roller]{background:radial-gradient(ellipse at 50% 45%,#254665,#101e35 70%,#0c182b);color:#fff6dc}
+#dice[data-screen=roller] .frame{gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+#dice[data-screen=roller] .bar{display:grid;grid-template-columns:1fr auto 1fr}
+#dice #rBack{justify-self:start}
+#dice[data-screen=roller] .bar>div{text-align:right}
+.rControls{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#dice .rControls .line{font-size:0;padding:0;gap:0}
+#dice .rControls .step{gap:1px}
+#dice #rCount{font-size:18px;width:44px}
+.rModes{padding:4px;display:flex;background:#061528a6;border-radius:15px}
+#dice .rModes button{background:none;border:0;padding:7px 12px;color:#c4d7ec;font-weight:700}
+#dice .rModes [aria-pressed=true]{background:#ffdb92;color:#34270e}
+#dice .rStage{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,max(196px,calc(100dvh - 355px)),425px);aspect-ratio:1;margin:0 auto 14px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+.rStage .pullBowl{width:96%;margin:0;transition:transform .26s,opacity .2s}
+.rStage .pullWell{background:radial-gradient(ellipse at 46% 62%,#266784,#123958 61%,#051b33 78%)}
+.rStage .pullWell:before{border-color:#efcd836e}
+.rStage .rLid{font-size:67cqw;position:absolute;top:13%;pointer-events:none;transition:transform .28s ease-out,opacity .18s;will-change:transform}
+.rStage .cup .facet{background:linear-gradient(#f5dc9c 0%,#b48747 3%,#302113 4%,#10294b 5%,#0a1b2e 10%,#ffda93 11%,#96612d 12%,#305a81 13%,#1e3d63 44%,#132b47 77%,#0e1e35 85%,#f6d48c 86%,#a16a34 88%,#14243b 90%,#12213b 94%,#e6bf75 95%,#674221 99%,#301d0d)}
+.rStage .disk{background:radial-gradient(circle,#1b3656 42%,#f0c27d 44%,#173758 46%,#0b2037 60%,#af8449 62%,#ffe2a0 68%,#694727 71%)}
+.rStage.withCup .pullBowl{transform:translateY(calc(26% - 26% * var(--raise,0))) scale(calc(.82 + .18 * var(--raise,0)),calc(.43 + .57 * var(--raise,0)))}
+.rStage.withCup .pullPiece{opacity:clamp(0,calc(var(--raise,0) * 3 - .45),1)}
+.rStage:not(.withCup) .rLid{display:none}
+.rStage.raised{--raise:1}
+.rStage .rLid{transform:translateY(calc(-85% * var(--raise,0)));opacity:clamp(0,calc(3 - 3 * var(--raise,0)),1)}
+.rStage.dragging .rLid,.rStage.dragging .pullBowl{transition:none}
+#dice .rPending{position:relative}
+.rPending>*{visibility:hidden}
+.rPending:after{content:"摇骰中…";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:750}
+#dice .rInfo{display:grid;align-content:center;gap:10px;min-height:88px}
+#dice .rInfo strong{font-size:22px;color:#ffda91}
+#dice .rInfo p{margin:0;color:#cbdcf2}
+.rTotal,.rCounts{display:flex;align-items:center;justify-content:space-between}
+#dice .rTotal strong{display:inline;font-size:25px}
+#dice .rTotal small{color:#b9d3ed}
+.rCounts{padding:10px;background:#05152885;border-radius:16px}
+.rCounts>span{display:flex;align-items:center;gap:5px;font-weight:700}
+.rCounts .die{font-size:clamp(21px,6.6vw,32px)}
+.rCounts .zero{opacity:.4}
+.rBottom{display:grid;grid-template-columns:1fr auto;gap:10px}
+#dice #rRoll{background:linear-gradient(115deg,#ffebb9,#f0bb68);font-size:19px;color:#38250c}
+#dice #rAudio[aria-pressed=true]{color:#ffdf9b;border-color:#ffda916e}
+@media(max-width:365px){
+ #dice .rModes button,#dice[data-screen=roller] .bar button{padding:6px 8px;font-size:14px}
+ #dice[data-screen=roller] h2{font-size:20px}
+ #dice .rControls .step button{width:39px}
+ #dice .rInfo p{font-size:13px}
+}
+@media(max-height:650px){
+ #dice[data-screen=roller] .frame{gap:6px;padding-block:8px max(12px,env(safe-area-inset-bottom))}
+ #dice .rStage{width:min(95%,max(190px,calc(100dvh - 318px)))}
+ #dice .rInfo{gap:4px}
+}
+@media(orientation:landscape) and (max-height:525px){
+ #dice[data-screen=roller]{max-width:930px}
+ #dice[data-screen=roller] .frame{display:grid;grid-template-columns:1fr minmax(280px,1fr);align-items:center;gap:6px 16px}
+ #dice .rStage{grid-area:1/1/5/2;width:min(96%,83dvh)}
+ #dice .rModes button{padding-inline:7px;font-size:14px}
+ #dice .rControls .step button{width:39px}
+ .rCounts .die{font-size:20px}
+}

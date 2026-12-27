@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="336" viewBox="0 0 240 336">
+<title>小王</title>
+<rect width="240" height="336" rx="12" fill="white"/>
+<g fill="#17202b" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+<g id="corner"><text x="19" y="26" font-size="20">J<tspan x="19" dy="20">O</tspan><tspan x="19" dy="20">K</tspan><tspan x="19" dy="20">E</tspan><tspan x="19" dy="20">R</tspan></text>
+<path d="M19 113l6 10-6 10-6-10z"/></g>
+<use xlink:href="#corner" transform="rotate(180 120 168)"/>
+<path d="M120 53l4 11 10 4-10 4-4 11-4-11-10-4 10-4z"/>
+<g stroke="#17202b" stroke-width="3" stroke-linejoin="round">
+<path d="M120 207Q94 219 72 210L94 235 106 223 120 248 134 223 146 235 168 210Q146 219 120 207" fill="#efbf60"/>
+<path d="M79 153Q83 207 120 215Q157 207 161 153Z" fill="#fffaf0"/>
+<path d="M79 163Q83 109 48 140Q59 86 104 120Q124 70 168 111Q126 97 139 139Q165 98 192 150Q167 127 160 165Q120 140 79 163Z" fill="#485468"/>
+<path d="M104 120Q115 132 118 150L139 152Q131 106 168 111Q124 70 104 120" fill="#efbf60"/>
+<path d="M78 154Q120 131 162 154L160 165Q120 143 80 165Z" fill="#fffaf0"/>
+<g fill="#efbf60"><circle cx="48" cy="141" r="7"/><circle cx="169" cy="110" r="7"/><circle cx="192" cy="150" r="7"/></g>
+<path d="M94 175q6-12 14 0m24 0q8-12 14 0m-44 12q18 23 36 0-18 10-36 0" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M120 155l7 11-7 11-7-11z"/>
+<text x="120" y="277" font-size="24" letter-spacing="3">JOKER</text>
+</g></svg>

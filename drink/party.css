@@ -1,0 +1,164 @@
+/* The lobby palette carries through to the table. */
+:root{--ink:#193c34;--note:#3f5b54;--paper:#fffdf6;--edge:#22473638;--berry:#ae3442;--mint:#c7ebd9}
+:is(#dice,#poker,#bomb)[open]{
+ --tint:#c5ead5;--spot:#85ceb2;
+ color:var(--ink);background:radial-gradient(circle,#31513f0b 1.1px,transparent 1.3px) 0 0/17px 17px,
+ linear-gradient(160deg,var(--tint),#faf6e9 51%,#f8f5ea);
+ font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+#dice[data-screen^=sh],#poker:is([data-variant=draw],[data-variant=pour],[data-variant=ten]){--tint:#ffdfac;--spot:#f9b664}
+#dice:is([data-screen^=shWind],[data-screen=roller]),#poker:is([data-variant=surf],[data-variant=deal]){--tint:#cae5ff;--spot:#84bddf}
+#dice[data-screen^=ghost],#poker:is([data-variant=big],[data-variant=dream]){--tint:#e3d5fb;--spot:#c0a1ec}
+#poker:is([data-variant=classic],[data-variant=jqka]),#bomb[open]{--tint:#ffd4cf;--spot:#ff9e90}
+#dice[data-screen^=pull]{--tint:#e3efb8;--spot:#b3d36d}
+:is(#dice,#poker,#bomb)[open]::backdrop{background:#edece1}
+:is(#dice,#poker,#bomb)[open] :is(h1,h2,h3){font-family:inherit;font-weight:850;letter-spacing:0}
+:is(#dice,#poker,#bomb)[open] :is(p,small,.tag,.extra,.view-total,.shGuide,.windRow,.pullMeter,.ghBand,.ghMat>span,.bHistory,.bPager,.bTurn,.bLog span,.pMeter,.sSlot,.sStatus>div>span,.sWarn,.jqEvent,.racePrior,.raceBar,.rrOptions,.rrSeat,.dmCenter,.dmTrio span,.cmpInfo,.pvCaption,.wNote,#wHint,#dealProgress,#rerollHint,#leopardHint){color:var(--note)!important;text-shadow:none}
+:is(#dice,#poker,#bomb)[open] :is(h1,h2,h3,strong,.windGold,.windDue,.shLast,.shWinner,.score,.ghGold,.jqRules b,.pRule span,.bTurn span,.bHistory b,.sDrinks,#pvAmount,#countUp){color:var(--ink)!important;text-shadow:none}
+:is(#dice,#poker,#bomb)[open] :is(.panel,.bPanel,.bPlay,.sPanel,.raceSettings,.racePanel,.dealSettings,.jqRules,.jqOptions,.jqFoot,.ghRules,.shGuide,.tenRanks section,.cmpRows section,.dmHand,.windAuto,.ghSeat){
+ background:var(--paper);border:1px solid var(--edge);box-shadow:0 3px 0 #22473612;border-radius:20px
+}
+:is(#dice,#poker,#bomb)[open] :is(.line,.bPanel label,.dealSettings label,.pRow,.pRule,.ghBand){border-color:#1a473522}
+:is(#dice,#poker,#bomb)[open] :is(.pTop,.bTop,.pSave,.startBar){background:transparent}
+#poker[open] .pSave,#poker:is([data-view=drawLog],[data-view=raceLog]) .pTop{background:#fbf8f0}
+:is(#dice,#bomb,#poker)[open] :is(.pTop,.bTop,.frame>.bar):first-child h2{line-height:1.22}
+@media(min-width:380px) and (min-height:540px){
+ :is(#dice,#bomb,#poker)[open] :is(.pTop,.bTop,.frame>.bar):first-child h2:before{content:"";display:inline-block;vertical-align:-.22em;background:url(cards/buddy.svg) center/contain no-repeat;width:1.25em;height:1.25em;margin-right:4px;transform:rotate(-12deg)}
+}
+:is(#dice,#bomb,#poker)[open] :is(select,textarea,input:not([type=checkbox]),button:not(:where(.pDeck,.seat,.jqTile,.wTile,.wEnd,.raceCard,#rrDie,#pvHold,#jqReveal,.windFelt button,.wPreview button))){
+ background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--edge);box-shadow:0 2px 0 #1e4c351a;border-radius:14px;font-weight:650
+}
+:is(#dice,#bomb,#poker)[open] :is(button.cta,button.bPrimary,button.pMain,#rRoll,#dealOne,#dealNext,#dealCommunity,#jqSkip,#jqAgain){
+ background:#194d40!important;color:#fffdf3!important;box-shadow:0 3px 0 #0a3329;border:none;border-radius:16px
+}
+:is(#dice,#bomb,#poker)[open] :is(button:disabled:not(.jqTile,#rrDie),.bPrimary:disabled){opacity:.58;box-shadow:none}
+:is(#dice,#bomb,#poker)[open] :is(.rModes,.sModes,.cmpModes,.bTabs,.drawModes){background:#24473412;border-radius:16px}
+:is(#dice,#bomb,#poker)[open] button[aria-pressed=true]:not(.seat),#dice[open] .faces .chosen{
+ color:var(--ink)!important;background:#ffdf8b!important;border-color:#9c631e;box-shadow:inset 0 0 0 1px #9c631e,0 2px #86561630
+}
+:is(#dice,#bomb,#poker)[open] button:active:not(.seat,.jqTile,.pDeck,.raceCard,#rrDie){filter:brightness(.94)}
+:is(#dice,#bomb,#poker)[open] :focus-visible{outline:3px solid #0c7063;outline-offset:2px}
+:is(#dice,#bomb)[open] input[role=switch]{background:#97a8a2}
+:is(#dice,#bomb)[open] input[role=switch]:checked{background:#237758}
+#dice[open] input[role=switch]:before{background:white}
+#dice[open] .step select,#poker[open] :is(#sGoal,#wCount,#jqPlayers,#raceCount,#pvSize){background:transparent!important;border-color:transparent;box-shadow:none}
+/* Painted wooden trays and striped cups */
+#dice[open] .felt,#dice[open] .ghMat,#dice[open] .pullBowl,#poker[open] .rrWheel:before{
+ background:var(--tint);border:2px solid #315549;box-shadow:inset 0 0 0 5px #fffaf0,0 4px var(--spot),0 6px #305445,0 11px 0 #233d3114
+}
+#dice[open] .felt:before,#dice[open] .pullWell:before{border:2px dashed #305c4633;outline:none;background:none;box-shadow:none}
+#dice[open] .pullBowl:before,#dice[open] .pullBowl:after{background:none;box-shadow:none}
+#dice[open] .pullWell{background:var(--tint);box-shadow:inset 0 4px #24392a22;outline:2px solid var(--spot)}
+#dice[open] .cup .facet{background:linear-gradient(#245b4d 6%,#72cba6 6% 15%,#fff6c7 15% 21%,#54b38d 21% 76%,#fff6c7 76% 82%,#3a9472 82% 94%,#205946 94%)}
+#dice[open] .disk{background:radial-gradient(circle,#9be0bf 52%,#275c50 54% 58%,#fff7cc 60% 67%,#245544 68%)}
+#dice[open] .disk:after{content:"★";color:#26554b}
+#dice[open] .seat span{color:#fffef0;text-shadow:0 2px #144337,1px 0 #144337,-1px 0 #144337}
+#dice[open] .seat:before{background:#27584222;box-shadow:none}
+#dice[open] .seat .views,#dice[open] .shown small{color:var(--ink)!important;background:#fffdf2;border:1px solid #35584a4d}
+#dice[open] .seat.seen .views{background:#c0f1bd}
+#dice[open] .seat.repeat .views,#dice[open] .windMatch small{background:#ffb5a2}
+#dice[open] .shLow small,#dice[open] .windActor small,#dice[open] .ghSeat.ghHit,#poker[open] .tenRanks .tenWin,#poker[open] .cmpRows .cmpLead,#poker[open] .dmHand.dmWinner{background:#ffe09b;border-color:#c38835;box-shadow:0 3px #c58a3930}
+#dice[open] .windTarget small{background:#b9edff}
+#dice[open] .windBlue{color:#115b91!important}
+#dice[open] .windActor{--halo:#e38321}
+#dice[open] .windTarget{--halo:#1587b7}
+#dice[open] .windCompare>div+div{border-color:#153d362b}
+#dice[open] .windChoices button:first-child:not(.cta){background:#d7f0ff!important}
+#dice[open] .tally{background:#fff8de;box-shadow:0 3px #28403225;color:var(--ink)}
+#dice[open] .veil,#poker[open] .dealMask,.dealZoom{background:linear-gradient(165deg,var(--tint,#c7ebd9),#fff9ed);color:var(--ink)}
+#dice[open] .tray{background:#94cfae;box-shadow:inset 0 0 0 6px #fff9dd,0 4px #295348}
+#dice[open] .ghProgress span{background:#fffcf1;color:var(--ink)}
+#dice[open] .ghProgress .past{background:#b3e7ca}
+#dice[open] .ghProgress .now{background:#ffcf7c}
+#dice[open] .ghRules .ghKill,#dice[open] .miss h2{color:var(--berry)!important}
+:is(#dice,#poker)[open] .die:not(.hit .die,.sub .die,.ghMarked .die,.rolled .die,.pullCube .die:not(:first-child)){background:#fffef6;box-shadow:inset 0 0 0 .025em #32473790,0 .065em #abac91,0 .095em .08em #143c3024}
+#dice[open] .windFelt .shown button{background:transparent;border:none}
+#dice[open] .windCount{color:inherit}
+#dice[open] .pullWin{color:var(--ink);text-shadow:none}
+#bomb[open] .bOrb{background:#333950;color:#ffedaf;box-shadow:inset .16em .14em #636883,inset -.1em -.14em #1c293b}
+#bomb[open] .bImpact .bOrb{background:#eb7359;box-shadow:inset -.1em -.14em #c34640;color:white}
+#bomb[open] .bRange.danger strong,#bomb[open] .bHistory b{color:var(--berry)!important}
+#bomb[open] .bLog span{background:var(--paper)}
+/* Face-up cards stay authentic. Hidden cards share the cat back. */
+#poker[open] img[src="cards/pal.svg"]{filter:none}
+#poker[open] :is(.sFan img,.sCards img,.dealFan img,.dmCommon img,.raceFan img,.wEnd img,.wTile img,.pDeck img,.tenFace,.cmpHand img,.tenRanks img){box-shadow:0 1px 0 #738b7f,0 3px 0 #fffaf0,0 4px 0 #a6b4a4,0 8px 10px #24473519;border-radius:6% / 4.3%}
+#poker[open] :is(.pMat:before,.dealCommunity span,.jqAces span){background:#ffffff57;border:2px dashed #38634a4d;box-shadow:none;color:#43605b}
+#poker[open] :is(.pTrack,.sProgress i){background:#29473623}
+#poker[open] :is(.pTrack i,.sProgress .lit){background:#2c9673}
+#poker[open] .sStatus .sDrinks{background:#ffe7ae}
+#poker[open] .sCalls button[data-call=high]{background:#b7edce!important}
+#poker[open] .sCalls button[data-call=low]{background:#baddff!important}
+#poker[open] .sCalls button[data-call=black]{background:#34403e!important;color:white!important}
+#poker[open] .sCalls button[data-call=red]{background:#cc3e52!important;color:white!important}
+#poker[open] :is(.sFeedback.wrong h1,.sFeedback.double h1,.wFeedback .wrong,.wFeedback .double,.tenBust strong,.raceRed,.pFace.red){color:#b82843!important}
+#poker[open] :is(.sFeedback.right h1,.sFeedback.won h1,.wFeedback .right){color:#09734c!important}
+#poker[open] .wPreview .now,#poker[open] .wTile.active img{outline-color:#1a7966;box-shadow:0 3px 8px #1a79662b}
+#poker[open] .wPreview .inspecting{outline-color:#b36b11}
+#poker[open] .wStage:before{display:none}
+#poker[open] .wEnd span{background:#215944;color:white}
+#poker[open] .sDrinks strong{color:#77401d!important}
+#poker[open] .dealSeats button:not(.shown){
+ background:linear-gradient(130deg,#ffffff55,transparent),var(--tint)!important;
+ border:2px solid #39594c;box-shadow:inset 0 0 0 4px #fffdf3,0 3px 0 #37564d49;border-radius:17px
+}
+#poker[open] .dealSeats button b{color:var(--ink);text-shadow:none;font-family:ui-rounded,system-ui,sans-serif}
+#poker[open] .dealSeats button small{background:#fffdfaaf;color:var(--note)!important}
+#poker[open] .dealSeats button.again small{background:#ffb49f;color:#5d2415!important;font-weight:bold}
+#poker[open] .dealSeats button:is(.dmDealer,.tenExact){background:#ffdc83!important}
+#poker[open] .dealSeats button em,#poker[open] .tenLot span{color:var(--ink)}
+#poker[open] .dealSeats button[aria-pressed=true]{background:#9ae0bf!important;box-shadow:inset 0 0 0 4px #247657}
+#poker[open] .dealSeats button.holding{background:#ffdca2!important}
+#poker[open] .dealSeats button.shown{background:var(--paper)!important}
+#poker[open] .tenFace{background:#fffcf0;color:#226b54}
+#poker[open] .dmTrio span:last-child img{outline-color:#b06225}
+#poker[open] .jqAces .hit{background:#ffc0af;color:#922841;border-color:#d86655}
+#poker[open] .jqGlass{border-color:#385b53}
+#poker[open] #jqReveal{background:#fff3e9ee}
+#poker[open] .jqRevealText>span{color:var(--note)}
+#poker[open] .raceTrack{background:#b8e6ca;box-shadow:inset 0 0 0 4px #fff9e5,0 3px #27574535;border:2px solid #285848}
+#poker[open] :is(.raceRibbon,.raceScale,.raceGate){color:var(--ink)}
+#poker[open] .raceGate:after{border-color:#35674670}
+#poker[open] .raceTrail{background:#77be9066}
+#poker[open] .raceLane:before{border-color:#2b674c4a}
+#poker[open] .racePenalty{background:#ffddcf}
+#poker[open] .raceLabel{background:#f9eabb}
+#poker[open] .rrWheel:before{background:repeating-conic-gradient(from -30deg,#326b592d 0 .5deg,transparent .5deg 60deg),var(--tint)}
+#poker[open] .rrWheel:after{background:repeating-conic-gradient(#318b75 0 2deg,transparent 2deg 12deg)}
+#poker[open] .rrSeat :is(strong,small){font-size:clamp(12px,3.9cqw,17px)}
+#poker[open] .rrActive{background:#ffeba6;box-shadow:0 0 0 2px #84511a}
+#poker[open] .pvGlass{background:#d4edf2;box-shadow:inset 0 0 0 .029em #38645c,0 .05em #22453524}
+#poker[open] .pvGlass:before{background:#ecfbfa;box-shadow:inset 0 0 0 .018em #38645c}
+#poker[open] .pvLiquid{background:#ffb333;box-shadow:inset 0 -.075em #f89b33}
+#poker[open] .pvMarks{background:repeating-linear-gradient(to top,transparent 0 calc(25% - .012em),#346754aa calc(25% - .012em) 25%)}
+#poker[open] .pvGlass:after{background:#fffc;box-shadow:none}
+#dice .rCounts{background:#fffdf7;border:1px solid var(--edge)}
+#dice[open] .windChoices button{padding-inline:6px}
+#dice[open] .windChoices button small{color:inherit!important}
+#poker[open] :is(.pDeck,.sFan){filter:drop-shadow(0 6px 4px #16393220)}
+#poker[open] .wPreview .red{color:#bc2b43}
+#poker[open] .raceRibbon,#poker[open] .raceScale{font-weight:800}
+#poker[open] .sPanel button[aria-pressed=true],#poker[open] .cmpModes button[aria-pressed=true],#poker[open] .drawModes button[aria-pressed=true]{background:var(--tint)!important;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#poker[open] .pMain:disabled{opacity:.68}
+#poker[open] .jqRevealText small{color:var(--note)!important}
+#poker[open] .rrOptions #rrPlayers{font-size:16px}
+#dice[open] #wCup small,#dice[open] #wAgain small{color:#fffdf3!important}
+#dice[open] .windChoices button.cta{background:#194d40!important;color:white!important}
+#dice[open] .ghFaces button{font-size:min(9.5vw,36px)}
+#dice[open] .rCounts .zero{opacity:.65}
+#poker[open] .tenLot .tenFace b{color:#187353}
+#poker[open] .dealSeats .tenExact em{color:#71370d}
+#poker[open] .dealSeats button.tenExact{background:#ffce6d!important;border-color:#8a511a}
+#poker[open] .dealSeats button.tenExact[aria-pressed=true]{box-shadow:inset 0 0 0 4px #148164}
+#poker[open] .pTop.replayHeader .replayButton,#dice[open] .bar.replayHeader .replayButton,#bomb[open] .bTop .replayButton{background:#ffffff80!important}
+#poker[open] .dmTrio span:last-child{font-weight:bold}
+#dice[open] .seat .views{box-shadow:0 1px 2px #2543371a}
+#dice[open] .windFelt .windMatch small{background:#ffb5a2}
+#dice[open] .shFelt .shLow small{background:#ffdf90}
+#dice[open] .windFelt .windTarget small{background:#ade8ff}
+#dice[open] .shFelt .shOut small{background:#eee7de;color:#77685d!important}
+#dice[open] .seat.first .cup{filter:drop-shadow(0 0 4px #cc6f17)}
+#dice[open] .windAuto{color:#77501c}
+#poker[open] .wTile.active img{outline-offset:2px}
+#poker[open] .wPreview button{border-radius:8px}
+#poker[open] .dealCommunity span{background:#fff8eb;border-width:1px}
+#poker[open] .rrWheel .rrActive{box-shadow:0 0 0 2px #986023}

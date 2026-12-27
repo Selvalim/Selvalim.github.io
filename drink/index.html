@@ -1,0 +1,443 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>开桌 · 同屏游戏</title>
+<link rel="stylesheet" href="dice.css"><link rel="stylesheet" href="pull.css"><link rel="stylesheet" href="roller.css"><link rel="stylesheet" href="ghost.css"><link rel="stylesheet" href="bomb.css"><link rel="stylesheet" href="poker.css"><link rel="stylesheet" href="race.css"><link rel="stylesheet" href="jqka.css"><link rel="stylesheet" href="pour.css"><link rel="stylesheet" href="roulette.css"><link rel="stylesheet" href="deal.css"><link rel="stylesheet" href="dream.css"><link rel="stylesheet" href="ten.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#193932;font:16px/1.6 system-ui,sans-serif}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #d6ddd6;border-radius:12px;padding:10px;min-width:0}input{width:100%}button,select,summary{cursor:pointer}button{padding:8px 11px;font-size:14px}button.on,.play{background:#164f40;color:white}small,footer{font-size:13px;color:#557069}dialog{width:min(90%,420px);border:0;border-radius:20px;text-align:center;color:inherit;padding:24px}dialog::backdrop{background:#092c26ab}output{display:block;font:bold 34px system-ui;margin:20px 0}dialog button{margin:6px 3px;padding:12px 16px}dialog input{width:100px}strong{display:block;font-size:17px}</style>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="replay.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="party.css"><link rel="stylesheet" href="lucky.css"><link rel="stylesheet" href="links.css"><link rel="stylesheet" href="snake.css"><link rel="stylesheet" href="catch.css"><script src="replay.js"></script>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="4" y="4" width="40" height="40" rx="12" fill="#153f36"/><g fill="#dcfa91"><circle cx="15" cy="15" r="4"/><circle cx="33" cy="15" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="15" cy="33" r="4"/><circle cx="33" cy="33" r="4"/></g></g></svg><h1>开桌</h1></div>
+ <button id="toggle" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>筛选</button>
+</header>
+<section id="filters" hidden aria-label="搜索与筛选">
+ <input id="query" type="search" placeholder="搜名字或别名，如吹牛、追风" aria-label="游戏搜索">
+ <nav><select id="count" aria-label="人数"><option value="0">不限人数</option></select><select id="speed" aria-label="下酒速度"><option value="">下酒速度</option><option value="慢">下酒慢</option><option value="中">下酒适中</option><option value="快">下酒快</option><option value="自定">自定速度</option></select></nav>
+ <div id="modes"></div><small id="hint"></small>
+</section>
+<div class="browse" aria-label="游戏分类和排序" role="group">
+ <select id="amountFilter" aria-label="按预计酒量筛选">
+  <option value="">不限酒量</option><option value="少">酒量少</option><option value="中">酒量适中</option><option value="多">酒量多</option><option value="自定">酒量自定</option>
+ </select>
+ <select id="gear" aria-label="器材"><option value="">不限器材</option><option value="only">仅手机</option><option value="牌">扑克牌</option><option value="骰">骰子</option><option value="无">无需器材</option><option value="纸">纸签词卡</option><option value="杯">杯或球</option></select>
+ <select id="sortGames" aria-label="游戏排序">
+  <option value="">默认排序</option>
+  <optgroup label="按预计酒量"><option value="light">酒量升序</option><option value="heavy">酒量降序</option></optgroup>
+  <optgroup label="按器材分组"><option value="dice">骰子优先</option><option value="cards">扑克优先</option><option value="free">徒手优先</option></optgroup>
+  <optgroup label="按下酒速度"><option value="slow">从慢到快</option><option value="fast">从快到慢</option></optgroup>
+ </select>
+</div>
+<div class="shelf"><h2>同屏开玩</h2><span id="status" aria-live="polite"></span><button hidden id="reset">重置</button></div>
+<section id="grid" aria-label="可直接玩的游戏"></section>
+<details id="more"><summary><strong>更多游戏</strong><small id="moreCount"></small></summary><article></article></details>
+<footer>酒量按每人一局可能累计的罚量估算，小酒杯表示罚酒频率。<br>人数为建议范围，卡片上的牌和骰子都能用手机代替。<br>聚会量力而行，可以用积分代替饮酒。</footer>
+</main>
+<dialog id="rules" aria-labelledby="ruleName"></dialog>
+<script>
+const games={
+  "0": [
+    "数字炸弹",
+    "终极密码 猜数字",
+    "2-12",
+    "无",
+    "同屏",
+    "程序在 1～99 里藏一个数。轮流猜，每次缩小范围，猜中者输。",
+    "手机代替主持人，两人也能开局。",
+    "https://zh.wikipedia.org/wiki/终极密码"
+  ],
+  "3": [
+    "射龙门",
+    "撞柱 In Between",
+    "2-8",
+    "牌",
+    "同屏",
+    "亮两张牌，翻第三张。严格落在两者之间得一分，撞柱扣两分，出界扣一分。同点门柱改猜高低。",
+    "只需显示三张牌，积分版适合轮流玩。",
+    "https://zh.wikipedia.org/wiki/射龍門"
+  ],
+  "4": [
+    "国王杯",
+    "酒令牌 Kings Cup 抽牌任务",
+    "4-12",
+    "牌",
+    "同屏",
+    "轮流抽牌，按点数做任务。例如 2 指定人出题，3 自己答，K 加一条规则，第四张 K 结束。",
+    "给每个点数配可改的任务，抽牌时直接显示。与国王游戏分开。",
+    "https://psycatgames.com/magazine/party-games/kings-cup/"
+  ],
+  "5": [
+    "扑克赛马",
+    "赛马 跑马 押花色 赛马牌 Horserace",
+    "2-12",
+    "牌",
+    "同屏",
+    "每人口头押一个花色，可以重复。四张 A 当马。每条线预留一张暗牌，默认 5 条线。翻到的花色前进一步，其他未冲线的花色喝。",
+    "四匹马都过线时，翻开该线暗牌，押这个花色的人喝，马退一格。每条线只触发一次。越过最后一条线再前一步冲线，之后免喝、免退。已冲线的花色自动跳过，全部到达才结束。跑马牌用完后重新洗牌。",
+    "https://en.wikipedia.org/wiki/Horserace_(drinking_game)"
+  ],
+  "6": [
+    "搭巴士·四关",
+    "坐巴士 Ride the Bus 红黑",
+    "2-8",
+    "牌",
+    "同屏",
+    "每人依次猜首牌红黑、第二张高低、第三张在前两张内外、第四张花色。猜对一关得一分，同点重翻。",
+    "只取前四关，每人连续玩完再换人。完整版另有金字塔等阶段。",
+    "https://psycatgames.com/magazine/party-games/ride-the-bus/"
+  ],
+  "7": [
+    "十点半",
+    "10点半",
+    "2-6",
+    "牌",
+    "同屏",
+    "轮流要牌或停牌，A 算 1，JQK 各半点，其他照点算。超过十点半出局，没爆的人比谁更接近。",
+    "明牌版去掉庄家和特殊奖励，自动加总即可。",
+    "https://zh.wikipedia.org/wiki/十點半"
+  ],
+  "8": [
+    "船长水手",
+    "654 Ship Captain Crew",
+    "2-8",
+    "骰",
+    "同屏",
+    "每人最多掷三次，按 6、5、4 顺序锁骰，同掷可连锁。凑齐后余下两骰之和为分，没齐记零，最高赢。",
+    "手机锁住已选骰，玩家决定是否重掷余骰。",
+    "https://en.wikipedia.org/wiki/Ship,_captain,_and_crew"
+  ],
+  "9": [
+    "三人骰",
+    "Three Man 三号人",
+    "3-8",
+    "骰",
+    "同屏",
+    "指定一位三号人，轮流掷两骰。出现 3 或总和为 3，三号人扣分。总和 7 左边扣分，11 右边扣分。玩一圈换角色。",
+    "取部分规则，可叠加。手机按座次提示受影响的人。",
+    "https://en.wikipedia.org/wiki/Three_man"
+  ],
+  "10": [
+    "贪心骰",
+    "Pig 小猪骰",
+    "2-6",
+    "骰",
+    "同屏",
+    "轮流掷一骰，非 1 点可累加。主动停下才存分，掷到 1 丢掉本轮分并换人，先到 30 分胜。",
+    "短局版只需两个按钮和一个记分板。",
+    "https://en.wikipedia.org/wiki/Pig_(dice_game)"
+  ],
+  "11": [
+    "真心话大冒险",
+    "真心話 Truth or Dare",
+    "2-12",
+    "无",
+    "主持",
+    "轮流选回答问题或完成任务，抽题后可无条件跳过，再轮到下一人。",
+    "网页提供分级题库和换题，完成与否由本人决定。",
+    "https://psycatgames.com/magazine/party-games/truth-or-dare/"
+  ],
+  "12": [
+    "我从来没有",
+    "我有你没有 Never Have I Ever",
+    "3-12",
+    "无",
+    "主持",
+    "每人伸五指，读一条经历，做过的人收一指。有人收完就结束这一局。",
+    "网页逐条出题，手指就是计分器。",
+    "https://psycatgames.com/magazine/party-games/never-ever/"
+  ],
+  "13": [
+    "谁最有可能",
+    "谁最可能 Most Likely To",
+    "3-12",
+    "无",
+    "主持",
+    "读出问题，例如谁最可能坐反方向。倒数三声同时指人，票最多的人可以讲个故事。",
+    "手机负责题目和倒数，现场看票即可。",
+    "https://psycatgames.com/magazine/party-games/most-likely-to/"
+  ],
+  "14": [
+    "二选一",
+    "你宁愿 Would You Rather",
+    "2-12",
+    "无",
+    "主持",
+    "读出两个选择，倒数后同时举一指或两指，选不同的人各说一个理由。",
+    "同屏出题，无需收集每个人的选择。",
+    "https://psycatgames.com/magazine/party-games/would-you-rather/"
+  ],
+  "15": [
+    "五秒挑战",
+    "5秒快答 5 Second Battle",
+    "3-10",
+    "无",
+    "主持",
+    "指定一人，揭题后五秒内说出三项符合条件的答案，例如三种圆形水果。成功得一分，轮流挑战。",
+    "手机出题计时，其他人判断答案。",
+    "https://psycatgames.com/magazine/party-games/5-second-rule-game/"
+  ],
+  "16": [
+    "你比我猜",
+    "比手画脚 你演我猜 Charades",
+    "4-12",
+    "无",
+    "主持",
+    "分两队，表演者独自看词，不能说话，用动作让队友猜。每队一分钟，猜中多的赢。",
+    "表演者持机看词，点过或跳过，猜的人不看屏幕。",
+    "https://psycatgames.com/magazine/party-games/charades/"
+  ],
+  "17": [
+    "海龟汤",
+    "情境猜谜",
+    "3-10",
+    "无",
+    "主持",
+    "主持人读谜面，私下看谜底。其他人轮流提问，主持人只答是、否或无关，直到还原故事。",
+    "只需主持人持机，题库分谜面和谜底，仍需真人判断问题。",
+    "https://zh.wikipedia.org/wiki/情境猜謎"
+  ],
+  "18": [
+    "谁是卧底",
+    "卧底 Undercover",
+    "4-10",
+    "纸",
+    "传看",
+    "一人拿到近义词，其他人拿同一词。轮流描述但不能说出词，投票淘汰一人。抓到卧底平民赢，剩两人仍未抓到则卧底赢。",
+    "每人只看词、不看阵营。看完遮屏，传一圈后口头讨论，平票再描述。",
+    "https://www.yanstarstudio.com/undercover-how-to-play"
+  ],
+  "19": [
+    "国王游戏",
+    "国王抽签 王様ゲーム",
+    "5-10",
+    "纸",
+    "传看",
+    "一人抽到国王，其余人各有秘密编号。国王先对号码发布可拒绝的任务，再由对应玩家亮身份。",
+    "每轮私看一次，任务确定后再公开号码。",
+    "https://ja.wikipedia.org/wiki/王様ゲーム"
+  ],
+  "20": [
+    "大话骰",
+    "吹牛骰 吹牛 骰盅 劈酒 盅",
+    "2-12",
+    "骰",
+    "同屏",
+    "每人私看五骰。轮流喊全桌至少有几颗某点，例如“三个四”。下家增加数量或同数量升点，也可开。够数开的人输，否则上家输。",
+    "手机放桌中央，按座号上滑看骰。现场叫数，开盅时选点数看合计，也可直接查看全部。默认开启顺子重摇和豹子。含 1 凑齐同点多算一个，纯同点多算两个。",
+    "https://zh.wikipedia.org/wiki/大話骰"
+  ],
+  "21": [
+    "吹牛两骰",
+    "Mia 骰盅",
+    "2-6",
+    "骰",
+    "传看",
+    "私掷两骰，大点作十位。21 最大，其次对子，再按数字比。可虚报，下家质疑则开骰，虚报偏高者输，否则质疑者输。相信就私掷并报更高。",
+    "同一时刻只有一份秘密。先选择质疑或相信，再允许看骰或重掷。",
+    "https://en.wikipedia.org/wiki/Mia_(game)"
+  ],
+  "22": [
+    "十五二十",
+    "五十五十 5 10 15 20 五十十五二十",
+    "2-2",
+    "无",
+    "徒手",
+    "双方同时出两只手，每只握拳或张开。一人同时喊 0、5、10、15 或 20。猜中总指数赢，猜错换对方喊。",
+    "看一遍例子就能玩。出手和喊数必须同步。",
+    "https://zh.wikipedia.org/wiki/數字拳"
+  ],
+  "23": [
+    "划拳",
+    "猜拳 发财拳 烧酒拳 行酒令",
+    "2-2",
+    "无",
+    "徒手",
+    "两人同时单手出 0～5 指，各喊一个 0～10 的总数。只有一人猜中则获胜，同中或都错重来。",
+    "可附地方口令表，现场自己判最快。",
+    "https://zh.wikipedia.org/wiki/發財枚"
+  ],
+  "24": [
+    "猜拇指",
+    "拇指拳 数字拳",
+    "3-10",
+    "无",
+    "徒手",
+    "轮流坐庄。庄家喊数时，大家各自同时竖起或收起拇指。猜中全桌竖起的总数就离场，最后留下的人输。",
+    "要看全桌的手势，手机只需演示动作。",
+    "https://zh.wikipedia.org/wiki/數字拳"
+  ],
+  "25": [
+    "逢七过",
+    "逢7过 数七 拍七 Buzz",
+    "3-12",
+    "无",
+    "徒手",
+    "从 1 轮流报数，遇到 7 的倍数或含 7 的数拍手代替。说错或漏拍输。例如 13、拍、15、16、拍。",
+    "可选加速节拍。逐个点屏会打断节奏。",
+    "https://psycatgames.com/magazine/party-games/buzz/"
+  ],
+  "26": [
+    "二十一",
+    "21 报数 Cheers to the Governor",
+    "3-10",
+    "无",
+    "徒手",
+    "围圈从 1 报到 21。报到 21 的人加一条替换规则，例如把 5 改成猫叫。下一轮保留旧规则，犯错者输。",
+    "靠记忆和反应，可选记录规则。",
+    "https://en.wikipedia.org/wiki/21_(drinking_game)"
+  ],
+  "27": [
+    "心脏病",
+    "扑克心脏病 拍牌",
+    "3-8",
+    "牌",
+    "实物",
+    "平分暗牌，轮流翻牌并从 A 到 K 循环报数。牌和口令相同就拍牌堆，最慢的人收走牌堆，先出完者赢。",
+    "原版要比手掌叠放先后。可改成手机翻牌、大家拍桌，由人裁判。",
+    "https://zh.wikipedia.org/wiki/心臟病_(撲克牌)"
+  ],
+  "28": [
+    "额头扑克",
+    "印度扑克 Blind Man’s Bluff",
+    "3-8",
+    "牌",
+    "实物",
+    "每人抽一张不看，向外贴在额头。看别人牌后同时选跟或弃，留下的人比大小，最大得分。",
+    "每人都要看见除自己外的所有牌，单屏无法同时满足。",
+    "https://en.wikipedia.org/wiki/Indian_poker"
+  ],
+  "29": [
+    "抽乌龟",
+    "抽鬼牌 潜乌龟",
+    "3-6",
+    "牌",
+    "实物",
+    "一副牌只留一张鬼牌，发完后丢掉对子。轮流从邻家暗抽一张，凑对就丢，最后留鬼牌者输。",
+    "能模拟，但每次抽牌都要切换私密手牌，优先保留实体版。",
+    "https://zh.wikipedia.org/wiki/抽鬼牌"
+  ],
+  "30": [
+    "啤酒乒乓",
+    "Beer Pong 投杯",
+    "2-4",
+    "杯球",
+    "实物",
+    "分两边摆杯阵，轮流把乒乓球投向对面。投中就移走那只杯，先清空对方杯阵的一方赢。",
+    "需要桌面、杯子和球，可用清水稳杯。网页适合教摆阵。",
+    "https://psycatgames.com/magazine/party-games/beer-pong-beirut/"
+  ],
+  "31": [
+    "翻杯接力",
+    "Flip Cup",
+    "4-12",
+    "杯",
+    "实物",
+    "分人数相同的两队，依次将空轻杯置于桌沿，拨起使杯口朝下落稳，再换队友。先全队完成者胜。",
+    "需偶数人、轻杯和桌沿。翻杯动作就是核心。",
+    "https://en.wikipedia.org/wiki/Flip_cup"
+  ],
+  "32": [
+    "小姐牌",
+    "小姐酒令牌 小姐扑克牌 小姐游戏 喝酒扑克牌 酒令牌",
+    "2-12",
+    "牌",
+    "同屏",
+    "洗好一副去掉大小王的扑克牌，大家轮流抽一张，按点数完成任务。抽到 2 成为小姐，直到下一张 2 出现。",
+    "52 张不重复，支持自定义酒令、回看记录和刷新续局。",
+    ""
+  ],
+  "33": [
+    "大姐牌",
+    "大姐酒令 美杜莎 逢七不过 滚雪球逛三园 摄像机 双人决斗 公杯 反向逢七",
+    "2-12",
+    "牌",
+    "同屏",
+    "轮流抽牌。2 当大姐，3 滚雪球逛三园，4 指定两人决斗，5 模仿动作，6 柳树接龙，9 除自己外都喝。",
+    "本桌自定规则。前三张 K 往公杯加酒，第四张 K 喝公杯。7、10、J、Q 参考大姐牌变体。",
+    "https://zh.wikipedia.org/wiki/陪酒員#變體"
+  ],
+  "34": [
+    "冲浪 · 连猜过关",
+    "扑克冲浪 冲浪一 连猜 猜大小 猜黑红 红黑",
+    "2-12",
+    "牌",
+    "同屏",
+    "翻出目标牌，猜下一张的大小或颜色。连续猜对指定次数就过关，换下一位。猜错喝一份，同点喝双份，两种情况都清零重来。",
+    "可选 A 最大或 K 最大。每次翻出的牌成为下一张目标牌，猜颜色也适用同点规则。",
+    ""
+  ],
+  "35": [
+    "冲大浪",
+    "大浪 冲浪二 翻牌闯关 连猜大小 黑红",
+    "2-12",
+    "牌",
+    "同屏",
+    "固定或抽牌决定关数。点首张或末张起步，喊大小或黑红，自动发牌比对。新牌盖住目标牌，全部猜对才过关。",
+    "猜错重来或原地重试，罚酒一直累加。同点双倍。",
+    ""
+  ],
+  "36": [
+    "五骰梭哈",
+    "骰子梭哈 梭哈 豹子 四条 葫芦 两对 散骰 Poker Dice",
+    "2-12",
+    "骰",
+    "同屏",
+    "每人五颗，1 最大，不算顺子。最小的人选 1～5 颗重摇。翻盘后换新的最小者重摇，重摇后仍最小的人喝。可选一人输就结束，或其余人继续到只剩一人。",
+    "豹子 ＞ 四条 ＞ 葫芦 ＞ 三条 ＞ 两对 ＞ 一对 ＞ 散骰。相同牌型先比成组点数，再比散骰。",
+    ""
+  ],
+  "37": [
+    "喜相逢 · 追风",
+    "追风 三骰 炸金花 235打豹子",
+    "2-12",
+    "骰",
+    "同屏",
+    "当前最小的人可喝两杯认输，或喝一口摇一次、喝一杯摇五次。每次全摇三颗，翻盘收手后剩余次数作废。",
+    "1 最大，456 是最大顺子，235 打豹子。点数组合相同的玩家各喝一杯，自动重摇直到不重复。",
+    ""
+  ],
+  "38": ["拔牙", "拔骰子 拔牙齿 拔骰", "2-12", "骰", "同屏", "共用一个骰盅。轮流喊 1～6 中的一个点数，点选后摇盅，所有命中的骰子都拿走。没中就喝，换下一位。", "默认没中补一颗，最多补到初始数量。选「硬摇」则不补。谁拿走最后一颗，其他人干杯。", ""],
+  "39": ["模拟抽牌", "随机抽牌 抽扑克 抽卡 抽一张 洗牌 有放回 无放回 大小王 Joker", "1-12", "牌", "同屏", "默认 52 张，开启「保留大小王」后共 54 张。点击牌背或抽牌按钮，每次翻出一张。", "默认抽后不放回，抽完整副再洗牌。选「每次放回」时，每次都从整副牌里随机抽。不同牌组和抽牌模式分别保存记录。", ""],
+  "40": ["模拟骰子", "摇骰子 掷骰子 色子 骰盅 随机骰子 摇一摇", "1-12", "骰", "同屏", "选 1～20 颗骰子，点「摇一摇」重掷。明骰直接显示结果、总点数和每个点数的数量。", "用骰盅时，轻点或上滑揭盅，再点盖回。长按临时查看，松手盖好。揭盅和盖盅不会改变点数。", ""],
+  "41": ["抓鬼", "鬼骰 捉鬼 七上八下九自己 7上8下9自己 对子点杀", "2-12", "骰", "同屏", "先选鬼点，全桌每人摇一颗，摇中者都是鬼。没人中就重摇。随机一人先手，按座号轮流摇两颗。有人喝就继续摇，无人喝才换人，全员过关后重新定鬼。", "合计 7 点上家喝，8 点下家喝，9 点自己喝。对子口头点杀一人。每颗鬼点让所有鬼各喝一次，合计等于鬼点也各喝一次。所有规则叠加。", ""],
+  "42": ["JQKA", "公杯 十六张 翻牌 跳过牌 J Q K A", "2-12", "牌", "同屏", "四种花色的 J、Q、K、A 共 16 张，摆成 4×4 方阵。按座号依次翻一张。J 反转方向，Q 可以留到自己的回合跳过一次。手里有 Q 又翻到 Q，两张一起作废。", "K 往公杯加酒，模拟公杯可长按倒酒或随机加 0～1 杯。前三张 A 无事，翻到第四张 A 的人喝公杯，本局结束。", ""],
+  "43": ["模拟倒酒", "酒杯 公杯 随机加酒 模拟酒杯", "1-12", "无", "同屏", "设置 1～12 只杯子，点选一只，按住杯子倒酒，松手停。可以分次加，点确认后保存。", "每只杯子最多一杯。随机加酒会在剩余容量内抽取加酒量，可以重倒或单独清空。", ""],
+  "44": ["俄罗斯轮盘赌", "俄罗斯轮盘 六杯骰 六个公杯 轮盘骰", "2-12", "骰", "同屏", "六只公杯对应骰子的 1～6 点。每人轮流摇一颗骰子，摇到空杯就加酒，有酒就喝掉并清空该杯。", "长按杯子倒酒，松手停止，也可以随机加酒。确认加完或喝完后换人，其他杯子保持不变。", ""],
+  "45": ["模拟发牌", "洗牌 分牌 手牌 看牌 私看 扑克 大小王 公牌 公共牌", "2-12", "牌", "同屏", "选好人数和每人张数，从同一副牌随机发牌。默认 52 张，可加入大小王。启用公牌后会预留 5 张，每点一次「发公牌」就翻开一张，持续展示到本局结束。", "长按号码私看，松手收起。点「亮牌」选择一个号码公开手牌，或点「全亮」公开所有手牌。公开后可点手牌放大，不计入私看次数。重新发牌后清零。", ""],
+  "46": ["梦幻金花", "炸金花 梦幻扎金花 脑补 公牌 庄家 比牌", "2-12", "牌", "同屏", "选定庄家，每人一张手牌，桌上一张公牌。长按号码私看，系统为每人独立脑补一张能组成最大牌型的牌，不消耗牌堆。庄家可多选或全选对手，用同一手牌分别比大小。", "豹子 ＞ 顺金 ＞ 金花 ＞ 顺子 ＞ 对子 ＞ 散牌。AKQ 最大，A23 最小，不比花色，同大小庄家赢。每次比完，庄家和所有被开者各换一张手牌，同时更换公牌，其余人保留手牌。", ""],
+  "47": ["十点半", "10点半 10.5 拍卖 竞拍 流拍 公牌", "2-12", "牌", "同屏", "每人一张暗牌，公牌默认与人数相同。长按号码私看，逐张翻出公牌，线下竞拍后点选得主并确认，没人要就流拍。", "A 算 1 点，2～10 按牌面，J、Q、K 各半点。正好十点半会高亮，超过就爆牌。发完后全亮，未爆牌中最接近十点半的获胜，同分并列。", ""],
+  "48": ["骰子比大小", "摇骰子 掷骰子 比大 比小 总点数 逐个比 加赛", "2-12", "骰", "同屏", "设定人数和每人的骰子数，选择比大或比小。可轮流摇骰，也可以一次摇完。", "总点数比较所有骰子之和。逐个比时，比大从高到低，比小从低到高，遇到不同点数就分出胜负。并列第一的玩家单独加赛。", ""],
+  "49": ["抽牌比大小", "扑克 抽扑克 比大 比小 总点数 逐个比 加赛", "2-12", "牌", "同屏", "从一副不含大小王的牌中抽牌，可轮流抽或一次抽完。A 最大，算 14 点，J、Q、K 分别为 11、12、13 点。", "总点数比较手牌之和。逐个比时，比大从高到低，比小从低到高，同点按黑桃＞红桃＞梅花＞方块比较。并列第一的玩家单独洗牌加赛。", ""],
+  "50": ["随机数生成器", "随机数字 抽签 摇号 随机抽号 随机点名", "1-12", "无", "同屏", "设置最小值和最大值，点击猫咪举起的号码牌或下方按钮随机生成一个整数，包含两端。", "可切换不重复，抽完后重置。更换范围或模式会开始新一轮。", ""],
+  "51": ["随机数转盘", "数字转盘 幸运转盘 大转盘 抽奖 选人", "1-12", "无", "同屏", "设定连续的 2～24 个整数，点击转盘或下方按钮。转盘停下时，上方指针指向本次抽中的数字。", "选择不重复后，已抽中的数字会变淡。切换范围或模式会重新开始。", ""],
+  "52": ["连连看", "九宫格 九张牌 同花 顺子 对子 连线 覆盖", "2-12", "牌", "同屏", "一副 52 张牌，先摆九张明牌。轮流点选一格，用下一张牌覆盖。默认每次重算全场 8 条线，包括没变的线。切到「只算落点」后，只看经过该格的线，点中心没命中则其余人各喝 1 份。", "每条线的同花、顺子、对子各算 1 份。同花顺算 2 份，三张同点只算 1 次对子。顺子不限排列，A23 和 QKA 都算，KA2 不算。发完剩余 43 张结束。", ""],
+  "53": ["贪吃蛇", "骰子接龙 蛇头 蛇尾 公骰", "2-12", "骰", "同屏", "每人 5 颗骰子，先摇一颗公骰作为起点。从 1 号起轮流重摇手里剩下的全部骰子，每次只能接一颗。蛇头接前一个数字，蛇尾接后一个，1 和 6 循环相连。", "点亮起的骰子接龙。两端需要同一点数时，自选接哪端。接不上喝 1 份，保留手骰。先清空的人先赢，其他人继续，直到只剩一人。", ""],
+  "54": ["抓老头", "抓老头 头像炸弹 小猫 小狗 传手机", "2-12", "无", "传看", "选 4、6、9、12、16、20、25 或 36 格，随机一个头像下藏着炸弹。轮流拿手机，每次至少点一个没打开的头像。", "点到安全头像可以继续，也可以点「传给下一位」。谁点到炸弹谁输，本局结束。", ""]
+}
+</script>
+<script src="home.js"></script>
+<script>
+function play(i){
+ if(i===54)return openCatch()
+ if(i===53)return openSnake(+n.value)
+ if(i===52)return openLinks()
+ if(i===50||i===51)return openLucky(i===51,+n.value)
+ if(i===48||i===49)return openCompare(+n.value,i===49)
+ if(i===47)return openTen(+n.value)
+ if(i===46)return openDream(+n.value)
+ if(i===45)return openDeal(+n.value)
+ if(i===44)return openRoulette(+n.value)
+ if(i===43)return openPour(+n.value)
+ if(i===42)return openJQKA(+n.value)
+ if(i===41)return openGhost(+n.value)
+ if(i===5)return openRace()
+ if(i===40)return openRoller()
+ if(i===39)return openDraw()
+ if(i===38)return openPull()
+ if(i===37)return openWind(+n.value)
+ if(i===36)return openShowdown(+n.value)
+ if(i===35)return openWave()
+ if(i===34)return openSurf()
+ if(i===32||i===33)return openPoker(false,i===33)
+ if(i===0)return openBomb()
+ if(i===20)return openDice(+n.value)
+}
+</script>
+<dialog id="dice"></dialog><script src="showdown.js"></script><script src="wind.js"></script><script src="pull.js"></script><script src="roller.js"></script><script src="ghost.js"></script><script src="snake.js"></script><script src="dice.js"></script><dialog id="bomb" aria-label="数字炸弹"></dialog><script src="bomb.js"></script><dialog id="poker" aria-label="小姐牌"></dialog><script src="race.js"></script><script src="pour.js"></script><script src="jqka.js"></script><script src="roulette.js"></script><script src="deal.js"></script><script src="dream.js"></script><script src="ten.js"></script><script src="compare.js"></script><script src="lucky.js"></script><script src="links.js"></script><script src="catch.js"></script><script src="poker.js"></script></html>

@@ -1,0 +1,71 @@
+#dice[data-screen^=pull]{background:radial-gradient(ellipse at 50% 40%,#22584e,#0b2d2c 56%,#061d20);color:#fff6e2}
+#dice[data-screen^=pull] .frame{gap:10px;padding:max(14px,env(safe-area-inset-top)) 17px max(20px,env(safe-area-inset-bottom))}
+#dice[data-screen^=pull] .bar{display:grid;grid-template-columns:1fr auto 1fr}
+#dice[data-screen^=pull] .bar button{justify-self:start}
+#dice[data-screen^=pull] #full{justify-self:end}
+#dice[data-screen^=pull] .cta{background:linear-gradient(110deg,#ffebbd,#e9b566);color:#392513}
+#dice[data-screen^=pull] .line{padding:9px 0}
+#dice[data-screen^=pull] p{margin:5px 0 0}
+#dice[data-screen^=pull] .panel{background:#071c1d90}
+#dice[data-screen^=pull] select{color:#ffe0a0}
+.pullBowl{
+  --metal:conic-gradient(from 15deg,#ffe2a3,#ac6b31 10%,#ffe2a0 19%,#fff8d3 23%,#ad6f36 34%,#76431c 41%,#edb970 50%,#fff1c7 58%,#8d582c 70%,#cb924f 80%,#ffedbf 91%,#ffe2a3);
+  position:relative;isolation:isolate;width:min(99%,46dvh,445px);aspect-ratio:1;margin:5px auto 18px;border-radius:50%;
+  background:var(--metal);box-shadow:0 2px 0 #edc681,0 6px 0 #603623,0 9px 0 #38211c,0 12px #9a663d,0 15px #301d17,0 26px 30px #0009,inset 0 1px 2px #ffffdc;
+}
+.pullBowl:before,.pullBowl:after,.pullWell,.pullWell:before{position:absolute;content:"";border-radius:50%}
+.pullBowl:before{inset:1.6%;background:repeating-conic-gradient(#fff9be38 0deg .35deg,transparent .45deg 2deg),linear-gradient(115deg,#774129,#402518 35%,#864f30 65%,#401f16);box-shadow:inset 0 0 6px 2px #160d07}
+.pullBowl:after{inset:4%;background:var(--metal);box-shadow:0 0 3px 1px #2b1309;z-index:-1}
+.pullBowl:before{z-index:-2}
+.pullWell{inset:5.4%;container-type:inline-size;overflow:hidden;background:radial-gradient(ellipse at 47% 58%,#298068,#105144 62%,#062e2a 73%);box-shadow:inset 0 4px 0 #572f1a,inset 0 10px 0 #331f16,inset 0 16px 15px 7px #061410cf,0 1px 1px #fff4c5}
+.pullWell:before{inset:8%;border:1px solid #e9d49561;outline:1px solid #e9d49530;outline-offset:4px;background:repeating-linear-gradient(65deg,#ffffff04 0 1px,transparent 1px 3px)}
+#dice[data-screen=pullSetup] .pullBowl{width:min(73%,max(124px,calc(100dvh - 510px)),280px)}
+.pullPiece{position:absolute;display:grid;place-items:center;width:1em;height:1em;transform:translate(-50%,-50%) rotate(var(--tilt));line-height:1}
+#dice .pullPiece>.die{box-shadow:0 .045em #dbcbb0,0 .085em #ac9067,0 .14em .14em #001713a8,inset 0 .035em .05em white}
+.pullPiece.bonus{color:#ffe09c;border-radius:22%;font-weight:400;background:#12372e;box-shadow:inset 0 0 0 2px #efcd84}
+#dice .pullMeter{display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:14px;color:#b9d5c9}
+#dice .pullMeter strong{font-size:18px;color:#f5d597;font-variant-numeric:tabular-nums}
+#dice .pullCalls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#dice .pullCalls button{display:grid;place-items:center;padding:12px 0 15px;font-size:clamp(31px,9.9vw,59px);background:#ffffff10;border-color:#e4d19e47}
+#dice .pullCalls button:active{background:#ecc88848}
+#dice .pullResult h2{font-size:clamp(23px,6.8vw,32px);color:#ffdfa2}
+#dice .pullResult.miss h2{color:#ffb198}
+#dice .pullResult.won h2{color:#ffdf93}
+#dice .pullWin{position:absolute;inset:0;display:grid;place-content:center;color:#ffe09b;text-shadow:0 2px 8px #041b14}
+#dice .pullWin span{font-size:12cqw}
+#dice .pullWin strong{font-size:13cqw;letter-spacing:.08em}
+#dice .pullWin p{font-size:5cqw}
+.pullCube{display:inline-block;flex:none;vertical-align:middle;width:1em;height:1em;position:relative;transform-style:preserve-3d;animation:pullTumble .74s ease-out var(--lag,0ms) both}
+.pullCube:nth-child(even){--spin:-1}
+@media(prefers-reduced-motion:reduce){.pullCube{animation:none}}
+:is(#dice,#poker) .pullCube .die{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(.499em)}
+.pullCube .die:nth-child(2){--y:90deg}
+.pullCube .die:nth-child(3){--y:180deg}
+.pullCube .die:nth-child(4){--y:-90deg}
+.pullCube .die:nth-child(5){--x:90deg}
+.pullCube .die:nth-child(6){--x:-90deg}
+.pullRolling .caught{animation:pullOut .81s .83s both}
+@keyframes pullTumble{
+  0%{transform:translate(-25%,20%) rotateX(430deg) rotateY(calc(520deg * var(--spin,1)))}
+  38%{transform:translate(20%,-30%) rotateX(210deg) rotateY(calc(240deg * var(--spin,1)))}
+  70%{transform:translate(-6%,5%) rotateX(-20deg) rotateY(calc(-12deg * var(--spin,1)))}
+  90%,100%{transform:translate(0,0) rotateX(0deg) rotateY(0deg)}
+}
+@keyframes pullOut{
+  0%{filter:none}
+  25%,60%{filter:drop-shadow(0 0 .12em #ffcd4c) sepia(.7) saturate(2);transform:translate(-50%,-50%) scale(1.13)}
+  100%{transform:translate(-50%,-230%) scale(.3);opacity:0}
+}
+@media(max-height:670px){
+ #dice[data-screen^=pull] .frame{gap:6px;padding-block:9px max(10px,env(safe-area-inset-bottom))}
+ #dice[data-screen=pullSetup] .line{padding:5px 0}
+ #dice[data-screen=pullSetup] .pullBowl{width:min(60%,max(108px,calc(100dvh - 442px)))}
+ #dice[data-screen=pullTable] .pullBowl{width:min(98%,max(198px,calc(100dvh - 296px)))}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #dice[data-screen=pullTable]{max-width:900px}
+ #dice[data-screen=pullTable] .frame{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px 16px}
+ #dice[data-screen=pullTable] .pullBowl{grid-area:1/1/5/2;width:min(96%,83dvh)}
+ #dice .pullCalls{grid-template-columns:repeat(3,1fr)}
+ #dice .pullCalls button{font-size:9dvh;padding:7px 0 10px}
+}

@@ -1,0 +1,52 @@
+#poker[data-variant=links]{--tint:#ffdbdd;height:100dvh}
+#poker[data-view=links] .pWrap{height:100%;min-height:0;gap:clamp(7px,1.5dvh,16px);padding-inline:clamp(10px,4vw,20px)}
+.llBar,.llScore,.llDetails{display:flex;align-items:center;gap:8px}
+.llBar,.llScore{justify-content:space-between}
+.llBar{font-size:15px;font-weight:650}
+.llBar img{height:34px;vertical-align:middle;transform:rotate(-11deg);margin-right:6px;box-shadow:-2px 2px #719b88;border-radius:3px}
+.llStage{min-height:0;flex:1;container-type:size;display:grid;place-items:center}
+.llGrid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:min(100cqw,74cqh);aspect-ratio:3/4}
+#poker[data-view=links] .llGrid button{position:relative;min-height:0;background:none!important;border:none;box-shadow:none;opacity:1;padding:0;display:grid;place-items:center;isolation:isolate}
+.llGrid button img{width:89%;position:absolute;aspect-ratio:5/7;border-radius:6%;box-shadow:0 0 0 1px #24463945,0 3px #c1baaa,0 6px 8px #664d2d18;pointer-events:none}
+.llGrid .llNew img{outline:3px solid #168c74;outline-offset:1px}
+.llGrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.llGrid svg path{stroke-linecap:round;stroke-width:8;opacity:.62}
+.llGrid svg circle{stroke:#fffdf4;stroke-width:2}
+.llGrid svg g.dim{opacity:.07}
+.llPanel{padding:10px 12px;border:1px solid #214a3e33;border-radius:19px;background:#fffdf6;box-shadow:0 3px #25443814}
+.llScore strong{font-size:clamp(19px,5.6vw,25px)}
+.llScore span{font-size:14px;font-weight:600}
+#poker .llScore .llPenalty{color:#b82d47!important}
+.llDetails{overflow-x:auto;min-height:48px;gap:6px;margin-top:4px;font-size:14px;text-align:left}
+#poker .llDetails button{white-space:nowrap;font-size:14px;min-height:44px;flex:none;padding:4px 9px}
+.llDetails i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line);margin-right:5px}
+@media(prefers-reduced-motion:no-preference){
+ .llFlip{animation:llFall .36s cubic-bezier(.2,.8,.22,1) both}
+ @keyframes llFall{from{transform:translateY(-22%) rotate(-8deg) scale(.83);opacity:.25}70%{transform:translateY(3%)}}
+ .llGrid svg.llDraw path{animation:llTrace .35s ease-out}
+ @keyframes llTrace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+@media(max-height:620px){
+ #poker[data-view=links] .pWrap{padding-block:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom));gap:5px}
+ .llPanel{padding:6px 9px}
+ .llDetails{margin:0}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #poker[data-view=links]{max-width:950px}
+ #poker[data-view=links] .pWrap{display:grid;grid-template-columns:1fr minmax(272px,1.08fr);grid-template-rows:auto auto auto 1fr auto;align-items:center;gap:7px 14px}
+ .llStage{grid-area:1/1/6/2;height:100%}
+ .llPanel{min-width:0}
+}
+.llModes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#poker[data-view=links] .llModes button{font-size:16px}
+#poker[data-view=links] .llDetails button{border:1px solid #24463933}
+#poker[data-view=links] .llGrid button .llFlip{z-index:1}
+.llDetails{scrollbar-width:none}
+.llDetails::-webkit-scrollbar{display:none}
+#poker[data-view=links] .llGrid button:disabled{opacity:1!important;filter:none}
+@media(orientation:landscape) and (max-height:530px){
+ .llScore strong{font-size:18px;white-space:nowrap}
+ .llScore span{font-size:13px}
+ #poker[data-view=links] .pWrap{row-gap:4px}
+ #poker[data-view=links] #llAgain{min-height:44px;padding:6px}
+}

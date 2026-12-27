@@ -1,0 +1,70 @@
+#poker[data-variant=ten]{height:100dvh;max-height:100dvh;background:radial-gradient(ellipse at 50% 20%,#255970,#0a2133 74%)}
+#poker[data-variant=ten] .pWrap{height:100%;min-height:0;gap:clamp(7px,1.5dvh,15px);padding-inline:clamp(10px,4vw,18px)}
+#poker[data-variant=ten] .dealFan{min-height:0}
+#poker[data-variant=ten] .dealFan img{height:min(70cqh,46cqw,225px)}
+#poker[data-variant=ten] :is(.dealSettings,select,button:not(.pMain)){background-color:#081f32}
+#poker[data-variant=ten] p{color:#d7ecf8;font-size:14px}
+.tenLot{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:4px}
+.tenLot>div:not(.tenFace){display:grid;justify-items:center;gap:5px;font-size:13px}
+.tenLot strong{font-size:clamp(17px,5vw,23px);color:#ffdc97}
+.tenFace{height:clamp(92px,24dvh,215px);aspect-ratio:5/7;margin:auto;display:grid;place-items:center;background:#102b40;border-radius:7%;box-shadow:0 7px 16px #031e2f80}
+.tenFace img{width:100%;height:100%;border-radius:6%}
+.tenFace b{font-size:36px;color:#ffdb92}
+#poker[data-variant=ten] .dealSeats{min-height:0;max-height:none;overflow-y:auto;align-content:start;gap:7px;overscroll-behavior:contain}
+#poker[data-variant=ten] .dealSeats button{touch-action:pan-y;min-height:76px;background:linear-gradient(145deg,#2a5872,#10283d);border-color:#8ac7d55e;box-shadow:inset 0 0 0 4px #163142,inset 0 0 0 5px #9acdff25}
+#poker[data-variant=ten] .dealSeats b{font-size:clamp(22px,4dvh,36px)}
+#poker[data-variant=ten] .dealSeats em{font:600 13px/1.25 system-ui;color:#c8edff}
+#poker[data-variant=ten] .dealSeats small{margin-top:2px}
+#poker[data-variant=ten] .dealSeats .tenExact{background:linear-gradient(140deg,#ffedb6,#e7ad4c);color:#452d10;box-shadow:0 0 12px #ffce6e55}
+#poker[data-variant=ten] .tenExact :is(em,b){color:#442008;text-shadow:none}
+#poker[data-variant=ten] button[aria-pressed=true]{border-color:#ffdf99;box-shadow:inset 0 0 0 3px #ffdf99;background:#14605e;color:white}
+#poker[data-variant=ten] button[aria-pressed=true] :is(b,em){color:#ffe1a3}
+.tenActions>div,.tenSummary{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tenActions>div{margin-top:6px}
+#poker #tenGo:disabled{opacity:.55;box-shadow:none}
+#poker #tenPass{min-width:26%;min-height:48px}
+.tenPeek{background:radial-gradient(ellipse,#214d65,#081c30)}
+.tenPeek strong,.tenSummary h1{color:#ffe0a4}
+.tenRanks{flex:1;overflow:auto;min-height:0}
+.tenRanks section{padding:10px 14px;background:#06182988;border:1px solid #8eb5ca55;border-radius:16px;margin-bottom:8px}
+.tenRanks strong{display:flex;justify-content:space-between;align-items:center}
+.tenRanks .tenWin{color:#ffdf9d;border-color:#ffd078;background:linear-gradient(125deg,#604125,#212c37)}
+.tenRanks .tenBust{color:#ffaba2}
+.tenRanks section div{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tenRanks img{width:min(18%,70px);border-radius:6%;aspect-ratio:5/7}
+@media(prefers-reduced-motion:no-preference){
+ .tenFlip img,.tenRanks img{animation:dealReveal .3s ease-out}
+}
+@media(max-height:680px){
+ #poker[data-variant=ten] .pWrap{gap:6px;padding-block:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+ #poker[data-variant=ten] .dealSeats{gap:4px}
+ .tenFace{height:19dvh}
+ .tenLot>div:not(.tenFace){gap:1px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #poker[data-variant=ten]:not([data-view=tenResults]) .pWrap{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr auto}
+ #poker[data-variant=ten] .pTop{grid-column:1/-1}
+ #poker[data-view=tenSetup] .dealFan{display:none}
+ #poker[data-view=tenSetup] .pWrap{align-items:center}
+ #poker[data-view=tenSetup] h1{font-size:20px}
+ #poker[data-view=tenSetup] p{font-size:12px}
+ #poker[data-view=tenBoard] .dealSeats{grid-area:2/2/4/3;height:100%}
+ #poker[data-view=tenBoard] .tenLot button{padding-inline:7px;font-size:13px}
+ .tenFace{height:clamp(76px,29dvh,130px)}
+ .tenLot strong{font-size:15px}
+ .tenLot>div:not(.tenFace){font-size:11px}
+ #poker .tenActions .pMain{font-size:15px;padding:4px}
+ #poker .tenActions #tenTip{font-size:12px}
+ .tenRanks{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+ .tenRanks img{width:22%}
+}
+@media(max-height:680px){
+ #poker[data-variant=ten] .dealSeats button{min-height:68px;padding:2px}
+ #poker[data-variant=ten] .dealSeats small{font-size:11px;margin:0;line-height:1.35}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #poker[data-view=tenBoard] .dealSeats:has(button:nth-child(10)){grid-template-columns:repeat(4,1fr)}
+ #poker[data-view=tenBoard] .dealSeats button{min-height:64px}
+ #poker[data-view=tenBoard] .dealSeats small{padding-inline:2px}
+ #poker[data-view=tenBoard] .dealSeats em{font-size:11px}
+}

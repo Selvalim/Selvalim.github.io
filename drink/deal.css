@@ -1,0 +1,94 @@
+#poker[data-variant=deal] .pWrap{height:100%;gap:clamp(8px,2dvh,18px);padding-inline:clamp(10px,4vw,18px)}
+.dealFan{flex:1;min-height:80px;display:grid;place-items:center;container-type:size}
+.dealFan img{grid-area:1/1;aspect-ratio:5/7;height:min(73cqh,53vw,230px);border-radius:6%;box-shadow:0 8px 17px #001b1880}
+.dealFan img:first-child{transform:translate(-55%,7%) rotate(-18deg)}
+.dealFan img:nth-child(2){transform:translate(55%,7%) rotate(18deg)}
+.dealFan img:last-child{transform:translateY(-5%)}
+.dealSettings{padding:4px 16px;background:#001d1b66;border:1px solid #ffe2ae44;border-radius:20px}
+.dealSettings label,.dealInfo{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.dealSettings label{min-height:58px}
+.dealSettings label+label{border-top:1px solid #ffe2ae27}
+.dealSettings select{background:#082e2a;color:#ffe0a1;border-color:#ffe0a14d;padding:6px 12px;min-height:44px;font-size:16px}
+#poker .dealSettings input{min-height:0;width:24px;height:24px;accent-color:#ffd78a}
+.dealSeats{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:1fr;gap:10px;align-content:center;max-height:72dvh;margin:auto 0}
+#poker .dealSeats button{display:grid;place-content:center;justify-items:center;min-height:68px;max-height:210px;align-self:center;height:100%;border:1px solid #e8d29d80;box-shadow:inset 0 0 0 4px #092f30,inset 0 0 0 5px #e8d29d33,0 4px 6px #00171455;background:repeating-linear-gradient(45deg,transparent 0 5px,#fff1 6px,transparent 7px),linear-gradient(150deg,#19635c,#09292b);border-radius:16px;padding:4px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none}
+.dealSeats b{font:700 clamp(26px,5.8dvh,52px)/1.08 Georgia,serif;text-shadow:0 3px 5px #0004}
+#poker .dealSeats small{color:#daede0;background:#042a28b0;padding:1px 7px;border-radius:10px;margin-top:4px;font-size:12px}
+#poker .dealSeats .again small{color:#342003;background:#ffd38d;font-weight:bold}
+#poker .dealSeats .holding{border-color:#ffe49a;box-shadow:inset 0 0 24px #ffda8033;transform:scale(.97)}
+#poker #dealProgress{font-size:14px;color:#efd299}
+.dealMask{position:fixed;inset:0;max-width:540px;margin:auto;background:radial-gradient(ellipse,#12453f,#041b1b);z-index:10;touch-action:none}
+.dealMask section{position:absolute;inset:0;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.dealMask.top section{bottom:51%}
+.dealMask.bottom section{top:51%}
+.dealMask.left section{right:51%}
+.dealMask.right section{left:51%}
+.dealMask section div{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center}
+.dealMask img{width:var(--card);height:calc(var(--card)*1.4);padding:2px;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .dealMask img{animation:dealLift .16s ease-out}
+ @keyframes dealLift{from{transform:translateY(8px) scale(.95)}}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #poker[data-variant=deal] .pWrap{padding:6px 10px;gap:5px}
+ .dealSeats{grid-template-columns:repeat(var(--wide),1fr);gap:5px}
+ #poker[data-view=dealSetup] .pWrap{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto 1fr auto}
+ #poker[data-view=dealSetup] .pTop{grid-column:1/-1}
+ .dealSettings{align-self:center}
+ .dealSettings label{min-height:49px}
+ #poker #dealTotal{align-self:center;font-size:13px}
+ .dealFan img{height:min(73cqh,24cqw * 2)}
+}
+.dealSeats button>span:first-child{display:grid;justify-items:center}
+.dealBottom{display:flex;gap:7px;align-items:center}
+.dealBottom>div{margin-right:auto;text-align:left}
+.dealBottom strong{font-size:clamp(13px,4vw,17px)}
+#poker .dealBottom button{min-width:clamp(58px,17vw,85px);font-weight:700}
+#poker :is(#dealOne,#dealNext){background:linear-gradient(110deg,#ffecba,#eac078);color:#372310}
+#poker #dealAll{color:#ffe1a1;border-color:#ffe1a180}
+.dealConfirm{padding:18px}
+.dealChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:15px}
+.dealChoices button{width:auto;margin:0;font-weight:bold}
+.dealConfirm button:disabled{opacity:.42}
+.dealConfirm :is([aria-pressed=true],[value=reveal]){background:#194738;color:white}
+.dealSeats.dealRows{display:flex;flex-direction:column;overflow:auto;min-height:0;max-height:none;overscroll-behavior:contain;gap:7px;padding:2px}
+#poker .dealRows button{display:grid;grid-template-columns:68px 1fr;align-items:center;flex:1 0 auto;width:100%;height:auto;min-height:72px;max-height:none;touch-action:pan-y;padding:8px;gap:6px}
+#poker .dealRows button.shown{background:#001e1d94;border-color:#ffe4a88c;box-shadow:none;max-height:none}
+.dealRows b{font-size:26px}
+.dealFaces,.dealZoom div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}
+.dealFaces img{width:min(var(--faceWidth),clamp(54px,10dvh,95px));aspect-ratio:5/7;pointer-events:none}
+.dealZoom{width:min(96%,520px);max-height:92dvh;background:#103e36;color:#fff6df;padding:16px}
+.dealZoom::backdrop{background:#021713df}
+.dealZoom div{margin:14px auto}
+.dealZoom img{width:calc(33.33% - 4px);aspect-ratio:5/7}
+.dealZoom button{background:#ffe1a1;color:#372310;font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+ .turnUp img{animation:dealReveal .36s ease-out both}
+ @keyframes dealReveal{from{transform:perspective(350px) rotateY(90deg)}}
+}
+#poker #dealCommunity{background:#ffe1a1;color:#372310;font-weight:bold;padding-inline:9px}
+#poker #dealCommunity:disabled{background:#052a27;color:#ffe1a1;cursor:default}
+.dealCommunity{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(100%,65dvh);align-self:center;margin-inline:auto}
+.dealCommunity>*{width:100%;aspect-ratio:5/7;border-radius:7%;box-shadow:0 3px 6px #001c1955}
+.dealCommunity span{display:grid;place-items:center;color:#ebdcb16b;border:1px dashed #ebdcb16b;background:#092d2a80}
+.dealMask .dealCommunity,.dealZoom .dealCommunity{width:min(100%,34dvh);gap:3px}
+.dealMask .dealCommunity img,.dealZoom .dealCommunity img{width:100%;height:auto;padding:0}
+.dealCommunity+.dealSeats{overflow-y:auto;min-height:0;align-content:start;overscroll-behavior:contain}
+#poker .dealCommunity+.dealSeats button{touch-action:pan-y}
+@media(prefers-reduced-motion:no-preference){
+ .dealCommunity .newCard{animation:dealReveal .32s ease-out}
+}
+@media(max-height:680px){
+ #poker[data-view=dealTable] .pWrap:has(.dealCommunity){gap:6px;padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}
+ .dealCommunity+.dealSeats{gap:5px}
+ .dealInfo{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .dealSettings label{min-height:42px}
+ #poker[data-view=dealSetup] .dealSettings select{min-height:38px}
+ #poker[data-view=dealTable] .pWrap:has(.dealCommunity){display:grid;grid-template-columns:45% 1fr;grid-template-rows:auto auto minmax(0,1fr) auto}
+ .pWrap:has(>.dealCommunity) :is(.pTop,.dealBottom){grid-column:1/-1}
+ .pWrap:has(>.dealCommunity) .dealSeats{grid-area:2/2/4/3;height:100%;--wide:3!important}
+ .pWrap:has(>.dealCommunity) .dealInfo{flex-wrap:wrap;gap:4px}
+ .pWrap:has(>.dealCommunity) .dealInfo span{width:100%;text-align:left}
+}
