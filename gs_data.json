@@ -1,13 +1,13 @@
 {
   "author_id": "qN8hC60AAAAJ",
-  "updated": "2026-12-26T14:32:25.786182+00:00",
-  "citedby": 228,
+  "updated": "2026-12-31T15:52:05.924570+00:00",
+  "citedby": 231,
   "cites_per_year": {
     "2022": 11,
     "2023": 20,
     "2024": 39,
     "2025": 59,
-    "2026": 95
+    "2026": 98
   },
   "publications": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "title": "Ponzilens+: Visualizing bytecode actions for smart ponzi scheme identification",
-      "num_citations": 12,
+      "num_citations": 13,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:eQOLeE2rZwMC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5890802816689518350"
     },
@@ -77,6 +77,12 @@
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2859823508559879493"
     },
     {
+      "title": "PrettiSmart: Visual Interpretation of Smart Contracts via Simulation",
+      "num_citations": 6,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:WF5omc3nYNoC",
+      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9244556600300153915"
+    },
+    {
       "title": "DiffSeer: Difference-Based Dynamic Weighted Graph Visualization",
       "num_citations": 6,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:qjMakFHDy7sC",
@@ -87,12 +93,6 @@
       "num_citations": 5,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:8k81kl-MbHgC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5630158613670196108"
-    },
-    {
-      "title": "PrettiSmart: Visual Interpretation of Smart Contracts via Simulation",
-      "num_citations": 5,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:WF5omc3nYNoC",
-      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9244556600300153915"
     },
     {
       "title": "Human in the loop for fuzz testing: Literature review and the road ahead",
@@ -107,6 +107,12 @@
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12990616417009865073,13820589375612808673"
     },
     {
+      "title": "面向综合素养培育的数据可视化课程教学改革与实践",
+      "num_citations": 2,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:Y0pCki6q_DkC",
+      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413568744862795471"
+    },
+    {
       "title": "AirCascades: A visual analytics system for cascading taxiway interaction patterns",
       "num_citations": 1,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:kNdYIx-mwKoC",
@@ -117,12 +123,6 @@
       "num_citations": 1,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:5nxA0vEk-isC",
       "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4614582425737611235"
-    },
-    {
-      "title": "面向综合素养培育的数据可视化课程教学改革与实践",
-      "num_citations": 1,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qN8hC60AAAAJ&pagesize=100&citation_for_view=qN8hC60AAAAJ:Y0pCki6q_DkC",
-      "citations_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413568744862795471"
     },
     {
       "title": "ContextProv: Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems",
